@@ -19,6 +19,7 @@
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
     "test:e2e": "playwright test",
+    "walkthrough": "WALKTHROUGH=1 playwright test tests/e2e/walkthrough.spec.ts --project desktop",
     "contract": "node scripts/build-contract.mjs",
     "prisma:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",

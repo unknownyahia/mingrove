@@ -20,6 +20,8 @@ The [principles](PRINCIPLES.md) applied to every part of the project (D-35).
 - A dated [principles review](docs/review/principles-review-2026-12-23.md) that sizes every part of the project against its need.
 - Decisions D-33 to D-41 (revision 4 of the decision record).
 - The MIT licence (D-41).
+- A walkthrough in the README, recorded from the synthetic data by `npm run walkthrough`.
+- An end-to-end test that every page can be reached by following links (P-040).
 
 ### Changed
 
@@ -43,6 +45,7 @@ The [principles](PRINCIPLES.md) applied to every part of the project (D-35).
 
 ### Fixed
 
+- Members could not reach their own activity trends from the app; their profile now links to them (P-040).
 - A unit test used the owner's real email address; tests now use reserved example domains only, and a check enforces it (P-038).
 - The security policy promised fixes to a hosted release that does not exist and named no way to report privately (P-039).
 - The favicon's mark used a colour retired with the redesign (P-028).

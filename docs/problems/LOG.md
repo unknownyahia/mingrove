@@ -56,6 +56,7 @@ The entries for problems found before 23 December 2026 were written that day fro
 | P-037 | Activity trends explained themselves with internal event names | After merge | Closed |
 | P-038 | A unit test used the owner's real email address | After merge | Closed |
 | P-039 | The security policy promised a hosted release and named no way to report privately | After merge | Closed |
+| P-040 | Members could not reach their own activity trends | After merge | Closed |
 
 ## Entries
 
@@ -493,4 +494,15 @@ The entries for problems found before 23 December 2026 were written that day fro
 - **Root cause:** The policy was written for the planned hosted demo. When D-33 dropped hosting, the documents were searched for "hosted deployment", so "hosted release" was missed: the same phrase search that failed in P-030 and P-036. The reporting channel was left for the owner to fill in, and nothing asked whether it existed.
 - **Fix:** The policy sends reports to GitHub's private vulnerability reporting and says that only `main` receives fixes; each runbook opens with a reference-only note.
 - **Guard:** Automated: `scripts/ci/docs-check.mjs` checks every sentence about hosting in the top-level documents against D-33 with the reviewed-sentence method of P-036 (one helper now serves both topics), and fails if a runbook lacks its reference-only note. Both failed in a scratch copy with the old text (checked on 23 December). Process: after publishing, the owner confirms that the reporting channel works.
+- **Status:** Closed 2026-12-23
+
+### P-040 — Members could not reach their own activity trends
+
+- **Found:** 2026-12-23
+- **Area:** Interface
+- **Caught at:** After merge
+- **Symptom:** While planning the README walkthrough, no link in the app led to "Your activity" (`/analytics/me`), the V2 trends page for members. It worked and was tested, but members could open it only by typing its address.
+- **Root cause:** The design's page inventory listed the route without saying where members enter it, and every test opened it by address: the accessibility and view checks walk a list of URLs, so nothing ever followed a link to it. Staff analytics did not have the problem because the staff navigation lists its pages.
+- **Fix:** A member's own profile links to "Your activity", next to "Edit profile".
+- **Guard:** Automated: `tests/e2e/reachability.spec.ts` follows links from the home page as an administrator and fails if any page in `pages/` cannot be reached that way, apart from the sign-in steps, error pages and redirects it lists. Against the build without the link it failed and named only `/analytics/me` (checked on 23 December).
 - **Status:** Closed 2026-12-23

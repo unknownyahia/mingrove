@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { Ban, CalendarDays, Ellipsis, Flag, Pencil, VolumeX, Volume2 } from "lucide-react"
+import { Ban, BarChart3, CalendarDays, Ellipsis, Flag, Pencil, VolumeX, Volume2 } from "lucide-react"
 import Head from "next/head"
 import Link from "next/link"
 import { useRouter } from "next/router"
@@ -20,6 +20,7 @@ const t = {
     followers: "Followers",
     following: "Following",
     edit: "Edit profile",
+    activity: "Your activity",
     joined: (date: string) => `Joined ${new Date(date).toLocaleDateString(undefined, { month: "long", year: "numeric" })}`,
     notFound: "This profile isn't available",
     notFoundBody: "It may have been removed, or it isn't visible to you.",
@@ -109,7 +110,13 @@ export default function ProfilePage({ id }: { id: number }) {
                                 <Avatar name={data.displayName} src={data.avatar?.largeUrl} size="large" self={data.relationship.isSelf} />
                                 <div className="row">
                                     {data.relationship.isSelf
-                                        ? <Button kind="secondary" onClick={() => setDialog("edit")}><Pencil aria-hidden />{t.edit}</Button>
+                                        ? (
+                                            <>
+                                                <Button kind="secondary" onClick={() => setDialog("edit")}><Pencil aria-hidden />{t.edit}</Button>
+                                                {/* The only way in to a member's own trends (P-040). */}
+                                                <Link className="button secondary-button" href="/analytics/me"><BarChart3 aria-hidden />{t.activity}</Link>
+                                            </>
+                                        )
                                         : <FollowButton person={data} onChange={() => void profile.refetch()} />}
                                     {!data.relationship.isSelf && (
                                         <Menu label={`More actions for @${data.username}`} icon={<Ellipsis aria-hidden />}>

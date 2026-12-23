@@ -2,6 +2,8 @@
 
 Mingrove is a small social network: members post short updates with images, reply, like, follow, save posts and get notifications, with strong account security (mandatory authenticator app), member safety tools (block, mute, report) and privacy controls (data export, deactivation, deletion). It began as a small Next.js and SQLite prototype and was rebuilt to the specification in [MINGROVE_DETAILED_DESIGN.md](MINGROVE_DETAILED_DESIGN.md), [PROFESSIONAL_UPGRADE_PLAN.md](PROFESSIONAL_UPGRADE_PLAN.md) and [design/DECISIONS.md](design/DECISIONS.md).
 
+![A 30-second walkthrough with made-up demo data: signing in with a password and an authenticator code, the feed, writing a post, a like, a conversation, following someone, one's own activity trends, notifications, search, the staff report queue and the dark theme](docs/screenshots/walkthrough.gif)
+
 ![Architecture](design/architecture/png/Mingrove_architecture_expanded_slide_600dpi.png)
 
 ## Features
@@ -85,6 +87,7 @@ To create the first administrator on an empty database: register, verify the ema
 | `npm run asvs:matrix` | Regenerate the OWASP ASVS matrix (`-- --check` in CI) |
 | `npm run db:migrate`, `db:migrate:sql` | Apply migrations with the Prisma CLI or with node-postgres (I-07) |
 | `npm run db:seed`, `db:seed:benchmark` | Synthetic development data; the 1,000-member benchmark dataset |
+| `npm run walkthrough` | Record the walkthrough above from the synthetic data, after `npm run build` (needs ffmpeg and the end-to-end database settings) |
 | `npm run import:legacy` | Import the data of the original SQLite prototype (D-24) |
 | `npm run privacy:reconcile`, `media:reconcile` | Restore runbook steps |
 | `npm run sbom` | CycloneDX SBOM of the production dependencies |
