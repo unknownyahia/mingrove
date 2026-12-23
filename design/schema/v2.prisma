@@ -1,0 +1,782 @@
+// Detailed design reference for Mingrove V2.0 (design revision 2, see design/DECISIONS.md).
+// Apply additive changes from v1.prisma and v2.constraints.sql as reviewed migrations.
+// V1.0 data remains in place.
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AccountLifecycle {
+  PENDING_EMAIL
+  PENDING_MFA
+  ACTIVE
+  DEACTIVATED
+  DELETION_PENDING
+}
+
+enum AccountModeration {
+  CLEAR
+  SUSPENDED
+}
+
+enum Role {
+  MEMBER
+  MODERATOR
+  ADMIN
+}
+
+enum ContentModeration {
+  VISIBLE
+  HIDDEN
+}
+
+enum AccountTokenPurpose {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+  RECOVER_FACTOR
+}
+
+enum ChallengePurpose {
+  EMAIL_PENDING
+  ENROLL_MFA
+  LOGIN_MFA
+  REAUTH
+  PRIVACY_ACCESS
+  REACTIVATE
+  CANCEL_DELETION
+}
+
+enum EnrollmentState {
+  PENDING
+  ACTIVE
+  REVOKED
+}
+
+enum MediaPurpose {
+  AVATAR
+  POST
+}
+
+enum MediaState {
+  UPLOADING
+  STAGED
+  ATTACHED
+  DELETE_PENDING
+  DELETED
+}
+
+enum VariantKind {
+  SMALL
+  LARGE
+}
+
+enum ExportState {
+  QUEUED
+  RUNNING
+  READY
+  FAILED
+  CANCELED
+  EXPIRED
+}
+
+enum DeletionState {
+  REQUESTED
+  PURGING
+  CANCELED
+  COMPLETED
+}
+
+enum JobKind {
+  SEND_EMAIL
+  GENERATE_EXPORT
+  FINALIZE_DELETION
+  DELETE_MEDIA
+  SHIP_PRIVACY_JOURNAL
+  RETENTION_SWEEP
+  REFRESH_STATISTICS
+}
+
+enum JobState {
+  QUEUED
+  RUNNING
+  SUCCEEDED
+  FAILED
+  CANCELED
+}
+
+enum ReportTarget {
+  USER
+  POST
+  COMMENT
+}
+
+enum ReportReason {
+  HARASSMENT
+  SPAM
+  HATE_OR_ABUSE
+  INAPPROPRIATE_CONTENT
+  IMPERSONATION
+  OTHER
+}
+
+enum ReportState {
+  PENDING
+  IN_REVIEW
+  RESOLVED
+  DISMISSED
+}
+
+enum NotificationKind {
+  LIKE
+  COMMENT
+  FOLLOW
+}
+
+enum ActivityKind {
+  ACCOUNT_VERIFIED
+  ACCOUNT_DEACTIVATED
+  ACCOUNT_REACTIVATED
+  ACCOUNT_DELETED
+  POST_CREATED
+  POST_DELETED
+  COMMENT_CREATED
+  COMMENT_DELETED
+  LIKE_ADDED
+  LIKE_REMOVED
+  FOLLOW_ADDED
+  FOLLOW_REMOVED
+}
+
+enum ReservationState {
+  RESERVED
+  SETTLED
+  RELEASED
+}
+
+// D-10/D-11: final-state entries of the privacy journal, replayed per scope after a restore.
+enum PrivacyKind {
+  ACCOUNT_STATE
+  CREDENTIALS_CHANGED
+  BLOCK_STATE
+  CONTENT_STATE
+  PROFILE_CHANGED
+}
+
+model User {
+  id               Int               @id @default(autoincrement())
+  identityKey      String            @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  username         String            @unique @db.VarChar(30)
+  displayName      String            @db.VarChar(60)
+  email            String            @unique @db.VarChar(254)
+  passwordHash     String            @db.VarChar(512)
+  bio              String            @default("") @db.VarChar(200)
+  lifecycle        AccountLifecycle  @default(PENDING_EMAIL)
+  moderation       AccountModeration @default(CLEAR)
+  role             Role              @default(MEMBER)
+  emailVerifiedAt  DateTime?         @db.Timestamptz(3)
+  deactivatedAt    DateTime?         @db.Timestamptz(3)
+  suspendedAt      DateTime?         @db.Timestamptz(3)
+  authVersion      Int               @default(0)
+  avatarAssetId    String?           @unique @db.Uuid
+  createdAt        DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime          @updatedAt @db.Timestamptz(3)
+
+  avatar           MediaAsset?       @relation("UserAvatar", fields: [avatarAssetId], references: [id], onDelete: SetNull)
+  ownedMedia       MediaAsset[]      @relation("MediaOwner")
+  posts            Post[]
+  comments         Comment[]
+  likes            Like[]
+  following        Follow[]         @relation("Following")
+  followers        Follow[]         @relation("Followers")
+  blocks           Block[]          @relation("BlockActor")
+  blockedBy        Block[]          @relation("BlockTarget")
+  mutes            Mute[]           @relation("MuteActor")
+  mutedBy          Mute[]           @relation("MuteTarget")
+  sessions         Session[]
+  accountTokens    AccountToken[]
+  authChallenges   AuthChallenge[]
+  mfaEnrollments   MfaEnrollment[]
+  issuedInvites    DemoInvite[]     @relation("InviteIssuer")
+  usedInvites      DemoInvite[]     @relation("InviteConsumer")
+  exports          AccountExport[]
+  deletions        AccountDeletion[]
+  reports          Report[]         @relation("ReportReporter")
+  reportReviews    Report[]         @relation("ReportReviewer")
+  moderationActions ModerationAction[]
+  featureChanges   FeatureControl[]
+  mutationReceipts MutationReceipt[]
+  bookmarks        Bookmark[]
+  notificationPrefs NotificationPreference?
+  notificationsReceived Notification[] @relation("NotificationRecipient")
+  notificationsActed    Notification[] @relation("NotificationActor")
+  activitiesActed       ActivityEvent[] @relation("ActivityActor")
+  activitiesReceived    ActivityEvent[] @relation("ActivityRecipient")
+
+  @@index([lifecycle, moderation, username, id])
+  @@index([lifecycle, createdAt, id])
+}
+
+model Post {
+  id            Int               @id @default(autoincrement())
+  resourceKey   String            @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  authorId      Int
+  content       String            @db.VarChar(280)
+  imageAssetId  String?           @unique @db.Uuid
+  imageAltText  String?           @db.VarChar(300)
+  version       Int               @default(1)
+  editedAt      DateTime?         @db.Timestamptz(3)
+  moderation    ContentModeration @default(VISIBLE)
+  createdAt     DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime          @updatedAt @db.Timestamptz(3)
+
+  author        User              @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  image         MediaAsset?       @relation("PostImage", fields: [imageAssetId], references: [id], onDelete: Restrict)
+  comments      Comment[]
+  likes         Like[]
+  bookmarks     Bookmark[]
+  notifications Notification[]
+
+  @@index([authorId, createdAt(sort: Desc), id(sort: Desc)])
+  @@index([moderation, createdAt(sort: Desc), id(sort: Desc)])
+}
+
+model Comment {
+  id          Int               @id @default(autoincrement())
+  resourceKey String            @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  postId      Int
+  authorId    Int
+  content     String            @db.VarChar(220)
+  moderation  ContentModeration @default(VISIBLE)
+  createdAt   DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime          @updatedAt @db.Timestamptz(3)
+
+  post        Post              @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author      User              @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  notifications Notification[]
+
+  @@index([postId, createdAt, id])
+  @@index([authorId, createdAt, id])
+}
+
+model Like {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  postId    Int
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@index([postId, userId])
+}
+
+model Follow {
+  id          Int      @id @default(autoincrement())
+  followerId  Int
+  followingId Int
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  follower    User     @relation("Following", fields: [followerId], references: [id], onDelete: Cascade)
+  following   User     @relation("Followers", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followingId])
+  @@index([followingId, followerId])
+  @@index([followerId, createdAt(sort: Desc), id(sort: Desc)])
+  @@index([followingId, createdAt(sort: Desc), id(sort: Desc)])
+}
+
+model Block {
+  id        Int      @id @default(autoincrement())
+  blockerId Int
+  blockedId Int
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  blocker   User     @relation("BlockActor", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked   User     @relation("BlockTarget", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@unique([blockerId, blockedId])
+  @@index([blockedId, blockerId])
+  @@index([blockerId, createdAt(sort: Desc), id(sort: Desc)])
+}
+
+model Mute {
+  id        Int      @id @default(autoincrement())
+  muterId   Int
+  mutedId   Int
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  muter     User     @relation("MuteActor", fields: [muterId], references: [id], onDelete: Cascade)
+  muted     User     @relation("MuteTarget", fields: [mutedId], references: [id], onDelete: Cascade)
+
+  @@unique([muterId, mutedId])
+  @@index([muterId, createdAt(sort: Desc), id(sort: Desc)])
+  @@index([mutedId])
+}
+
+model Session {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId            Int
+  tokenDigest       Bytes     @unique @db.ByteA
+  authVersion       Int
+  authenticatedAt   DateTime  @db.Timestamptz(3)
+  lastSeenAt        DateTime  @db.Timestamptz(3)
+  idleExpiresAt     DateTime  @db.Timestamptz(3)
+  absoluteExpiresAt DateTime  @db.Timestamptz(3)
+  revokedAt         DateTime? @db.Timestamptz(3)
+  deviceLabel       String?   @db.VarChar(100)
+  createdAt         DateTime  @default(now()) @db.Timestamptz(3)
+
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  linkedChallenges  AuthChallenge[]
+
+  @@index([userId, revokedAt, createdAt])
+  @@index([idleExpiresAt])
+  @@index([absoluteExpiresAt])
+}
+
+model AccountToken {
+  id            String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        Int
+  purpose       AccountTokenPurpose
+  tokenDigest   Bytes               @unique @db.ByteA
+  authVersion   Int
+  notBefore     DateTime?           @db.Timestamptz(3) // RECOVER_FACTOR only: earliest redemption (D-03)
+  expiresAt     DateTime            @db.Timestamptz(3)
+  consumedAt    DateTime?           @db.Timestamptz(3)
+  invalidatedAt DateTime?           @db.Timestamptz(3)
+  createdAt     DateTime            @default(now()) @db.Timestamptz(3)
+
+  user          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+  @@index([expiresAt])
+}
+
+model AuthChallenge {
+  id               String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId           Int
+  linkedSessionId  String?          @db.Uuid
+  tokenDigest      Bytes            @unique @db.ByteA
+  purpose          ChallengePurpose
+  authVersion      Int
+  failedAttempts   Int              @default(0)
+  factorVerifiedAt DateTime?        @db.Timestamptz(3)
+  expiresAt        DateTime         @db.Timestamptz(3)
+  consumedAt       DateTime?        @db.Timestamptz(3)
+  createdAt        DateTime         @default(now()) @db.Timestamptz(3)
+
+  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  linkedSession    Session?         @relation(fields: [linkedSessionId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+  @@index([expiresAt])
+}
+
+model MfaEnrollment {
+  id               String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId           Int
+  state            EnrollmentState @default(PENDING)
+  encryptedSecret  Bytes           @db.ByteA
+  nonce            Bytes           @db.ByteA
+  authenticationTag Bytes         @db.ByteA
+  keyVersion       String          @db.VarChar(40)
+  lastAcceptedStep BigInt?
+  pendingExpiresAt DateTime?       @db.Timestamptz(3)
+  confirmedAt      DateTime?       @db.Timestamptz(3)
+  revokedAt        DateTime?       @db.Timestamptz(3)
+  createdAt        DateTime        @default(now()) @db.Timestamptz(3)
+
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recoveryCodes    RecoveryCode[]
+
+  @@index([userId, state])
+  @@index([pendingExpiresAt])
+}
+
+model RecoveryCode {
+  id           String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  enrollmentId String        @db.Uuid
+  codeDigest   Bytes         @unique @db.ByteA
+  consumedAt   DateTime?     @db.Timestamptz(3)
+  createdAt    DateTime      @default(now()) @db.Timestamptz(3)
+
+  enrollment   MfaEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  @@index([enrollmentId, consumedAt])
+}
+
+model DemoInvite {
+  id                   String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tokenDigest          Bytes     @unique @db.ByteA
+  intendedEmailDigest  Bytes?    @db.ByteA
+  issuedById           Int?
+  consumedById         Int?
+  expiresAt            DateTime  @db.Timestamptz(3)
+  consumedAt           DateTime? @db.Timestamptz(3)
+  revokedAt            DateTime? @db.Timestamptz(3)
+  createdAt            DateTime  @default(now()) @db.Timestamptz(3)
+
+  issuedBy             User?     @relation("InviteIssuer", fields: [issuedById], references: [id], onDelete: SetNull)
+  consumedBy           User?     @relation("InviteConsumer", fields: [consumedById], references: [id], onDelete: SetNull)
+
+  @@index([expiresAt])
+  @@index([issuedById, createdAt])
+}
+
+model RateLimit {
+  scope       String   @db.VarChar(64)
+  subjectHash Bytes    @db.ByteA
+  windowStart DateTime @db.Timestamptz(3)
+  expiresAt   DateTime @db.Timestamptz(3)
+  count       Int      @default(0)
+
+  @@id([scope, subjectHash, windowStart])
+  @@index([expiresAt])
+}
+
+model MediaAsset {
+  id              String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ownerId         Int?
+  ownerIdentityKey String       @db.Uuid
+  purpose         MediaPurpose
+  state           MediaState   @default(UPLOADING)
+  stagedExpiresAt DateTime     @db.Timestamptz(3)
+  attachedAt      DateTime?    @db.Timestamptz(3)
+  removedAt       DateTime?    @db.Timestamptz(3)
+  createdAt       DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime     @updatedAt @db.Timestamptz(3)
+
+  owner           User?        @relation("MediaOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  avatarOf        User?        @relation("UserAvatar")
+  imageOf         Post?        @relation("PostImage")
+  variants        MediaVariant[]
+
+  @@index([ownerId, state])
+  @@index([state, stagedExpiresAt])
+}
+
+model MediaVariant {
+  id         String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  assetId    String      @db.Uuid
+  kind       VariantKind
+  objectKey  String      @unique @db.VarChar(200)
+  mimeType   String      @db.VarChar(40)
+  byteSize   Int
+  width      Int
+  height     Int
+  checksum   Bytes       @db.ByteA
+  confirmedAt DateTime?  @db.Timestamptz(3)
+  createdAt  DateTime    @default(now()) @db.Timestamptz(3)
+
+  asset      MediaAsset  @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@unique([assetId, kind])
+}
+
+model AccountExport {
+  id               String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ownerId          Int?
+  ownerIdentityKey String      @db.Uuid
+  requestAuthVersion Int
+  state            ExportState @default(QUEUED)
+  objectKey        String?     @unique @db.VarChar(200)
+  byteSize         Int?
+  checksum         Bytes?      @db.ByteA
+  readyAt          DateTime?   @db.Timestamptz(3)
+  expiresAt        DateTime?   @db.Timestamptz(3)
+  errorCode        String?     @db.VarChar(60)
+  createdAt        DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime    @updatedAt @db.Timestamptz(3)
+
+  owner            User?       @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+
+  @@index([ownerId, createdAt(sort: Desc)])
+  @@index([state, expiresAt])
+}
+
+model AccountDeletion {
+  id               String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId           Int?
+  userIdentityKey  String           @db.Uuid
+  previousLifecycle AccountLifecycle
+  state            DeletionState    @default(REQUESTED)
+  requestedAt      DateTime         @default(now()) @db.Timestamptz(3)
+  graceEndsAt      DateTime         @db.Timestamptz(3)
+  canceledAt       DateTime?        @db.Timestamptz(3)
+  purgeStartedAt   DateTime?        @db.Timestamptz(3)
+  completedAt      DateTime?        @db.Timestamptz(3)
+  updatedAt        DateTime         @updatedAt @db.Timestamptz(3)
+
+  user             User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([state, graceEndsAt])
+  @@index([userIdentityKey, requestedAt])
+}
+
+model MaintenanceJob {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  kind          JobKind
+  resourceKey   String?   @db.Uuid
+  dedupeKey     String    @unique @db.VarChar(200)
+  payload       Json?
+  state         JobState  @default(QUEUED)
+  runAfter      DateTime  @default(now()) @db.Timestamptz(3)
+  leaseToken    String?   @db.Uuid
+  leaseUntil    DateTime? @db.Timestamptz(3)
+  attempts      Int       @default(0)
+  lastErrorCode String?   @db.VarChar(60)
+  finishedAt    DateTime? @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@index([state, runAfter])
+  @@index([state, leaseUntil])
+}
+
+model OperationalQuota {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  scope         String    @db.VarChar(32)
+  subjectKey    String    @db.VarChar(96)
+  metric        String    @db.VarChar(64)
+  windowStart   DateTime  @db.Timestamptz(3)
+  windowEnd     DateTime? @db.Timestamptz(3)
+  limitUnits    BigInt
+  usedUnits     BigInt    @default(0)
+  reservedUnits BigInt    @default(0)
+  updatedAt     DateTime  @updatedAt @db.Timestamptz(3)
+
+  reservationItems QuotaReservationItem[]
+
+  @@unique([scope, subjectKey, metric, windowStart])
+  @@index([windowEnd])
+}
+
+model QuotaReservation {
+  id           String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  operationKey String           @unique @db.Uuid
+  state        ReservationState @default(RESERVED)
+  expiresAt    DateTime         @db.Timestamptz(3)
+  settledAt    DateTime?        @db.Timestamptz(3)
+  createdAt    DateTime         @default(now()) @db.Timestamptz(3)
+
+  items        QuotaReservationItem[]
+
+  @@index([state, expiresAt])
+}
+
+model QuotaReservationItem {
+  reservationId String           @db.Uuid
+  quotaId       String           @db.Uuid
+  reservedUnits BigInt
+  settledUnits  BigInt?
+
+  reservation   QuotaReservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  quota         OperationalQuota @relation(fields: [quotaId], references: [id], onDelete: Restrict)
+
+  @@id([reservationId, quotaId])
+  @@index([quotaId])
+}
+
+model FeatureControl {
+  key         String   @id @db.VarChar(64)
+  enabled     Boolean
+  version     Int      @default(1)
+  updatedById Int?
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  updatedBy   User?    @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+}
+
+model Report {
+  id            String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  reporterId    Int?
+  reporterRef   Bytes?       @db.ByteA
+  targetKind    ReportTarget
+  targetKey     String       @db.Uuid
+  reason        ReportReason
+  explanation   String?      @db.VarChar(500)
+  state         ReportState  @default(PENDING)
+  reviewerId    Int?
+  resolutionNote String?     @db.VarChar(300)
+  resolvedAt    DateTime?    @db.Timestamptz(3)
+  retentionUntil DateTime?   @db.Timestamptz(3)
+  createdAt     DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime     @updatedAt @db.Timestamptz(3)
+
+  reporter      User?        @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: SetNull)
+  reviewer      User?        @relation("ReportReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+  actions       ModerationAction[]
+
+  @@index([state, createdAt, id])
+  @@index([targetKind, targetKey])
+  @@index([retentionUntil])
+}
+
+model ModerationAction {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorId        Int?
+  actorRef       Bytes?    @db.ByteA
+  reportId       String?   @db.Uuid
+  operationKey   String?   @unique @db.Uuid
+  action         String    @db.VarChar(60)
+  targetKind     String    @db.VarChar(40)
+  targetRef      String    @db.VarChar(128)
+  reason         String?   @db.VarChar(300)
+  details        Json?
+  retentionUntil DateTime  @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+
+  actor          User?     @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  report         Report?   @relation(fields: [reportId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt(sort: Desc), id(sort: Desc)])
+  @@index([targetKind, targetRef, createdAt])
+  @@index([retentionUntil])
+}
+
+model MutationReceipt {
+  userId        Int
+  route         String   @db.VarChar(64)
+  key           String   @db.Uuid
+  requestDigest Bytes    @db.ByteA
+  resourceRef   String?  @db.VarChar(128)
+  httpStatus    Int
+  expiresAt     DateTime @db.Timestamptz(3)
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, route, key])
+  @@index([expiresAt])
+}
+
+// D-12: the eight community statistics, refreshed by the maintenance worker
+// every STATS_REFRESH_SECONDS (default 60) with one query; GET /api/stats reads
+// this row. Averages are derived on read (posts / members, follows / members).
+model StatisticsSnapshot {
+  id           Int      @id @default(1)
+  members      Int
+  posts        Int
+  comments     Int
+  likes        Int
+  follows      Int
+  topWord      String?  @db.VarChar(280)
+  topWordCount Int      @default(0)
+  computedAt   DateTime @db.Timestamptz(3)
+}
+
+// D-10: privacy journal. Each row is written in the same transaction as the
+// privacy-relevant change it describes, after that transaction holds the scope's
+// lock, so seq order within one scope is commit order. Payloads carry states and
+// stable keys only, never member text. The maintenance worker groups unshipped
+// rows into hash-chained segments and uploads them to independent write-once
+// object storage (MINGROVE section 6.5).
+model PrivacyJournal {
+  seq        BigInt          @id @default(autoincrement())
+  scopeKey   String          @db.VarChar(140)
+  kind       PrivacyKind
+  payload    Json
+  createdAt  DateTime        @default(now()) @db.Timestamptz(3)
+  segmentId  BigInt?
+
+  segment    JournalSegment? @relation(fields: [segmentId], references: [id], onDelete: Restrict)
+
+  @@index([scopeKey, seq(sort: Desc)])
+  @@index([segmentId])
+  @@index([createdAt])
+}
+
+// A segment is allocated (entries assigned, hash fixed) in one transaction and
+// uploaded afterwards; uploadedAt records the confirmed upload. Its body is
+// rebuilt byte-for-byte from its entries, so a failed upload is retried with the
+// same object key and content.
+model JournalSegment {
+  id         BigInt    @id @default(autoincrement())
+  objectKey  String    @unique @db.VarChar(200)
+  entryCount Int
+  minSeq     BigInt
+  maxSeq     BigInt
+  sha256     Bytes     @unique @db.ByteA
+  prevSha256 Bytes?    @unique @db.ByteA
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  uploadedAt DateTime? @db.Timestamptz(3)
+
+  entries    PrivacyJournal[]
+}
+
+// Additive V2.0 feature models.
+model Bookmark {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  postId    Int
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@index([userId, createdAt(sort: Desc), id(sort: Desc)])
+  @@index([postId])
+}
+
+model NotificationPreference {
+  userId      Int      @id
+  likes       Boolean  @default(true)
+  comments    Boolean  @default(true)
+  follows     Boolean  @default(true)
+  pauseAll    Boolean  @default(false)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id            String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  recipientId   Int
+  actorId       Int
+  kind          NotificationKind
+  targetKey     String           @db.Uuid
+  postId        Int?
+  commentId     Int?
+  dedupeKey     String           @unique @db.VarChar(180)
+  occurredAt    DateTime         @db.Timestamptz(3)
+  readAt        DateTime?        @db.Timestamptz(3)
+  withdrawnAt   DateTime?        @db.Timestamptz(3)
+  suppressedAt  DateTime?        @db.Timestamptz(3)
+  createdAt     DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime         @updatedAt @db.Timestamptz(3)
+
+  recipient     User             @relation("NotificationRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  actor         User             @relation("NotificationActor", fields: [actorId], references: [id], onDelete: Cascade)
+  post          Post?            @relation(fields: [postId], references: [id], onDelete: Cascade)
+  comment       Comment?         @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@index([recipientId, occurredAt(sort: Desc), id(sort: Desc)])
+  @@index([recipientId, actorId])
+  @@index([postId])
+  @@index([commentId])
+}
+
+// D-25: no event key. Events are inserted in the same transaction as the change
+// they describe, so they need no deduplication key that could re-link identities.
+model ActivityEvent {
+  id          BigInt       @id @default(autoincrement())
+  kind        ActivityKind
+  actorId     Int?
+  recipientId Int?
+  subjectKey  String?      @db.Uuid
+  occurredAt  DateTime     @default(now()) @db.Timestamptz(3)
+
+  actor       User?        @relation("ActivityActor", fields: [actorId], references: [id], onDelete: SetNull)
+  recipient   User?        @relation("ActivityRecipient", fields: [recipientId], references: [id], onDelete: SetNull)
+
+  @@index([kind, occurredAt])
+  @@index([actorId, occurredAt])
+  @@index([recipientId, occurredAt])
+  @@index([occurredAt])
+}

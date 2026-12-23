@@ -1,0 +1,39 @@
+# dependencies and build output
+node_modules
+.next
+out
+generated
+*.tsbuildinfo
+next-env.d.ts
+
+# local data and secrets (never commit)
+.env
+.env.*
+!.env.example
+dev.db
+dev.db-journal
+.data
+/legacy-private
+
+# test output
+coverage
+test-results
+playwright-report
+blob-report
+/tests/.tmp
+
+# editors and OS files
+.DS_Store
+__MACOSX
+.idea
+.vscode
+.git
+
+# design tooling caches
+design/architecture/source/_preview
+design/architecture/source/_canvas
+design/architecture/source/fonts
+__pycache__
+
+# benchmark session tokens written by db:seed:benchmark
+/tests/performance/.sessions.json

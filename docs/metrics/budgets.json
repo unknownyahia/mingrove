@@ -1,0 +1,15 @@
+{
+  "about": "Budgets that CI enforces with `node scripts/metrics/collect.mjs --check` (D-35). A budget may change only in a commit that says why, in its message and here. Every load-test p95 must also meet the target recorded with it in docs/performance/results.",
+  "budgets": [
+    { "metric": "tests.total", "min": 150, "why": "Tests are not removed to make a build pass; a deliberate removal lowers this in the same commit and says why." },
+    { "metric": "asvs.pass", "min": 161, "why": "Verified ASVS requirements only go up (ratchet)." },
+    { "metric": "asvs.fail", "max": 3, "why": "The three failing rows are recorded owner decisions (I-12); no new failure without a decision." },
+    { "metric": "problems.closedWithoutGuard", "max": 0, "why": "A problem is closed only with a guard against its repeat (PRINCIPLES.md)." },
+    { "metric": "problems.open", "max": 3, "why": "Open problems are worked down, not collected; more than three means stop and fix." },
+    { "metric": "dependencies.runtime", "max": 20, "why": "Each runtime dependency is a supply-chain and upgrade cost; adding one is a recorded decision." },
+    { "metric": "bundle.home.gzipKiB", "max": 172, "optional": true, "why": "About 10% above the 22 December build (156 KiB); growth past it needs a reason." },
+    { "metric": "bundle.login.gzipKiB", "max": 158, "optional": true, "why": "About 10% above the 22 December build (144 KiB)." },
+    { "metric": "bundle.post.gzipKiB", "max": 172, "optional": true, "why": "About 10% above the 22 December build (156 KiB)." },
+    { "metric": "bundle.staffReports.gzipKiB", "max": 167, "optional": true, "why": "About 10% above the 22 December build (152 KiB)." }
+  ]
+}

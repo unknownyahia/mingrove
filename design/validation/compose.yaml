@@ -1,0 +1,45 @@
+# Disposable proof environment, with no published database or S3 port.
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+    environment:
+      POSTGRES_USER: proof
+      POSTGRES_DB: proof
+      POSTGRES_PASSWORD: ${PROOF_DB_PASSWORD:?generate a temporary fixture password}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "proof", "-d", "proof"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - proof-db:/var/lib/postgresql/data
+  s3:
+    image: chrislusf/seaweedfs:4.58@sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168
+    command: ["mini", "-dir=/data", "-admin.ui=false", "-admin.allowInsecureBind=false"]
+    environment:
+      AWS_ACCESS_KEY_ID: designproof
+      AWS_SECRET_ACCESS_KEY: ${PROOF_S3_PASSWORD:?generate a temporary fixture password}
+    volumes:
+      - proof-objects:/data
+  proof:
+    build:
+      context: ..
+      dockerfile: validation/Dockerfile
+    environment:
+      DESIGN_PROOF: "1"
+      DATABASE_URL: postgresql://proof:${PROOF_DB_PASSWORD}@postgres:5432/proof
+      PROOF_S3_ENDPOINT: http://s3:8333
+      AWS_ACCESS_KEY_ID: designproof
+      AWS_SECRET_ACCESS_KEY: ${PROOF_S3_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      s3:
+        condition: service_started
+    ports:
+      - target: 3000
+        published: "0"
+        host_ip: 127.0.0.1
+volumes:
+  proof-db:
+  proof-objects:

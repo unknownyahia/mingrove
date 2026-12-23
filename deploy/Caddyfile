@@ -1,0 +1,98 @@
+# Ingress for the hosted environment (D-07, D-17; PLAN section 12).
+# Caddy terminates TLS with publicly trusted ACME certificates (TLS 1.2 and
+# 1.3 only by default) and is the only trusted proxy: it overwrites
+# X-Forwarded-For, so the application reads the last entry only when the peer
+# is Caddy (TRUSTED_PROXY_CIDRS).
+#
+# Environment: MINGROVE_DOMAIN (for example demo.example.org), ACME_EMAIL.
+{
+	email {$ACME_EMAIL}
+	servers {
+		protocols h1 h2
+		timeouts {
+			read_header 10s
+			read_body 60s
+			write 90s
+			idle 120s
+		}
+		max_header_size 32KB
+	}
+}
+
+# Plain HTTP: browser pages move to HTTPS; the API refuses instead of
+# redirecting, so a client that sent credentials over HTTP learns of it.
+http://{$MINGROVE_DOMAIN} {
+	@api path /api/*
+	respond @api "HTTPS is required." 403
+	redir https://{host}{uri} 308
+}
+
+{$MINGROVE_DOMAIN} {
+	# Compress documents and API responses; never the notification event
+	# stream, which must reach the browser event by event.
+	encode {
+		zstd
+		gzip
+		match {
+			header Content-Type text/html*
+			header Content-Type text/css*
+			header Content-Type application/json*
+			header Content-Type application/javascript*
+			header Content-Type image/svg+xml*
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		-Server
+		-X-Powered-By
+	}
+
+	# TRACE is never echoed.
+	@trace method TRACE
+	respond @trace 405
+
+	# Maintenance switch for restores (docs/operations/restore.md): while the
+	# flag file exists every request gets the maintenance page with a 503.
+	@maintenance file {
+		root /srv/maintenance
+		try_files enabled
+	}
+	handle @maintenance {
+		error 503
+	}
+	handle_errors 503 {
+		root * /srv/maintenance
+		rewrite * /index.html
+		header Cache-Control "no-store"
+		header Retry-After "600"
+		file_server
+	}
+
+	# Uploads are at most 5 MiB; every other request body is small.
+	@upload path /api/uploads
+	request_body @upload {
+		max_size 6MB
+	}
+	@other not path /api/uploads
+	request_body @other {
+		max_size 64KB
+	}
+
+	reverse_proxy web:3000 {
+		header_up X-Forwarded-For {remote_host}
+		header_up -X-Real-IP
+		# Server-sent events (notifications) need streaming without buffering.
+		flush_interval -1
+		transport http {
+			read_timeout 90s
+			write_timeout 90s
+		}
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

@@ -1,0 +1,9 @@
+# Lint configuration for openapi.yaml:  npx @redocly/cli lint --config design/api/redocly.yaml design/api/openapi.yaml
+extends:
+  - recommended
+rules:
+  # The contract is not published under a licence.
+  info-license: off
+  info-license-strict: off
+  # Health probes have no client errors.
+  operation-4xx-response: off

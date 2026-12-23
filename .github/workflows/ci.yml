@@ -1,0 +1,251 @@
+# Continuous integration (PLAN section 11, "GitHub Actions and quality commands").
+# Actions are pinned to commit SHAs (the comment gives the release); the
+# workflow token can only read the repository.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  npm_config_fund: "false"
+
+jobs:
+  verify:
+    name: Lint, types, contract and unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx prisma validate
+      - run: npx prisma generate
+      - name: Contract artifacts match the OpenAPI document
+        run: npm run contract -- --check
+      - name: Breached-password list matches its recorded digest
+        run: npx tsx scripts/build-password-screen.ts --check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - name: ASVS requirements-to-tests matrix
+        run: npm run asvs:matrix -- --check
+      # Facts written in more than one place agree with the code, and the
+      # decision record and problem log keep their fields (PRINCIPLES.md).
+      - name: Documents agree with the code
+        run: node scripts/ci/docs-check.mjs
+
+  integration:
+    name: PostgreSQL integration and migrations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-bookworm
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C.UTF-8
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      TEST_DATABASE_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Migrations apply to an empty database with the Prisma CLI
+        env:
+          MIGRATION_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/mingrove_cli
+        run: |
+          psql "$TEST_DATABASE_ADMIN_URL" -c "CREATE DATABASE mingrove_cli TEMPLATE template0 ENCODING 'UTF8' LC_COLLATE 'C.UTF-8' LC_CTYPE 'C.UTF-8'"
+          npx prisma migrate deploy
+          npx prisma migrate status
+      - name: The SQL migration path builds the identical schema
+        run: |
+          psql "$TEST_DATABASE_ADMIN_URL" -c "CREATE DATABASE mingrove_sql TEMPLATE template0 ENCODING 'UTF8' LC_COLLATE 'C.UTF-8' LC_CTYPE 'C.UTF-8'"
+          node scripts/dev/apply-migrations.mjs postgresql://postgres:postgres@localhost:5432/mingrove_sql
+          for db in mingrove_cli mingrove_sql; do
+            # \restrict and \unrestrict lines carry a random key per dump.
+            docker exec "${{ job.services.postgres.id }}" pg_dump -U postgres --schema-only --no-owner --exclude-table=_prisma_migrations "$db" \
+              | grep -v -E '^\\(un)?restrict ' > "/tmp/$db.sql"
+          done
+          diff -u /tmp/mingrove_cli.sql /tmp/mingrove_sql.sql
+      - name: Least-privilege roles (migration owner, application without DDL)
+        run: |
+          psql "$TEST_DATABASE_ADMIN_URL" -c "CREATE DATABASE mingrove TEMPLATE template0 ENCODING 'UTF8' LC_COLLATE 'C.UTF-8' LC_CTYPE 'C.UTF-8'"
+          psql postgresql://postgres:postgres@localhost:5432/mingrove -v ON_ERROR_STOP=1 -v app_password=ci-app -v migrate_password=ci-migrate -f deploy/postgres/roles.sql
+          MIGRATION_DATABASE_URL=postgresql://mingrove_migrate:ci-migrate@localhost:5432/mingrove npx prisma migrate deploy
+          node scripts/dev/generate-keys.mjs > "$RUNNER_TEMP/keys.env"
+          set -a; . "$RUNNER_TEMP/keys.env"; set +a
+          APP_URL=http://localhost:3000 DATABASE_URL=postgresql://mingrove_app:ci-app@localhost:5432/mingrove \
+            STORAGE_DRIVER=fs MAIL_DRIVER=log LOG_LEVEL=warn npx tsx prisma/seed/synthetic.ts
+          if psql postgresql://mingrove_app:ci-app@localhost:5432/mingrove -c "CREATE TABLE ddl_check (x int)"; then
+            echo "The application role can change the schema"; exit 1
+          fi
+      - name: Integration tests (every response validated against the contract)
+        run: npm run test:integration
+
+  e2e:
+    name: End-to-end and accessibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-bookworm
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C.UTF-8
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      TEST_DATABASE_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run build
+      # Bundle sizes, test counts, ASVS and problem-log counts against
+      # docs/metrics/budgets.json; the table lands in the run summary.
+      - name: Measures within their budgets
+        run: node scripts/metrics/collect.mjs --check
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Upload the Playwright report and traces on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  image:
+    name: Container image, SBOM and scans
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Free disk space for three image builds and their scans
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .nvmrc, cache: npm }
+      - name: Dependency SBOM (CycloneDX)
+        run: npm sbom --sbom-format cyclonedx --omit dev --package-lock-only > sbom-npm.cdx.json
+      - name: Runtime dependency audit (critical findings block)
+        run: |
+          npm audit --omit=dev --audit-level=critical
+          npm audit --omit=dev --json > npm-audit.json || true
+      - name: Secret scan of the full history
+        run: |
+          git fetch --unshallow --quiet || true
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.1 git /repo --gitleaks-ignore-path /repo/.gitleaksignore --redact --no-banner --verbose
+      # The docker driver builds straight into the daemon's image store, so each
+      # image is stored once instead of again as an exported tarball.
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with: { driver: docker }
+      - name: Build the runtime image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: runtime
+          load: true
+          push: false
+          tags: mingrove:${{ github.sha }}
+      - name: Build the migration image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: migrate
+          load: true
+          push: false
+          tags: mingrove-migrate:${{ github.sha }}
+      - name: Build the database image (PostgreSQL 17 with WAL-G)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: deploy/postgres
+          load: true
+          push: false
+          tags: mingrove-postgres:${{ github.sha }}
+      - name: Smoke test of the three images as production runs them
+        run: bash scripts/ci/image-smoke.sh mingrove:${{ github.sha }} mingrove-migrate:${{ github.sha }} mingrove-postgres:${{ github.sha }}
+      # The README's Docker commands, run as written, then a sign-in, a password
+      # reset by email and journal shipping on the running stack. Builds reuse
+      # the layers above.
+      - name: Local Docker stack (README, Getting started)
+        run: bash scripts/ci/local-stack.sh
+      - name: Image SBOM (CycloneDX)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: mingrove:${{ github.sha }}
+          format: cyclonedx-json
+          output-file: sbom-image.cdx.json
+          upload-artifact: false
+      - name: Image vulnerability scan (critical findings block)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: mingrove:${{ github.sha }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+      - name: Record the image digest
+        run: docker image inspect mingrove:${{ github.sha }} --format '{{.Id}}' > image-digest.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-evidence-${{ github.sha }}
+          path: |
+            sbom-npm.cdx.json
+            sbom-image.cdx.json
+            npm-audit.json
+            image-digest.txt
+          retention-days: 30
+
+  # Apple-silicon Macs run the README's Docker stack as linux/arm64, which the
+  # x86-64 jobs above never build or start (problem P-026, decision D-38).
+  arm64:
+    name: Local Docker stack on arm64
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .nvmrc }
+      - name: Runner architecture and tools
+        run: |
+          uname -m
+          docker version --format 'Docker {{.Server.Version}} on {{.Server.Os}}/{{.Server.Arch}}'
+          docker compose version
+          command -v jq || { sudo apt-get update && sudo apt-get install -y jq; }
+          df -h /
+      - name: Local Docker stack (README, Getting started) on arm64
+        run: bash scripts/ci/local-stack.sh

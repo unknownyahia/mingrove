@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mingrove.invalid/schemas/privacy-journal-1.json",
+  "title": "Mingrove privacy journal segment, format mingrove-privacy-journal/1 (D-10, D-11)",
+  "description": "A segment is UTF-8 NDJSON: the first line validates against $defs/header, every further line against $defs/entry, in ascending seq. The segment's SHA-256 is taken over the whole body including the final newline; the next segment's header.prevSha256 carries it.",
+  "$defs": {
+    "decimal": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,18}$"
+    },
+    "header": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "prevSha256",
+        "minSeq",
+        "maxSeq",
+        "entryCount"
+      ],
+      "properties": {
+        "format": {
+          "const": "mingrove-privacy-journal/1"
+        },
+        "prevSha256": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minSeq": {
+          "$ref": "#/$defs/decimal"
+        },
+        "maxSeq": {
+          "$ref": "#/$defs/decimal"
+        },
+        "entryCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seq",
+        "scope",
+        "kind",
+        "payload",
+        "at"
+      ],
+      "properties": {
+        "seq": {
+          "$ref": "#/$defs/decimal"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "ACCOUNT_STATE",
+            "CREDENTIALS_CHANGED",
+            "PROFILE_CHANGED",
+            "BLOCK_STATE",
+            "CONTENT_STATE"
+          ]
+        },
+        "payload": {
+          "type": "object"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ACCOUNT_STATE",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "pattern": "^account:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              "payload": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "purged",
+                      "by"
+                    ],
+                    "properties": {
+                      "purged": {
+                        "const": true
+                      },
+                      "by": {
+                        "enum": [
+                          "member",
+                          "staff",
+                          "system"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "lifecycle",
+                      "moderation",
+                      "role",
+                      "by"
+                    ],
+                    "properties": {
+                      "lifecycle": {
+                        "enum": [
+                          "PENDING_EMAIL",
+                          "PENDING_MFA",
+                          "ACTIVE",
+                          "DEACTIVATED",
+                          "DELETION_PENDING"
+                        ]
+                      },
+                      "moderation": {
+                        "enum": [
+                          "CLEAR",
+                          "SUSPENDED"
+                        ]
+                      },
+                      "role": {
+                        "enum": [
+                          "MEMBER",
+                          "MODERATOR",
+                          "ADMIN"
+                        ]
+                      },
+                      "graceEndsAt": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "by": {
+                        "enum": [
+                          "member",
+                          "staff",
+                          "system"
+                        ]
+                      },
+                      "actionId": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                      }
+                    }
+                  }
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "CREDENTIALS_CHANGED",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "pattern": "^credentials:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              "payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "reason",
+                  "by"
+                ],
+                "properties": {
+                  "reason": {
+                    "enum": [
+                      "PASSWORD_CHANGED",
+                      "PASSWORD_RESET",
+                      "MFA_REENROLLED",
+                      "RECOVERY_CODES_REGENERATED",
+                      "FACTOR_RECOVERED"
+                    ]
+                  },
+                  "by": {
+                    "enum": [
+                      "member",
+                      "staff",
+                      "system"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "PROFILE_CHANGED",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "pattern": "^profile:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              "payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "fields",
+                  "by"
+                ],
+                "properties": {
+                  "fields": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "enum": [
+                        "username",
+                        "displayName",
+                        "bio",
+                        "avatar"
+                      ]
+                    }
+                  },
+                  "by": {
+                    "enum": [
+                      "member",
+                      "staff",
+                      "system"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "BLOCK_STATE",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "pattern": "^block:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              "payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "blocked",
+                  "by"
+                ],
+                "properties": {
+                  "blocked": {
+                    "type": "boolean"
+                  },
+                  "by": {
+                    "enum": [
+                      "member",
+                      "staff",
+                      "system"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "CONTENT_STATE",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "pattern": "^(post|comment):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              "payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "state",
+                  "by"
+                ],
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "DELETED",
+                      "HIDDEN",
+                      "VISIBLE",
+                      "EDITED"
+                    ]
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "by": {
+                    "enum": [
+                      "member",
+                      "staff",
+                      "system"
+                    ]
+                  },
+                  "actionId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

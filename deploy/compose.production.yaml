@@ -1,0 +1,181 @@
+# Hosted environment (PLAN section 12, D-17): one Linux VM with Caddy, web,
+# worker and PostgreSQL 17 with WAL-G continuous archiving. Object storage and
+# email are managed services. Every secret comes from the environment (the
+# host's secret store); nothing here has a default value.
+#
+#   docker compose -f deploy/compose.production.yaml --env-file /etc/mingrove/env run --rm migrate
+#   docker compose -f deploy/compose.production.yaml --env-file /etc/mingrove/env up -d
+#
+# See docs/operations/deploy.md for the release procedure and
+# docs/operations/restore.md for backups and restores.
+
+name: mingrove
+
+x-app-env: &app-env
+  APP_ENV: ${APP_ENV:?set APP_ENV (demo or production)}
+  APP_URL: https://${MINGROVE_DOMAIN:?set MINGROVE_DOMAIN}
+  DATABASE_URL: postgresql://mingrove_app:${APP_DB_PASSWORD:?}@postgres:5432/mingrove
+  DB_POOL_MAX: "10"
+  TRUSTED_PROXY_CIDRS: 172.30.0.10/32
+  CSRF_HMAC_KEY: ${CSRF_HMAC_KEY:?}
+  CURSOR_HMAC_KEY: ${CURSOR_HMAC_KEY:?}
+  RATE_HMAC_KEY: ${RATE_HMAC_KEY:?}
+  INVITE_HMAC_KEY: ${INVITE_HMAC_KEY:?}
+  AUDIT_HMAC_KEY: ${AUDIT_HMAC_KEY:?}
+  MFA_KEYRING: ${MFA_KEYRING:?}
+  MFA_ACTIVE_KEY_ID: ${MFA_ACTIVE_KEY_ID:?}
+  STORAGE_DRIVER: s3
+  S3_ENDPOINT: ${S3_ENDPOINT:?}
+  S3_REGION: ${S3_REGION:?}
+  S3_BUCKET: ${S3_BUCKET:?}
+  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?}
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?}
+  S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-false}
+  JOURNAL_STORAGE_DRIVER: s3
+  JOURNAL_OBJECT_LOCK: "true"
+  JOURNAL_S3_BUCKET: ${JOURNAL_S3_BUCKET:?}
+  JOURNAL_S3_ACCESS_KEY_ID: ${JOURNAL_S3_ACCESS_KEY_ID:?}
+  JOURNAL_S3_SECRET_ACCESS_KEY: ${JOURNAL_S3_SECRET_ACCESS_KEY:?}
+  MAIL_DRIVER: smtp
+  MAIL_HOST: ${MAIL_HOST:?}
+  MAIL_PORT: ${MAIL_PORT:-587}
+  MAIL_TLS: ${MAIL_TLS:-true}
+  MAIL_USER: ${MAIL_USER:?}
+  MAIL_PASSWORD: ${MAIL_PASSWORD:?}
+  MAIL_FROM: ${MAIL_FROM:?}
+  DEMO_INVITES_REQUIRED: ${DEMO_INVITES_REQUIRED:-true}
+  DEMO_DATASET_LABEL: ${DEMO_DATASET_LABEL:-}
+  LOG_LEVEL: info
+
+services:
+  caddy:
+    image: caddy:2.11.9
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      MINGROVE_DOMAIN: ${MINGROVE_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./maintenance:/srv/maintenance:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: { edge: { ipv4_address: 172.30.0.10 } }
+    depends_on:
+      web: { condition: service_healthy }
+
+  web:
+    image: ${MINGROVE_IMAGE:?set MINGROVE_IMAGE to the released image digest}
+    restart: unless-stopped
+    environment: *app-env
+    read_only: true
+    tmpfs: ["/tmp", "/app/.next/cache"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    deploy:
+      resources:
+        limits: { cpus: "1.5", memory: 1536M }
+    networks: [edge, backend]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  worker:
+    image: ${MINGROVE_IMAGE}
+    restart: unless-stopped
+    environment: *app-env
+    command: ["node_modules/.bin/tsx", "scripts/worker.ts"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      # The worker touches its heartbeat file after every loop.
+      test: ["CMD", "node", "-e", "const s=require('fs').statSync('/tmp/mingrove-worker-heartbeat');process.exit(Date.now()-s.mtimeMs<120000?0:1)"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 1024M }
+    networks: [backend]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  # One-off release job with the migration role (docs/operations/deploy.md).
+  migrate:
+    image: ${MINGROVE_MIGRATE_IMAGE:?set MINGROVE_MIGRATE_IMAGE}
+    environment:
+      MIGRATION_DATABASE_URL: postgresql://mingrove_migrate:${MIGRATE_DB_PASSWORD:?}@postgres:5432/mingrove
+    networks: [backend]
+    profiles: [release]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  postgres:
+    build: ./postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: mingrove
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C.UTF-8 --data-checksums
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      MIGRATE_DB_PASSWORD: ${MIGRATE_DB_PASSWORD}
+      WALG_S3_PREFIX: ${WALG_S3_PREFIX:?}
+      AWS_ENDPOINT: ${WALG_S3_ENDPOINT:?}
+      AWS_REGION: ${WALG_S3_REGION:?}
+      AWS_ACCESS_KEY_ID: ${WALG_ACCESS_KEY_ID:?}
+      AWS_SECRET_ACCESS_KEY: ${WALG_SECRET_ACCESS_KEY:?}
+      AWS_S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-false}
+      WALG_LIBSODIUM_KEY: ${WALG_LIBSODIUM_KEY:?}
+      WALG_LIBSODIUM_KEY_TRANSFORM: hex
+      WALG_COMPRESSION_METHOD: brotli
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    shm_size: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d mingrove"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [backend]
+
+  # Daily base backup and 35-day retention (WAL is archived continuously).
+  backup:
+    build: ./postgres
+    restart: unless-stopped
+    entrypoint: ["/usr/local/bin/backup-loop.sh"]
+    environment:
+      PGHOST: postgres
+      PGUSER: postgres
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: mingrove
+      PGDATA: /var/lib/postgresql/data
+      WALG_S3_PREFIX: ${WALG_S3_PREFIX}
+      AWS_ENDPOINT: ${WALG_S3_ENDPOINT}
+      AWS_REGION: ${WALG_S3_REGION}
+      AWS_ACCESS_KEY_ID: ${WALG_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${WALG_SECRET_ACCESS_KEY}
+      AWS_S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-false}
+      WALG_LIBSODIUM_KEY: ${WALG_LIBSODIUM_KEY}
+      WALG_LIBSODIUM_KEY_TRANSFORM: hex
+      WALG_COMPRESSION_METHOD: brotli
+      BACKUP_HOUR_UTC: "02"
+      RETAIN_FULL_BACKUPS: "35"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data:ro
+    networks: [backend]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+networks:
+  edge:
+    ipam:
+      config: [{ subnet: 172.30.0.0/24 }]
+  backend: {}
+
+volumes:
+  caddy-data:
+  caddy-config:
+  postgres-data:

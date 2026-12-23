@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "mingrove-dev",
+      "credentials": [{ "accessKey": "mingrove-dev", "secretKey": "mingrove-dev-secret-key" }],
+      "actions": ["Read", "Write", "List", "Tagging", "Admin"]
+    }
+  ]
+}

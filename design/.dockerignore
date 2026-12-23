@@ -1,0 +1,9 @@
+**/node_modules
+**/.next
+**/generated
+**/.env
+**/.env.*
+**/*.db
+**/*.sqlite
+**/.DS_Store
+**/test-results

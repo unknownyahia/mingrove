@@ -1,0 +1,498 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mingrove.invalid/schemas/export-1.json",
+  "title": "Mingrove account export, format version 1 (D-14)",
+  "description": "The root schema is manifest.json. Each data file in the ZIP validates against the $defs entry named in the manifest's files[].schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "formatVersion",
+    "release",
+    "generatedAt",
+    "account",
+    "files"
+  ],
+  "properties": {
+    "format": {
+      "const": "mingrove-export"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "release": {
+      "enum": [
+        "V1",
+        "V2"
+      ]
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "account": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "username"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "username": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]{3,30}$"
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "mediaType",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^((account|posts|comments|likes|relationships|bookmarks|notification-preferences)\\.json|media/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-(small|large)\\.webp)$"
+        },
+        "mediaType": {
+          "enum": [
+            "application/json",
+            "image/webp"
+          ]
+        },
+        "schema": {
+          "enum": [
+            "account",
+            "posts",
+            "comments",
+            "likes",
+            "relationships",
+            "bookmarks",
+            "notificationPreferences"
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "records": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "imageFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "small",
+        "large"
+      ],
+      "properties": {
+        "small": {
+          "type": "string",
+          "pattern": "^media/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-small\\.webp$"
+        },
+        "large": {
+          "type": "string",
+          "pattern": "^media/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-large\\.webp$"
+        }
+      }
+    },
+    "account": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "username",
+        "displayName",
+        "email",
+        "bio",
+        "role",
+        "createdAt",
+        "avatar"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "username": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "role": {
+          "enum": [
+            "MEMBER",
+            "MODERATOR",
+            "ADMIN"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "avatar": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/imageFile"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "posts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "content",
+          "createdAt",
+          "image"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 280
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "editedAt": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "moderation": {
+            "enum": [
+              "VISIBLE",
+              "HIDDEN"
+            ]
+          },
+          "image": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "files",
+                  "altText"
+                ],
+                "properties": {
+                  "files": {
+                    "$ref": "#/$defs/imageFile"
+                  },
+                  "altText": {
+                    "type": "string",
+                    "maxLength": 300
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "comments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "postId",
+          "content",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "postId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 220
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "likes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "postId",
+          "createdAt"
+        ],
+        "properties": {
+          "postId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "following",
+        "followers",
+        "blocks",
+        "mutes"
+      ],
+      "properties": {
+        "following": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "member",
+              "since"
+            ],
+            "properties": {
+              "member": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "username"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "username": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{3,30}$"
+                  }
+                }
+              },
+              "since": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "followers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "member",
+              "since"
+            ],
+            "properties": {
+              "member": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "username"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "username": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{3,30}$"
+                  }
+                }
+              },
+              "since": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "member",
+              "since"
+            ],
+            "properties": {
+              "member": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "username"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "username": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{3,30}$"
+                  }
+                }
+              },
+              "since": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "mutes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "member",
+              "since"
+            ],
+            "properties": {
+              "member": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "username"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "username": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{3,30}$"
+                  }
+                }
+              },
+              "since": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    "bookmarks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "postId",
+          "createdAt"
+        ],
+        "properties": {
+          "postId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "notificationPreferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "likes",
+        "comments",
+        "follows",
+        "pauseAll"
+      ],
+      "properties": {
+        "likes": {
+          "type": "boolean"
+        },
+        "comments": {
+          "type": "boolean"
+        },
+        "follows": {
+          "type": "boolean"
+        },
+        "pauseAll": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

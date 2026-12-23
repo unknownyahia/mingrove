@@ -1,0 +1,15 @@
+// Response shapes the browser works with. Types only: erased at build time,
+// so no server code reaches the client bundle.
+export type { AuthView, OwnAccount, OwnPrivacyStatus, PendingChallenge } from "../server/auth/view"
+export type { ImageRef, MemberProfile, MemberSummary, OwnProfile } from "../server/members/dto"
+export type { CommentDto, PostDto } from "../server/posts/dto"
+export type { SessionDto } from "../server/auth/service"
+export type { SafetyListItem } from "../server/social/service"
+export type { CommunityStatsDto } from "../server/stats/service"
+export type { DeletionDto, ExportDto } from "../server/account/service"
+export type { StagedAssetDto } from "../server/media/service"
+export type { NotificationDto, NotificationPreferences } from "../server/notifications/service"
+export type { TrendDto } from "../server/analytics/service"
+export type { ReportDto } from "../server/moderation/reports"
+export type { AuditDto } from "../server/moderation/audit"
+export type { FeatureControlDto, InviteDto, InviteIssued, StaffAccountStatusDto } from "../server/moderation/admin"

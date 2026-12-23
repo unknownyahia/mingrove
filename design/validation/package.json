@@ -1,0 +1,38 @@
+{
+  "name": "mingrove-design-feasibility",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "prisma generate",
+    "typecheck": "tsc --noEmit",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0",
+    "prepare:migrations": "node scripts/prepare-migrations.mjs",
+    "migrate:v1": "prisma migrate deploy",
+    "verify:database": "node scripts/verify-database.mjs",
+    "verify:native": "node scripts/verify-native.mjs",
+    "verify:v2": "node scripts/verify-v2.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1194.0",
+    "@node-rs/argon2": "2.2.2",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "next": "16.5.3",
+    "otplib": "13.6.0",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "prisma": "7.10.1",
+    "typescript": "5.9.3"
+  }
+}

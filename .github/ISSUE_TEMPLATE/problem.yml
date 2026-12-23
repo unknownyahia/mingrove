@@ -1,0 +1,30 @@
+name: Problem
+description: Something is wrong, missing or misleading, in the app, the documents, the tests or the way we work.
+title: "Problem: "
+body:
+  - type: markdown
+    attributes:
+      value: "Problems are welcome: finding them early is the point (PRINCIPLES.md). Each one goes into docs/problems/LOG.md with its root cause and the guard that stops it coming back."
+  - type: textarea
+    id: symptom
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to see it again
+      description: Steps, page or command. Copy the "Reference" code from any error message in the app.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: ["App: members", "App: staff tools", "Security or privacy", "Documentation", "Tests or CI", "Design", "Other"]
+    validations:
+      required: true
+  - type: textarea
+    id: cause
+    attributes:
+      label: Your guess at the cause (optional)

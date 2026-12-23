@@ -1,0 +1,4 @@
+{"format":"mingrove-privacy-journal/1","prevSha256":null,"minSeq":"41","maxSeq":"44","entryCount":3}
+{"seq":"41","scope":"block:00000000-0000-4000-8000-000000000001:00000000-0000-4000-8000-000000000002","kind":"BLOCK_STATE","payload":{"blocked":true,"by":"member"},"at":"2026-12-21T10:00:00.000Z"}
+{"seq":"42","scope":"post:00000000-0000-4000-8000-000000000031","kind":"CONTENT_STATE","payload":{"state":"DELETED","by":"member"},"at":"2026-12-21T10:00:00.000Z"}
+{"seq":"44","scope":"account:00000000-0000-4000-8000-000000000003","kind":"ACCOUNT_STATE","payload":{"lifecycle":"ACTIVE","moderation":"SUSPENDED","role":"MEMBER","by":"staff","actionId":"00000000-0000-4000-8000-000000000900"},"at":"2026-12-21T10:00:00.000Z"}

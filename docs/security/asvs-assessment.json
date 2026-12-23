@@ -1,0 +1,2665 @@
+{
+ "catalog": "OWASP ASVS 5.0.0",
+ "catalogFile": "docs/security/asvs-5.0.0/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv",
+ "catalogSha256": "98c8fe911b9edb403af8ee05d3ce8201ecac2659e313b053890a62847cdcf680",
+ "scope": "Levels 1 and 2",
+ "deployment": "No hosted deployment is planned (owner decision, 22 December 2026): Mingrove runs locally. The Pending rows and the three Fail rows concern the hosted reference deployment in deploy/; they are neither verified nor claimed, and apply again if the app is ever deployed for other people.",
+ "evidence": {
+  "I.auth.register": "tests/integration/auth.test.ts::registers, verifies the email, enrolls the authenticator and opens a member session",
+  "I.auth.breached": "tests/integration/auth.test.ts::refuses breached passwords and passwords built from the member's own details",
+  "I.auth.neutral": "tests/integration/auth.test.ts::reports a taken handle but answers neutrally for a registered email",
+  "I.auth.origin": "tests/integration/auth.test.ts::needs the trusted origin and the application header on pre-authentication posts",
+  "I.auth.verifyOnce": "tests/integration/auth.test.ts::verifies an email link once",
+  "I.auth.uniform": "tests/integration/auth.test.ts::gives the same answer for an unknown email and a wrong password",
+  "I.auth.limit": "tests/integration/auth.test.ts::limits failed passwords per account (D-02)",
+  "I.auth.replay": "tests/integration/auth.test.ts::signs in with the current code and refuses a replayed code",
+  "I.auth.fiveCodes": "tests/integration/auth.test.ts::consumes a challenge after five wrong codes (D-02)",
+  "I.auth.recoveryOnce": "tests/integration/auth.test.ts::accepts each recovery code once",
+  "I.auth.restricted": "tests/integration/auth.test.ts::routes a deactivated account to a restricted reactivation context",
+  "I.auth.sessions": "tests/integration/auth.test.ts::lists sessions, revokes one and logs out",
+  "I.auth.csrf": "tests/integration/auth.test.ts::requires the CSRF value bound to the session",
+  "I.auth.fresh": "tests/integration/auth.test.ts::requires recent authentication and restores it through reauthentication",
+  "I.auth.changePassword": "tests/integration/auth.test.ts::changes the password, revokes other sessions and journals the change",
+  "I.auth.reset": "tests/integration/auth.test.ts::resets a forgotten password, keeps the authenticator and signs out everywhere",
+  "I.auth.lost": "tests/integration/auth.test.ts::waits 72 hours, then removes the factor so the next sign-in enrolls again",
+  "I.auth.lostCancel": "tests/integration/auth.test.ts::is cancelled by a normal sign-in",
+  "I.auth.reenroll": "tests/integration/auth.test.ts::replaces the authenticator with fresh authentication and journals it",
+  "I.social.idem": "tests/integration/social.test.ts::creates a post once per Idempotency-Key and refuses a reused key with other input",
+  "I.social.validate": "tests/integration/social.test.ts::validates content length in code points and refuses actor fields",
+  "I.social.pollution": "tests/integration/social.test.ts::refuses repeated and unknown query parameters (parameter pollution)",
+  "I.social.feed": "tests/integration/social.test.ts::builds the following feed from own and followed authors, newest first, with signed cursors",
+  "I.social.ownerDelete": "tests/integration/social.test.ts::lets only the author delete a post and journals the deletion",
+  "I.social.edit": "tests/integration/social.test.ts::edits a post with an expected version (V2)",
+  "I.social.replyVisibility": "tests/integration/social.test.ts::refuses replies to posts the member cannot see",
+  "I.social.blocks": "tests/integration/social.test.ts::removes follows both ways, hides content in both directions and is journaled",
+  "I.social.profile": "tests/integration/social.test.ts::updates the own profile with a concurrency stamp and journals the field names",
+  "I.social.bookmarks": "tests/integration/social.test.ts::saves visible posts and drops them when they become invisible",
+  "I.media.stage": "tests/integration/media.test.ts::stages a post image as two WebP variants within bounds",
+  "I.media.refuse": "tests/integration/media.test.ts::refuses wrong types, mismatched types, oversize files and extra parts",
+  "I.media.retry": "tests/integration/media.test.ts::replays a retried upload with the same key",
+  "I.media.delivery": "tests/integration/media.test.ts::attaches a staged image to a post and serves it only while the post is visible",
+  "I.media.avatar": "tests/integration/media.test.ts::sets and replaces an avatar, releasing the previous one",
+  "I.life.deactivate": "tests/integration/lifecycle.test.ts::hides the account, then restores it through the verified restricted context",
+  "I.life.delete": "tests/integration/lifecycle.test.ts::requests deletion with a 14-day grace period and cancels it",
+  "I.life.purge": "tests/integration/lifecycle.test.ts::purges the account after the grace period in the ordered steps (D-13)",
+  "I.life.export": "tests/integration/lifecycle.test.ts::builds a ZIP whose manifest and files match the export schema",
+  "I.life.exportCancel": "tests/integration/lifecycle.test.ts::cancels an export when the credentials changed after the request",
+  "I.life.suspendedExport": "tests/integration/lifecycle.test.ts::lets a suspended member use the verified privacy context for an export",
+  "I.journal.ship": "tests/integration/journal.test.ts::ships chained segments whose lines match the segment schema",
+  "I.journal.tamper": "tests/integration/journal.test.ts::retries a failed upload with byte-identical content and detects tampering",
+  "I.journal.restore": "tests/integration/journal.test.ts::re-applies privacy changes made after the recovery point and is idempotent",
+  "I.tx.isolation": "tests/integration/transaction.test.ts::runs at READ COMMITTED with the contract's timeouts",
+  "I.tx.deadlock": "tests/integration/transaction.test.ts::retries a deadlock and reports exhausted retries",
+  "I.tx.pair": "tests/integration/transaction.test.ts::serializes a member pair with the two-key advisory lock",
+  "I.v2.notify": "tests/integration/v2.test.ts::creates, withdraws and reads notifications for likes, replies and follows",
+  "I.v2.prefs": "tests/integration/v2.test.ts::respects preferences, mutes and blocks",
+  "I.v2.stream": "tests/integration/v2.test.ts::streams a content-free inbox signal after commit and limits streams per member (D-23)",
+  "I.mod.bootstrap": "tests/integration/moderation.test.ts::promotes the first administrator once and audits it",
+  "I.mod.reports": "tests/integration/moderation.test.ts::files one open report per target and can block in the same step",
+  "I.mod.queue": "tests/integration/moderation.test.ts::lets staff review the queue with a concurrency stamp",
+  "I.mod.hide": "tests/integration/moderation.test.ts::hides and restores a post with an audited, journaled, idempotent action",
+  "I.mod.fresh": "tests/integration/moderation.test.ts::needs recent authentication for staff mutations",
+  "I.mod.suspend": "tests/integration/moderation.test.ts::suspends a member, revoking sessions, and keeps moderators away from roles",
+  "I.mod.search": "tests/integration/moderation.test.ts::searches accounts by prefix and audits the count without the query",
+  "I.mod.invites": "tests/integration/moderation.test.ts::issues a one-time invitation URL and redeems it when invitations are required",
+  "I.mod.controls": "tests/integration/moderation.test.ts::pauses uploads from the controls page and lets the deployment flag win",
+  "I.mod.revoke": "tests/integration/moderation.test.ts::revokes one member's sessions with an audit row",
+  "I.contract": "tests/setup/contract.ts",
+  "U.html": "tests/unit/hardening.test.ts::renders member text as text: no raw HTML outside the document's constant theme script",
+  "U.eval": "tests/unit/hardening.test.ts::never evaluates strings as code",
+  "U.sql": "tests/unit/hardening.test.ts::only uses parameterized SQL",
+  "U.os": "tests/unit/hardening.test.ts::starts no operating-system commands from the server",
+  "U.tls": "tests/unit/hardening.test.ts::never disables TLS certificate checks",
+  "U.cookies": "tests/unit/hardening.test.ts::use the __Host- prefix with Secure, HttpOnly and SameSite",
+  "U.proto": "tests/unit/hardening.test.ts::rejects prototype keys in JSON bodies (strict schemas)",
+  "U.failClosed": "tests/unit/hardening.test.ts::fails closed when the breached-password list can't be read",
+  "U.text.control": "tests/unit/text-and-validation.test.ts::rejects control and bidirectional override characters",
+  "U.text.like": "tests/unit/text-and-validation.test.ts::escapes LIKE wildcards for literal matching",
+  "U.ids": "tests/unit/text-and-validation.test.ts::accepts canonical positive identifiers only",
+  "U.handles": "tests/unit/text-and-validation.test.ts::validates handles and refuses reserved prefixes",
+  "U.lengths": "tests/unit/text-and-validation.test.ts::limits post and reply text by code points and trims",
+  "U.codes": "tests/unit/text-and-validation.test.ts::validates authenticator codes, tokens and instants",
+  "U.tokens": "tests/unit/crypto-and-cursor.test.ts::creates URL-safe 256-bit tokens",
+  "U.gcm": "tests/unit/crypto-and-cursor.test.ts::seals with AES-GCM bound to its associated data",
+  "U.cursor.roundtrip": "tests/unit/crypto-and-cursor.test.ts::round-trips a position for the same list, filter and viewer",
+  "U.cursor.tamper": "tests/unit/crypto-and-cursor.test.ts::rejects tampering, another viewer, another filter or a wrong arity",
+  "U.ip.untrusted": "tests/unit/client-ip.test.ts::ignores X-Forwarded-For from an untrusted peer",
+  "U.ip.trusted": "tests/unit/client-ip.test.ts::uses the last forwarded entry from a trusted proxy",
+  "U.mfa.seal": "tests/unit/mfa-and-passwords.test.ts::seals each secret to its enrollment and member",
+  "U.mfa.step": "tests/unit/mfa-and-passwords.test.ts::accepts only the current step, once",
+  "U.mfa.recovery": "tests/unit/mfa-and-passwords.test.ts::issues eight distinct recovery codes stored as digests",
+  "U.pw.length": "tests/unit/mfa-and-passwords.test.ts::requires 15 to 128 characters",
+  "U.pw.personal": "tests/unit/mfa-and-passwords.test.ts::refuses personal information and the product name",
+  "U.pw.breached": "tests/unit/mfa-and-passwords.test.ts::refuses passwords from the breached list, case-insensitively",
+  "U.segments": "tests/unit/journal-segment.test.ts::writes deterministic NDJSON whose lines match the schema",
+  "U.contract.wiring": "tests/unit/contract-wiring.test.ts::knows every access code, rate scope and feature",
+  "U.contract.routes": "tests/unit/contract-wiring.test.ts::has one route file per operation",
+  "U.email.fragment": "tests/unit/email-and-routing.test.ts::puts one-time tokens in the URL fragment, never the query",
+  "U.redirects": "tests/unit/email-and-routing.test.ts::accepts only same-site relative destinations",
+  "U.log.redact": "tests/unit/logger.test.ts::redacts credentials at any depth",
+  "U.log.lines": "tests/unit/logger.test.ts::writes one parseable line per event, even with injected newlines",
+  "E.headers": "tests/e2e/auth.spec.ts::guests are sent to sign in, with security headers on every page",
+  "E.uniform": "tests/e2e/auth.spec.ts::a wrong password shows one generic message",
+  "E.enroll": "tests/e2e/auth.spec.ts::first sign-in enrolls an authenticator; later sign-ins need a code",
+  "E.reuse": "tests/e2e/auth.spec.ts::a code can't be reused within its time step",
+  "E.register": "tests/e2e/auth.spec.ts::registration explains the password rules and checks the confirmation",
+  "E.staffDenied": "tests/e2e/staff.spec.ts::members can't open staff pages",
+  "E.staffAudit": "tests/e2e/staff.spec.ts::administrators issue invitations and see the audit trail",
+  "E.lifecycle": "tests/e2e/lifecycle.spec.ts::deactivating hides the account until the member reactivates",
+  "E.mobile": "tests/e2e/mobile.spec.ts::the mobile layout uses the bottom navigation",
+  "E.social": "tests/e2e/social.spec.ts::post, like, reply and delete",
+  "D": "design/DECISIONS.md",
+  "MG": "MINGROVE_DETAILED_DESIGN.md",
+  "OAS": "design/api/openapi.yaml",
+  "TM": "docs/security/threat-model.md",
+  "SEC": "SECURITY.md",
+  "LOG": "docs/operations/logging.md",
+  "KEYS": "docs/operations/keys.md",
+  "DEPLOY": "docs/operations/deploy.md",
+  "CADDY": "deploy/Caddyfile",
+  "PROD": "deploy/compose.production.yaml",
+  "ROLES": "deploy/postgres/roles.sql",
+  "CI": ".github/workflows/ci.yml",
+  "DOCKERIGNORE": ".dockerignore",
+  "ESLINT": "eslint.config.mjs"
+ },
+ "requirements": {
+  "V1.1.1": {
+   "status": "Pass",
+   "component": "API wrapper",
+   "verification": "JSON bodies are parsed once by the API wrapper, then validated with strict Zod schemas; no later decoding.",
+   "evidence": [
+    "lib/server/http/route.ts",
+    "I.social.validate",
+    "U.proto"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V1.1.2": {
+   "status": "Pass",
+   "component": "Web interface, API",
+   "verification": "React escapes text at render; API output is serialized with JSON.stringify; the only raw HTML is a constant script in _document.",
+   "evidence": [
+    "U.html",
+    "lib/server/http/route.ts"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V1.2.1": {
+   "status": "Pass",
+   "component": "Web interface",
+   "verification": "Member text is rendered as React text nodes; source scan forbids raw HTML.",
+   "evidence": [
+    "U.html",
+    "E.social"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V1.2.2": {
+   "status": "Pass",
+   "component": "Web interface",
+   "verification": "Client URLs encode values with encodeURIComponent or URLSearchParams; cursors are base64url.",
+   "evidence": [
+    "lib/client/api.ts",
+    "pages/search.tsx",
+    "U.cursor.roundtrip"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V1.2.3": {
+   "status": "Pass",
+   "component": "API, pages",
+   "verification": "JSON responses use JSON.stringify; page props are serialized by Next.js.",
+   "evidence": [
+    "lib/server/http/route.ts",
+    "I.contract"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V1.2.4": {
+   "status": "Pass",
+   "component": "Data access",
+   "verification": "Prisma queries and tagged-template SQL only; source scan forbids unsafe raw SQL and request data in Prisma.raw.",
+   "evidence": [
+    "U.sql",
+    "lib/server/policy.ts"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V1.2.5": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "The server starts no operating-system commands (source scan).",
+   "evidence": [
+    "U.os"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V1.2.6": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No LDAP directory is used."
+  },
+  "V1.2.7": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No XML or XPath queries are used."
+  },
+  "V1.2.8": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No LaTeX processing."
+  },
+  "V1.2.9": {
+   "status": "Pass",
+   "component": "Search",
+   "verification": "Search terms are matched with escaped LIKE patterns; no regular expression is built from member input.",
+   "evidence": [
+    "U.text.like",
+    "lib/server/search/service.ts"
+   ],
+   "wp": "WP12",
+   "note": ""
+  },
+  "V1.3.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "Members enter plain text only; there is no HTML or rich-text input."
+  },
+  "V1.3.2": {
+   "status": "Pass",
+   "component": "Web interface, server",
+   "verification": "No eval or string-to-code features (source scan); the production CSP has no 'unsafe-eval'.",
+   "evidence": [
+    "U.eval",
+    "E.headers"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V1.3.3": {
+   "status": "Pass",
+   "component": "Validation",
+   "verification": "Text fields refuse control and bidirectional override characters; images are decoded and re-encoded before use.",
+   "evidence": [
+    "U.text.control",
+    "I.media.refuse",
+    "I.media.stage"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V1.3.4": {
+   "status": "Pass",
+   "component": "Uploads",
+   "verification": "Only JPEG, PNG and WebP are accepted, and every image is re-encoded as WebP; SVG is refused.",
+   "evidence": [
+    "I.media.refuse",
+    "I.media.stage"
+   ],
+   "wp": "WP6",
+   "note": ""
+  },
+  "V1.3.5": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No member-supplied markup, templates, stylesheets or Markdown are rendered."
+  },
+  "V1.3.6": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "The server makes no requests to member-supplied URLs; outbound calls go only to the configured storage and mail endpoints."
+  },
+  "V1.3.7": {
+   "status": "Pass",
+   "component": "Email",
+   "verification": "Email bodies are plain text built in code; member values are inserted as text, never as templates.",
+   "evidence": [
+    "lib/server/mail/templates.ts",
+    "U.email.fragment"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V1.3.8": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No JNDI (Java) is used."
+  },
+  "V1.3.9": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No memcache is used."
+  },
+  "V1.3.10": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No printf-style format strings are built from untrusted input (JavaScript template literals only)."
+  },
+  "V1.3.11": {
+   "status": "Pass",
+   "component": "Email",
+   "verification": "Recipient addresses pass the email schema; subjects are constants; nodemailer encodes headers.",
+   "evidence": [
+    "lib/server/validation.ts",
+    "lib/server/mail/templates.ts",
+    "U.email.fragment"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V1.4.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "Memory-safe runtime (JavaScript on Node.js); native image decoding is delegated to libvips through sharp with pixel limits (V5.2.1)."
+  },
+  "V1.4.2": {
+   "status": "Pass",
+   "component": "Validation",
+   "verification": "Identifiers are bounded to 32-bit integers and lengths to code-point limits.",
+   "evidence": [
+    "U.ids",
+    "U.lengths"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V1.4.3": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "Memory is managed by the JavaScript runtime."
+  },
+  "V1.5.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "The application parses no XML from untrusted sources (the S3 client parses responses from the configured storage only)."
+  },
+  "V1.5.2": {
+   "status": "Pass",
+   "component": "API wrapper",
+   "verification": "Bodies are JSON parsed into plain data and validated with strict schemas; no object deserialization.",
+   "evidence": [
+    "U.proto",
+    "I.social.validate"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V2.1.1": {
+   "status": "Pass",
+   "component": "Contract",
+   "verification": "Every operation's input schema, limits and error codes are documented in the OpenAPI contract.",
+   "evidence": [
+    "OAS",
+    "U.contract.wiring"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V2.1.2": {
+   "status": "Pass",
+   "component": "Contract",
+   "verification": "Combined-field rules are documented (for example imageAssetId with imageAltText, report target kinds).",
+   "evidence": [
+    "OAS",
+    "I.media.delivery",
+    "I.mod.reports"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V2.1.3": {
+   "status": "Pass",
+   "component": "Design",
+   "verification": "Per-member and global limits are documented (rate limits, quotas, invitation caps).",
+   "evidence": [
+    "MG",
+    "D#D-28",
+    "lib/server/config.ts"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V2.2.1": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Positive validation against strict schemas (allowlisted fields, formats and lengths).",
+   "evidence": [
+    "U.handles",
+    "U.lengths",
+    "I.social.validate"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V2.2.2": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Validation runs server-side in the API wrapper for every operation; client checks are only for usability.",
+   "evidence": [
+    "lib/server/http/route.ts",
+    "I.social.validate"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V2.2.3": {
+   "status": "Pass",
+   "component": "Services",
+   "verification": "Related items are checked together (image and alternative text, report target and kind, expected versions).",
+   "evidence": [
+    "I.media.delivery",
+    "I.social.edit",
+    "I.mod.reports"
+   ],
+   "wp": "WP4",
+   "note": ""
+  },
+  "V2.3.1": {
+   "status": "Pass",
+   "component": "Authentication",
+   "verification": "Each step requires the previous one: email verification, then authenticator enrollment, then a session; restricted contexts for lifecycle actions.",
+   "evidence": [
+    "I.auth.register",
+    "I.auth.restricted",
+    "E.enroll"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V2.3.2": {
+   "status": "Pass",
+   "component": "Services",
+   "verification": "Documented limits are enforced: rate limits, quotas, invitation caps, one open report per target.",
+   "evidence": [
+    "I.auth.limit",
+    "I.mod.reports",
+    "I.mod.invites"
+   ],
+   "wp": "WP5",
+   "note": ""
+  },
+  "V2.3.3": {
+   "status": "Pass",
+   "component": "Data access",
+   "verification": "Business operations run in one database transaction with retries on serialization failures.",
+   "evidence": [
+    "I.tx.isolation",
+    "I.tx.deadlock"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V2.3.4": {
+   "status": "Pass",
+   "component": "Data access",
+   "verification": "Limited resources use locks and reservations (member-pair advisory locks, quota reservations, unique constraints).",
+   "evidence": [
+    "I.tx.pair",
+    "D#D-28"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V2.4.1": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Per-account and per-IP rate limits on every expensive or sensitive operation.",
+   "evidence": [
+    "I.auth.limit",
+    "lib/server/rateLimit.ts",
+    "U.contract.wiring"
+   ],
+   "wp": "WP5",
+   "note": ""
+  },
+  "V3.2.1": {
+   "status": "Pass",
+   "component": "API, media",
+   "verification": "API responses are JSON with nosniff and CSP default-src 'none'; media is served as image/webp with nosniff.",
+   "evidence": [
+    "E.headers",
+    "lib/server/http/route.ts",
+    "lib/server/media/service.ts"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V3.2.2": {
+   "status": "Pass",
+   "component": "Web interface",
+   "verification": "Member text is set as text nodes by React (source scan forbids raw HTML).",
+   "evidence": [
+    "U.html"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V3.3.1": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "On HTTPS the cookies are __Host- prefixed and Secure.",
+   "evidence": [
+    "U.cookies"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V3.3.2": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "SameSite=Lax on session and challenge cookies; state changes also need the CSRF header.",
+   "evidence": [
+    "U.cookies",
+    "I.auth.csrf"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V3.3.3": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "__Host- prefix on every cookie when served over HTTPS.",
+   "evidence": [
+    "U.cookies"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V3.3.4": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "HttpOnly on session and challenge cookies.",
+   "evidence": [
+    "U.cookies"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V3.4.1": {
+   "status": "Pending",
+   "component": "Ingress",
+   "verification": "HSTS is sent by Caddy and by the application whenever APP_URL is HTTPS. Verify the header on the staged host.",
+   "evidence": [
+    "CADDY",
+    "proxy.ts",
+    "lib/server/http/route.ts"
+   ],
+   "wp": "WP15",
+   "note": "Needs the staged HTTPS deployment."
+  },
+  "V3.4.2": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "No CORS headers are sent; the API is same-origin only.",
+   "evidence": [
+    "E.headers"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V3.4.3": {
+   "status": "Pass",
+   "component": "Web interface",
+   "verification": "Nonce-based CSP with strict-dynamic, no unsafe-inline or unsafe-eval, frame-ancestors 'none'.",
+   "evidence": [
+    "E.headers",
+    "proxy.ts"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V3.4.4": {
+   "status": "Pass",
+   "component": "All responses",
+   "verification": "X-Content-Type-Options: nosniff on pages, API, media and static assets.",
+   "evidence": [
+    "E.headers",
+    "next.config.mjs"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V3.4.5": {
+   "status": "Pass",
+   "component": "All responses",
+   "verification": "Referrer-Policy: no-referrer.",
+   "evidence": [
+    "E.headers"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V3.4.6": {
+   "status": "Pass",
+   "component": "Pages, API",
+   "verification": "CSP frame-ancestors 'none' (and X-Frame-Options DENY).",
+   "evidence": [
+    "E.headers"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V3.5.1": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "State changes need the session-bound CSRF header; pre-authentication posts need the trusted Origin and the application header.",
+   "evidence": [
+    "I.auth.csrf",
+    "I.auth.origin"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V3.5.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "The application does not rely on CORS preflight; V3.5.1 controls apply to every request."
+  },
+  "V3.5.3": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Every state change uses POST, PUT, PATCH or DELETE; GET operations are read-only; pages accept GET and HEAD only.",
+   "evidence": [
+    "OAS",
+    "E.headers"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V3.5.4": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "Mingrove is a single application on one origin."
+  },
+  "V3.5.5": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No window.postMessage listeners; the same-origin BroadcastChannel message carries no data and only triggers a session refresh."
+  },
+  "V3.7.1": {
+   "status": "Pass",
+   "component": "Web interface",
+   "verification": "Current React and Next.js; no plugins or deprecated client technologies.",
+   "evidence": [
+    "package.json"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V3.7.2": {
+   "status": "Pass",
+   "component": "Web interface",
+   "verification": "Post-sign-in redirects accept same-site relative paths only.",
+   "evidence": [
+    "U.redirects",
+    "lib/server/pages.ts"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V4.1.1": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Every response's content type is checked against the contract in the integration suite.",
+   "evidence": [
+    "I.contract"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V4.1.2": {
+   "status": "Pending",
+   "component": "Ingress",
+   "verification": "Caddy redirects browser pages to HTTPS and answers plain-HTTP API requests with 403 instead of redirecting.",
+   "evidence": [
+    "CADDY"
+   ],
+   "wp": "WP15",
+   "note": "Needs the staged HTTPS deployment."
+  },
+  "V4.1.3": {
+   "status": "Pass",
+   "component": "Ingress, API",
+   "verification": "Only X-Forwarded-For from the trusted proxy is used, and Caddy overwrites it; the CSP nonce header is always overwritten by the proxy.",
+   "evidence": [
+    "U.ip.untrusted",
+    "U.ip.trusted",
+    "CADDY",
+    "proxy.ts"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V4.2.1": {
+   "status": "Pending",
+   "component": "Ingress",
+   "verification": "Caddy and Node.js parse HTTP/1.1 strictly (Content-Length and Transfer-Encoding conflicts refused). Verify with a request-smuggling scan on the staged host.",
+   "evidence": [
+    "CADDY"
+   ],
+   "wp": "WP15",
+   "note": "Needs the staged deployment."
+  },
+  "V4.3.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No GraphQL."
+  },
+  "V4.3.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No GraphQL."
+  },
+  "V4.4.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No WebSockets; live notifications use server-sent events over the authenticated HTTPS session."
+  },
+  "V4.4.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No WebSockets."
+  },
+  "V4.4.3": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No WebSockets."
+  },
+  "V4.4.4": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No WebSockets."
+  },
+  "V5.1.1": {
+   "status": "Pass",
+   "component": "Uploads",
+   "verification": "Permitted types, sizes and pixel limits are documented per upload purpose.",
+   "evidence": [
+    "MG",
+    "OAS"
+   ],
+   "wp": "WP6",
+   "note": ""
+  },
+  "V5.2.1": {
+   "status": "Pass",
+   "component": "Uploads",
+   "verification": "Byte limits (2 MiB avatar, 5 MiB post image), a 20-megapixel limit and two concurrent decodes.",
+   "evidence": [
+    "I.media.refuse",
+    "lib/server/media/images.ts"
+   ],
+   "wp": "WP6",
+   "note": ""
+  },
+  "V5.2.2": {
+   "status": "Pass",
+   "component": "Uploads",
+   "verification": "The declared type must match the detected content; the image is decoded and re-encoded.",
+   "evidence": [
+    "I.media.refuse"
+   ],
+   "wp": "WP6",
+   "note": ""
+  },
+  "V5.2.3": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No archives are accepted. Compressed image formats are bounded by the pixel limit before decoding (V5.2.1)."
+  },
+  "V5.3.1": {
+   "status": "Pass",
+   "component": "Storage",
+   "verification": "Uploads go to private object storage and are only served through the authorizing media route as image/webp.",
+   "evidence": [
+    "I.media.delivery"
+   ],
+   "wp": "WP6",
+   "note": ""
+  },
+  "V5.3.2": {
+   "status": "Pass",
+   "component": "Storage",
+   "verification": "Object keys are generated from UUIDs; member filenames are never used in paths.",
+   "evidence": [
+    "lib/server/media/service.ts",
+    "I.media.stage"
+   ],
+   "wp": "WP6",
+   "note": ""
+  },
+  "V5.4.1": {
+   "status": "Pass",
+   "component": "Uploads, exports",
+   "verification": "Member filenames are ignored; export downloads use a generated name in Content-Disposition.",
+   "evidence": [
+    "lib/server/account/service.ts",
+    "I.life.export"
+   ],
+   "wp": "WP10",
+   "note": ""
+  },
+  "V5.4.2": {
+   "status": "Pass",
+   "component": "Exports",
+   "verification": "Served filenames are generated ASCII names.",
+   "evidence": [
+    "lib/server/account/service.ts"
+   ],
+   "wp": "WP10",
+   "note": ""
+  },
+  "V5.4.3": {
+   "status": "Fail",
+   "component": "Uploads",
+   "verification": "Uploaded files are not scanned by an antivirus engine. Every image is fully decoded and re-encoded to WebP, so no original bytes are stored or served (D-30).",
+   "evidence": [
+    "D#D-30",
+    "I.media.stage"
+   ],
+   "wp": "WP6",
+   "note": "Owner decision: add a scanner (for example a ClamAV sidecar) or record a risk acceptance."
+  },
+  "V6.1.1": {
+   "status": "Pass",
+   "component": "Authentication",
+   "verification": "Rate limits, failure counters and lockout behaviour are documented.",
+   "evidence": [
+    "D#D-02",
+    "MG",
+    "lib/server/rateLimit.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.1.2": {
+   "status": "Pass",
+   "component": "Passwords",
+   "verification": "Context-specific words are documented: the member's handle, display name, email local part and the product name.",
+   "evidence": [
+    "D#D-08",
+    "lib/server/auth/password.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.1.3": {
+   "status": "Pass",
+   "component": "Authentication",
+   "verification": "All pathways are documented together: password with TOTP, recovery codes, password reset, lost-factor recovery and fresh authentication.",
+   "evidence": [
+    "MG",
+    "D#D-03"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.2.1": {
+   "status": "Pass",
+   "component": "Passwords",
+   "verification": "Minimum 15 characters.",
+   "evidence": [
+    "U.pw.length",
+    "I.auth.breached"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.2.2": {
+   "status": "Pass",
+   "component": "Passwords",
+   "verification": "Members can change their password.",
+   "evidence": [
+    "I.auth.changePassword"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.2.3": {
+   "status": "Pass",
+   "component": "Passwords",
+   "verification": "Change requires the current and the new password.",
+   "evidence": [
+    "I.auth.changePassword"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.2.4": {
+   "status": "Pass",
+   "component": "Passwords",
+   "verification": "New passwords are checked against a 140,900-entry breached list (every entry of at least 15 characters from the 10-million list; shorter ones fail the length rule).",
+   "evidence": [
+    "U.pw.breached",
+    "I.auth.breached",
+    "data/README.md"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.2.5": {
+   "status": "Pass",
+   "component": "Passwords",
+   "verification": "No composition rules.",
+   "evidence": [
+    "U.pw.breached"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.2.6": {
+   "status": "Pass",
+   "component": "Web interface",
+   "verification": "Password fields use type=password with an optional show toggle.",
+   "evidence": [
+    "pages/login.tsx",
+    "E.register"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V6.2.7": {
+   "status": "Pass",
+   "component": "Web interface",
+   "verification": "Paste and password managers work (no paste blocking; autocomplete attributes set).",
+   "evidence": [
+    "pages/login.tsx",
+    "pages/register.tsx"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V6.2.8": {
+   "status": "Pass",
+   "component": "Passwords",
+   "verification": "Passwords are verified exactly as entered (no trimming or case change).",
+   "evidence": [
+    "lib/server/validation.ts",
+    "I.auth.uniform"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.2.9": {
+   "status": "Pass",
+   "component": "Passwords",
+   "verification": "Up to 128 characters are accepted.",
+   "evidence": [
+    "U.pw.length"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.2.10": {
+   "status": "Pass",
+   "component": "Passwords",
+   "verification": "No periodic rotation; passwords change only on member action or reset.",
+   "evidence": [
+    "MG"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.2.11": {
+   "status": "Pass",
+   "component": "Passwords",
+   "verification": "The documented context-specific words are refused.",
+   "evidence": [
+    "U.pw.personal",
+    "I.auth.breached"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.2.12": {
+   "status": "Pass",
+   "component": "Passwords",
+   "verification": "Breached passwords are refused at registration, change and reset.",
+   "evidence": [
+    "I.auth.breached",
+    "U.pw.breached"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.3.1": {
+   "status": "Pass",
+   "component": "Authentication",
+   "verification": "Per-account and per-IP password limits, five wrong codes per challenge, ten per account per 15 minutes.",
+   "evidence": [
+    "I.auth.limit",
+    "I.auth.fiveCodes"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.3.2": {
+   "status": "Pass",
+   "component": "Accounts",
+   "verification": "No default accounts; the first administrator is provisioned once by an operator command; the synthetic seed refuses hosted environments.",
+   "evidence": [
+    "I.mod.bootstrap",
+    "prisma/seed/synthetic.ts"
+   ],
+   "wp": "WP12",
+   "note": ""
+  },
+  "V6.3.3": {
+   "status": "Pass",
+   "component": "Authentication",
+   "verification": "Every account must enroll TOTP before it gets a session.",
+   "evidence": [
+    "I.auth.register",
+    "E.enroll"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.3.4": {
+   "status": "Pass",
+   "component": "Authentication",
+   "verification": "Every route belongs to a contract operation with a declared access rule; no undocumented pathway exists.",
+   "evidence": [
+    "U.contract.routes",
+    "U.contract.wiring"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.4.1": {
+   "status": "Pass",
+   "component": "Tokens",
+   "verification": "Verification, reset and invitation tokens are 256-bit random, single use and expire (24 h, 30 min, 72 h).",
+   "evidence": [
+    "I.auth.verifyOnce",
+    "I.mod.invites",
+    "U.tokens"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.4.2": {
+   "status": "Pass",
+   "component": "Authentication",
+   "verification": "No password hints or secret questions.",
+   "evidence": [
+    "MG"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.4.3": {
+   "status": "Pass",
+   "component": "Recovery",
+   "verification": "Password reset keeps the authenticator, so the next sign-in still needs TOTP.",
+   "evidence": [
+    "I.auth.reset"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.4.4": {
+   "status": "Pass",
+   "component": "Recovery",
+   "verification": "Lost-factor recovery needs the password, the emailed token and a 72-hour wait (D-03).",
+   "evidence": [
+    "I.auth.lost",
+    "I.auth.lostCancel"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.5.1": {
+   "status": "Pass",
+   "component": "MFA",
+   "verification": "TOTP steps and recovery codes are accepted once.",
+   "evidence": [
+    "I.auth.replay",
+    "I.auth.recoveryOnce",
+    "U.mfa.step",
+    "E.reuse"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.5.2": {
+   "status": "Pass",
+   "component": "MFA",
+   "verification": "Recovery codes carry 120 bits of entropy, so a SHA-256 digest is sufficient; only digests are stored.",
+   "evidence": [
+    "U.mfa.recovery",
+    "lib/server/auth/mfa.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.5.3": {
+   "status": "Pass",
+   "component": "MFA",
+   "verification": "TOTP seeds and recovery codes come from the operating system CSPRNG.",
+   "evidence": [
+    "lib/server/auth/mfa.ts",
+    "U.mfa.recovery"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.5.4": {
+   "status": "Pass",
+   "component": "MFA",
+   "verification": "TOTP codes have 6 digits; recovery codes 120 bits.",
+   "evidence": [
+    "U.codes",
+    "U.mfa.recovery"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.5.5": {
+   "status": "Pass",
+   "component": "MFA",
+   "verification": "A TOTP code is valid only in its own 30-second step (D-21).",
+   "evidence": [
+    "U.mfa.step",
+    "I.auth.replay"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V6.6.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No phone or SMS authentication."
+  },
+  "V6.6.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No out-of-band authenticator. Emailed links are account-recovery tokens bound to one account and purpose (V6.4.1)."
+  },
+  "V6.6.3": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No out-of-band authentication codes; emailed tokens have 256 bits of entropy."
+  },
+  "V6.8.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No external identity providers."
+  },
+  "V6.8.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No external identity providers or signed assertions."
+  },
+  "V6.8.3": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No SAML."
+  },
+  "V6.8.4": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No external identity providers."
+  },
+  "V7.1.1": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "Idle and absolute limits are documented with their risk analysis (D-05).",
+   "evidence": [
+    "D#D-05"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V7.1.2": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "Concurrent sessions are capped (five for members, two for staff) and the oldest is revoked (D-05).",
+   "evidence": [
+    "D#D-05",
+    "lib/server/auth/sessions.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V7.1.3": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No federated identity or SSO."
+  },
+  "V7.2.1": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "Opaque session tokens are verified against the database on every request.",
+   "evidence": [
+    "I.auth.sessions",
+    "lib/server/auth/principal.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V7.2.2": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "Reference tokens created per sign-in.",
+   "evidence": [
+    "I.auth.sessions"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V7.2.3": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "256-bit tokens from the CSPRNG, stored as digests.",
+   "evidence": [
+    "U.tokens",
+    "lib/server/auth/sessions.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V7.2.4": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "A new session token is issued on sign-in, fresh authentication and password change; the old one ends.",
+   "evidence": [
+    "I.auth.fresh",
+    "I.auth.changePassword"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V7.3.1": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "Inactivity timeout of 7 days for members and 30 minutes for staff (D-05).",
+   "evidence": [
+    "D#D-05",
+    "lib/server/auth/sessions.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V7.3.2": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "Absolute lifetime of 30 days for members and 8 hours for staff (D-05).",
+   "evidence": [
+    "D#D-05",
+    "lib/server/auth/sessions.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V7.4.1": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "Signed-out and expired sessions are refused.",
+   "evidence": [
+    "I.auth.sessions"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V7.4.2": {
+   "status": "Pass",
+   "component": "Accounts",
+   "verification": "Suspension, deactivation and deletion revoke every session.",
+   "evidence": [
+    "I.mod.suspend",
+    "I.life.deactivate",
+    "I.life.delete"
+   ],
+   "wp": "WP10",
+   "note": ""
+  },
+  "V7.4.3": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "Password change, reset, factor recovery and re-enrollment revoke the other sessions automatically.",
+   "evidence": [
+    "I.auth.changePassword",
+    "I.auth.reenroll",
+    "I.auth.reset"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V7.4.4": {
+   "status": "Pass",
+   "component": "Web interface",
+   "verification": "Sign out is visible on every member page, including the mobile top bar.",
+   "evidence": [
+    "E.mobile",
+    "E.enroll"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V7.4.5": {
+   "status": "Pass",
+   "component": "Administration",
+   "verification": "Administrators revoke one member's sessions or every session.",
+   "evidence": [
+    "I.mod.revoke"
+   ],
+   "wp": "WP12",
+   "note": ""
+  },
+  "V7.5.1": {
+   "status": "Pass",
+   "component": "Authentication",
+   "verification": "Password change, factor replacement, privacy actions and staff mutations need authentication within the last 5 minutes.",
+   "evidence": [
+    "I.auth.fresh",
+    "I.mod.fresh",
+    "I.auth.reenroll"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V7.5.2": {
+   "status": "Pass",
+   "component": "Sessions",
+   "verification": "Members see their sessions and revoke one or all after fresh authentication.",
+   "evidence": [
+    "I.auth.sessions"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V7.6.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No relying parties or identity providers."
+  },
+  "V7.6.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No federated sign-in; sessions start only from an explicit sign-in."
+  },
+  "V8.1.1": {
+   "status": "Pass",
+   "component": "Design",
+   "verification": "Function and data access rules are documented per operation (access codes) and in the visibility policy.",
+   "evidence": [
+    "OAS",
+    "MG",
+    "lib/server/auth/access.ts"
+   ],
+   "wp": "WP4",
+   "note": ""
+  },
+  "V8.1.2": {
+   "status": "Pass",
+   "component": "Design",
+   "verification": "Field-level output is defined by explicit DTO allowlists; writable fields by strict input schemas.",
+   "evidence": [
+    "MG",
+    "OAS"
+   ],
+   "wp": "WP4",
+   "note": ""
+  },
+  "V8.2.1": {
+   "status": "Pass",
+   "component": "API, pages",
+   "verification": "Staff and administrator functions are refused to members.",
+   "evidence": [
+    "E.staffDenied",
+    "I.mod.suspend"
+   ],
+   "wp": "WP12",
+   "note": ""
+  },
+  "V8.2.2": {
+   "status": "Pass",
+   "component": "Services",
+   "verification": "Object access is checked against ownership and visibility (posts, replies, media, exports).",
+   "evidence": [
+    "I.social.ownerDelete",
+    "I.social.replyVisibility",
+    "I.media.delivery",
+    "I.life.export"
+   ],
+   "wp": "WP4",
+   "note": ""
+  },
+  "V8.2.3": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Closed DTO schemas: every response is validated against the contract, so no extra fields leave the server; actor fields in input are refused.",
+   "evidence": [
+    "I.contract",
+    "I.social.validate"
+   ],
+   "wp": "WP4",
+   "note": ""
+  },
+  "V8.3.1": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Authorization runs in the server-side API wrapper and services, never in the client.",
+   "evidence": [
+    "lib/server/http/route.ts",
+    "U.contract.wiring"
+   ],
+   "wp": "WP4",
+   "note": ""
+  },
+  "V8.4.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "Single-tenant application."
+  },
+  "V9.1.1": {
+   "status": "Pass",
+   "component": "Pagination",
+   "verification": "List cursors are HMAC-SHA256 signed and verified before use.",
+   "evidence": [
+    "U.cursor.tamper"
+   ],
+   "wp": "WP4",
+   "note": "The only self-contained tokens are pagination cursors; they grant no access."
+  },
+  "V9.1.2": {
+   "status": "Pass",
+   "component": "Pagination",
+   "verification": "One fixed algorithm (HMAC-SHA256); the token carries no algorithm field.",
+   "evidence": [
+    "lib/server/cursor.ts"
+   ],
+   "wp": "WP4",
+   "note": ""
+  },
+  "V9.1.3": {
+   "status": "Pass",
+   "component": "Pagination",
+   "verification": "The key comes from server configuration only.",
+   "evidence": [
+    "lib/server/cursor.ts",
+    "KEYS"
+   ],
+   "wp": "WP4",
+   "note": ""
+  },
+  "V9.2.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "Cursors carry no validity period; permissions are evaluated on every request."
+  },
+  "V9.2.2": {
+   "status": "Pass",
+   "component": "Pagination",
+   "verification": "Each cursor is bound to its list kind and filter.",
+   "evidence": [
+    "U.cursor.tamper"
+   ],
+   "wp": "WP4",
+   "note": ""
+  },
+  "V9.2.3": {
+   "status": "Pass",
+   "component": "Pagination",
+   "verification": "Each cursor is bound to the viewer it was issued to.",
+   "evidence": [
+    "U.cursor.tamper"
+   ],
+   "wp": "WP4",
+   "note": ""
+  },
+  "V9.2.4": {
+   "status": "Pass",
+   "component": "Pagination",
+   "verification": "The cursor key is used for cursors only and every cursor names its viewer.",
+   "evidence": [
+    "lib/server/cursor.ts",
+    "KEYS"
+   ],
+   "wp": "WP4",
+   "note": ""
+  },
+  "V10.1.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.1.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.2.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.2.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.3.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.3.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.3.3": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.3.4": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.4.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.4.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.4.3": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.4.4": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.4.5": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.4.6": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.4.7": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.4.8": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.4.9": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.4.10": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.4.11": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.5.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.5.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.5.3": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.5.4": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.5.5": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.6.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.6.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.7.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.7.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V10.7.3": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No OAuth or OpenID Connect client, server or resource server."
+  },
+  "V11.1.1": {
+   "status": "Pass",
+   "component": "Operations",
+   "verification": "Key purposes, storage, rotation and retirement are documented.",
+   "evidence": [
+    "KEYS"
+   ],
+   "wp": "WP15",
+   "note": ""
+  },
+  "V11.1.2": {
+   "status": "Pass",
+   "component": "Operations",
+   "verification": "Cryptographic inventory of keys, algorithms and libraries.",
+   "evidence": [
+    "KEYS",
+    "TM"
+   ],
+   "wp": "WP15",
+   "note": ""
+  },
+  "V11.2.1": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "Node.js crypto (OpenSSL), @node-rs/argon2 and otplib; no custom primitives.",
+   "evidence": [
+    "lib/server/crypto.ts",
+    "lib/server/auth/password.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V11.2.2": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "Versioned MFA keyring, password rehash on parameter change, one key per purpose.",
+   "evidence": [
+    "lib/server/auth/mfa.ts",
+    "lib/server/auth/password.ts",
+    "KEYS"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V11.2.3": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "AES-256-GCM, HMAC-SHA256 with 256-bit keys, SHA-256.",
+   "evidence": [
+    "U.gcm",
+    "lib/server/config.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V11.3.1": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "No ECB or unauthenticated padding modes.",
+   "evidence": [
+    "lib/server/crypto.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V11.3.2": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "AES-256-GCM for authenticator secrets.",
+   "evidence": [
+    "U.gcm",
+    "U.mfa.seal"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V11.3.3": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "Authenticated encryption with associated data binding each secret to its enrollment and member.",
+   "evidence": [
+    "U.gcm",
+    "U.mfa.seal"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V11.4.1": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "SHA-256 and HMAC-SHA256 only.",
+   "evidence": [
+    "lib/server/crypto.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V11.4.2": {
+   "status": "Pass",
+   "component": "Passwords",
+   "verification": "Argon2id with m=19 MiB, t=2, p=1 (OWASP minimum) and rehash on change.",
+   "evidence": [
+    "lib/server/auth/password.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V11.4.3": {
+   "status": "Pass",
+   "component": "Privacy journal",
+   "verification": "SHA-256 chains the journal segments and detects tampering.",
+   "evidence": [
+    "I.journal.tamper",
+    "U.segments"
+   ],
+   "wp": "WP11",
+   "note": ""
+  },
+  "V11.4.4": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No keys are derived from passwords."
+  },
+  "V11.5.1": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "Every token, code, salt and key comes from the CSPRNG.",
+   "evidence": [
+    "U.tokens",
+    "scripts/dev/generate-keys.mjs"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V11.6.1": {
+   "status": "Pass",
+   "component": "Operations",
+   "verification": "Keys are generated as 32 random bytes from the CSPRNG; no digital signatures are produced.",
+   "evidence": [
+    "scripts/dev/generate-keys.mjs",
+    "KEYS"
+   ],
+   "wp": "WP15",
+   "note": ""
+  },
+  "V12.1.1": {
+   "status": "Pending",
+   "component": "Ingress",
+   "verification": "Caddy serves TLS 1.2 and 1.3 only. Verify with a TLS scanner on the staged host.",
+   "evidence": [
+    "CADDY"
+   ],
+   "wp": "WP15",
+   "note": "Needs the staged HTTPS deployment."
+  },
+  "V12.1.2": {
+   "status": "Pending",
+   "component": "Ingress",
+   "verification": "Caddy's default cipher suites (AEAD only, forward secrecy). Verify with a TLS scanner on the staged host.",
+   "evidence": [
+    "CADDY"
+   ],
+   "wp": "WP15",
+   "note": "Needs the staged HTTPS deployment."
+  },
+  "V12.1.3": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No mutual TLS."
+  },
+  "V12.2.1": {
+   "status": "Pending",
+   "component": "Ingress",
+   "verification": "HTTPS everywhere with HSTS; plain HTTP only redirects pages. Verify on the staged host.",
+   "evidence": [
+    "CADDY"
+   ],
+   "wp": "WP15",
+   "note": "Needs the staged HTTPS deployment."
+  },
+  "V12.2.2": {
+   "status": "Pending",
+   "component": "Ingress",
+   "verification": "Caddy obtains publicly trusted certificates (ACME). Verify on the staged host.",
+   "evidence": [
+    "CADDY"
+   ],
+   "wp": "WP15",
+   "note": "Needs the domain and staged deployment."
+  },
+  "V12.3.1": {
+   "status": "Fail",
+   "component": "Deployment",
+   "verification": "Outbound S3 and SMTP use TLS; PostgreSQL and Caddy-to-web traffic stay on an internal Docker network on one VM without TLS.",
+   "evidence": [
+    "PROD",
+    "DEPLOY"
+   ],
+   "wp": "WP15",
+   "note": "Owner decision: enable TLS on the internal hops (sslmode=verify-full, Caddy to web over TLS) or record a risk acceptance for the single-host design."
+  },
+  "V12.3.2": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "TLS clients keep certificate verification on (source scan).",
+   "evidence": [
+    "U.tls"
+   ],
+   "wp": "WP15",
+   "note": ""
+  },
+  "V12.3.3": {
+   "status": "Fail",
+   "component": "Deployment",
+   "verification": "Caddy reaches the web container over plain HTTP on the internal Docker network.",
+   "evidence": [
+    "PROD",
+    "DEPLOY"
+   ],
+   "wp": "WP15",
+   "note": "Same decision as V12.3.1."
+  },
+  "V12.3.4": {
+   "status": "Pending",
+   "component": "Deployment",
+   "verification": "Applies once internal TLS is enabled (V12.3.1).",
+   "evidence": [
+    "DEPLOY"
+   ],
+   "wp": "WP15",
+   "note": "Depends on the V12.3.1 decision."
+  },
+  "V13.1.1": {
+   "status": "Pass",
+   "component": "Operations",
+   "verification": "Communication needs are documented: storage, mail, database, proxy, backups.",
+   "evidence": [
+    "DEPLOY",
+    "TM"
+   ],
+   "wp": "WP15",
+   "note": ""
+  },
+  "V13.2.1": {
+   "status": "Pass",
+   "component": "Deployment",
+   "verification": "Database, storage and mail connections authenticate with their own credentials.",
+   "evidence": [
+    "PROD",
+    ".env.example"
+   ],
+   "wp": "WP15",
+   "note": ""
+  },
+  "V13.2.2": {
+   "status": "Pending",
+   "component": "Deployment",
+   "verification": "Separate least-privilege database roles for the application and migrations; write-only journal credentials. Verify the grants on the staged host.",
+   "evidence": [
+    "ROLES",
+    "PROD"
+   ],
+   "wp": "WP15",
+   "note": "Needs the staged deployment."
+  },
+  "V13.2.3": {
+   "status": "Pending",
+   "component": "Deployment",
+   "verification": "Production credentials have no defaults (compose requires them). Verify the secret store on the staged host.",
+   "evidence": [
+    "PROD"
+   ],
+   "wp": "WP15",
+   "note": "Needs the staged deployment."
+  },
+  "V13.2.4": {
+   "status": "Pending",
+   "component": "Deployment",
+   "verification": "The application only calls the configured storage and mail endpoints; restrict VM egress to them.",
+   "evidence": [
+    "DEPLOY"
+   ],
+   "wp": "WP15",
+   "note": "Needs the staged deployment."
+  },
+  "V13.2.5": {
+   "status": "Pending",
+   "component": "Deployment",
+   "verification": "Egress allowlist on the VM firewall.",
+   "evidence": [
+    "DEPLOY"
+   ],
+   "wp": "WP15",
+   "note": "Needs the staged deployment."
+  },
+  "V13.3.1": {
+   "status": "Pending",
+   "component": "Operations",
+   "verification": "Secrets are injected from the hosting provider's secret store, never committed.",
+   "evidence": [
+    "DEPLOY",
+    "KEYS"
+   ],
+   "wp": "WP15",
+   "note": "Provider not yet chosen (owner decision)."
+  },
+  "V13.3.2": {
+   "status": "Pending",
+   "component": "Operations",
+   "verification": "Each service receives only its own secrets.",
+   "evidence": [
+    "PROD",
+    "KEYS"
+   ],
+   "wp": "WP15",
+   "note": "Verify on the staged host."
+  },
+  "V13.4.1": {
+   "status": "Pass",
+   "component": "Image",
+   "verification": ".git and local data are excluded from the image build context.",
+   "evidence": [
+    "DOCKERIGNORE",
+    "CI"
+   ],
+   "wp": "WP1",
+   "note": ""
+  },
+  "V13.4.2": {
+   "status": "Pass",
+   "component": "Runtime",
+   "verification": "Production build with NODE_ENV=production; no development server or source maps; generic error responses.",
+   "evidence": [
+    "Dockerfile",
+    "lib/server/http/route.ts"
+   ],
+   "wp": "WP1",
+   "note": ""
+  },
+  "V13.4.3": {
+   "status": "Pass",
+   "component": "Ingress",
+   "verification": "No directory listings: Caddy only reverse-proxies and Next.js serves known routes.",
+   "evidence": [
+    "CADDY"
+   ],
+   "wp": "WP15",
+   "note": ""
+  },
+  "V13.4.4": {
+   "status": "Pass",
+   "component": "Ingress, API",
+   "verification": "TRACE is never echoed: the API answers 405, Next.js refuses it, and Caddy answers 405.",
+   "evidence": [
+    "E.headers",
+    "CADDY"
+   ],
+   "wp": "WP15",
+   "note": ""
+  },
+  "V13.4.5": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Health endpoints return only a status; no API documentation or monitoring pages are served.",
+   "evidence": [
+    "pages/api/health/ready.ts"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V14.1.1": {
+   "status": "Pass",
+   "component": "Design",
+   "verification": "Data inventory classifies every stored item.",
+   "evidence": [
+    "TM"
+   ],
+   "wp": "WP0",
+   "note": ""
+  },
+  "V14.1.2": {
+   "status": "Pass",
+   "component": "Design",
+   "verification": "Each class has documented access, retention, export and deletion rules.",
+   "evidence": [
+    "TM",
+    "MG"
+   ],
+   "wp": "WP0",
+   "note": ""
+  },
+  "V14.2.1": {
+   "status": "Pass",
+   "component": "Tokens",
+   "verification": "Tokens travel in bodies, cookies or URL fragments, never in query strings.",
+   "evidence": [
+    "U.email.fragment"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V14.2.2": {
+   "status": "Pass",
+   "component": "API, pages",
+   "verification": "Cache-Control private, no-store on every page and API response; media is private, max-age=300.",
+   "evidence": [
+    "E.headers",
+    "lib/server/media/service.ts"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V14.2.3": {
+   "status": "Pass",
+   "component": "Web interface",
+   "verification": "No third-party scripts, fonts or trackers (CSP 'self' only).",
+   "evidence": [
+    "E.headers",
+    "proxy.ts"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V14.2.4": {
+   "status": "Pass",
+   "component": "Services",
+   "verification": "Retention, export and deletion controls are implemented and tested.",
+   "evidence": [
+    "I.life.export",
+    "I.life.purge",
+    "I.journal.restore"
+   ],
+   "wp": "WP10",
+   "note": ""
+  },
+  "V14.3.1": {
+   "status": "Pass",
+   "component": "Web interface",
+   "verification": "Signing out clears the in-memory caches and the response sends Clear-Site-Data: \"cache\".",
+   "evidence": [
+    "E.enroll",
+    "pages/api/auth/logout.ts",
+    "lib/client/session.tsx"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V14.3.2": {
+   "status": "Pass",
+   "component": "API, pages",
+   "verification": "Cache-Control: private, no-store.",
+   "evidence": [
+    "E.headers"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V14.3.3": {
+   "status": "Pass",
+   "component": "Web interface",
+   "verification": "Browser storage holds only the theme choice; the CSRF value stays in memory.",
+   "evidence": [
+    "E.enroll"
+   ],
+   "wp": "WP9",
+   "note": ""
+  },
+  "V15.1.1": {
+   "status": "Pass",
+   "component": "Operations",
+   "verification": "Remediation time frames for vulnerable dependencies are documented.",
+   "evidence": [
+    "SEC"
+   ],
+   "wp": "WP16",
+   "note": ""
+  },
+  "V15.1.2": {
+   "status": "Pass",
+   "component": "CI",
+   "verification": "CycloneDX SBOMs for npm dependencies and the runtime image on every CI run.",
+   "evidence": [
+    "CI"
+   ],
+   "wp": "WP1",
+   "note": ""
+  },
+  "V15.1.3": {
+   "status": "Pass",
+   "component": "Design",
+   "verification": "Resource-heavy functions are documented with their limits (image decoding, exports, live streams, search).",
+   "evidence": [
+    "D#D-16",
+    "D#D-23",
+    "D#D-28",
+    "MG"
+   ],
+   "wp": "WP14",
+   "note": ""
+  },
+  "V15.2.1": {
+   "status": "Pending",
+   "component": "CI",
+   "verification": "npm audit and the image scan block critical findings; the release review checks the time frames.",
+   "evidence": [
+    "CI",
+    "SEC"
+   ],
+   "wp": "WP16",
+   "note": "Checked at each release by the reviewer."
+  },
+  "V15.2.2": {
+   "status": "Pass",
+   "component": "Services",
+   "verification": "Rate limits, two concurrent image decodes, export size limits, stream caps (D-23).",
+   "evidence": [
+    "I.v2.stream",
+    "I.media.refuse",
+    "I.auth.limit"
+   ],
+   "wp": "WP14",
+   "note": ""
+  },
+  "V15.2.3": {
+   "status": "Pass",
+   "component": "Image",
+   "verification": "The runtime image carries production dependencies only; development seeds refuse hosted environments.",
+   "evidence": [
+    "Dockerfile",
+    "prisma/seed/synthetic.ts"
+   ],
+   "wp": "WP1",
+   "note": ""
+  },
+  "V15.3.1": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Explicit DTOs; responses validated against closed contract schemas.",
+   "evidence": [
+    "I.contract"
+   ],
+   "wp": "WP4",
+   "note": ""
+  },
+  "V15.3.2": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "Only the S3 and SMTP clients make outbound calls, to configured endpoints, without following redirects to other hosts.",
+   "evidence": [
+    "lib/server/storage/store.ts",
+    "lib/server/mail/mailer.ts"
+   ],
+   "wp": "WP6",
+   "note": ""
+  },
+  "V15.3.3": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Strict input schemas refuse unknown fields such as authorId or role.",
+   "evidence": [
+    "I.social.validate",
+    "U.proto"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V15.3.4": {
+   "status": "Pass",
+   "component": "Ingress, API",
+   "verification": "Client IP comes from the last X-Forwarded-For entry only when the peer is the trusted proxy (D-07).",
+   "evidence": [
+    "U.ip.trusted",
+    "U.ip.untrusted",
+    "CADDY"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V15.3.5": {
+   "status": "Pass",
+   "component": "Code",
+   "verification": "TypeScript strict mode and eqeqeq; schemas coerce and check types.",
+   "evidence": [
+    "tsconfig.json",
+    "ESLINT"
+   ],
+   "wp": "WP1",
+   "note": ""
+  },
+  "V15.3.6": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Strict schemas refuse __proto__ and other unknown keys; lookups use Map and Set.",
+   "evidence": [
+    "U.proto"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V15.3.7": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Repeated or unknown query parameters are refused.",
+   "evidence": [
+    "I.social.pollution"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V16.1.1": {
+   "status": "Pass",
+   "component": "Operations",
+   "verification": "Log inventory: events, fields, destinations and retention.",
+   "evidence": [
+    "LOG"
+   ],
+   "wp": "WP15",
+   "note": ""
+  },
+  "V16.2.1": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Each request log has time, request ID, operation, actor, status and error code.",
+   "evidence": [
+    "lib/server/http/route.ts",
+    "U.log.lines"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V16.2.2": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "Timestamps are ISO 8601 UTC.",
+   "evidence": [
+    "U.log.lines"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V16.2.3": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "Logs go to standard output and error only; the container platform collects them.",
+   "evidence": [
+    "LOG"
+   ],
+   "wp": "WP15",
+   "note": ""
+  },
+  "V16.2.4": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "One JSON object per line.",
+   "evidence": [
+    "U.log.lines"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V16.2.5": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "Credentials and tokens are redacted by key; member text is not logged.",
+   "evidence": [
+    "U.log.redact"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V16.3.1": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Every authentication operation is logged with its outcome and error code.",
+   "evidence": [
+    "lib/server/http/route.ts",
+    "LOG"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V16.3.2": {
+   "status": "Pass",
+   "component": "API",
+   "verification": "Refused requests are logged with AUTH_REQUIRED, FORBIDDEN or CSRF_INVALID codes.",
+   "evidence": [
+    "lib/server/http/route.ts",
+    "LOG"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V16.3.3": {
+   "status": "Pass",
+   "component": "API, audit",
+   "verification": "Security events (rate limits, CSRF failures, contract violations) are logged; staff actions are audited.",
+   "evidence": [
+    "lib/server/http/route.ts",
+    "E.staffAudit"
+   ],
+   "wp": "WP12",
+   "note": ""
+  },
+  "V16.3.4": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "Unexpected errors are logged with their cause and request ID.",
+   "evidence": [
+    "lib/server/http/route.ts"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V16.4.1": {
+   "status": "Pass",
+   "component": "Server",
+   "verification": "JSON encoding prevents log injection.",
+   "evidence": [
+    "U.log.lines"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V16.4.2": {
+   "status": "Pending",
+   "component": "Operations",
+   "verification": "Logs are stored by the host's log service with restricted access. Verify on the staged host.",
+   "evidence": [
+    "LOG"
+   ],
+   "wp": "WP15",
+   "note": "Provider not yet chosen (owner decision)."
+  },
+  "V16.4.3": {
+   "status": "Pending",
+   "component": "Operations",
+   "verification": "Ship logs to a separate log service. Verify on the staged host.",
+   "evidence": [
+    "LOG"
+   ],
+   "wp": "WP15",
+   "note": "Provider not yet chosen (owner decision)."
+  },
+  "V16.5.1": {
+   "status": "Pass",
+   "component": "API, pages",
+   "verification": "Unexpected errors return a generic message and a request ID; the 500 page shows no details.",
+   "evidence": [
+    "lib/server/http/route.ts",
+    "pages/500.tsx"
+   ],
+   "wp": "WP2",
+   "note": ""
+  },
+  "V16.5.2": {
+   "status": "Pass",
+   "component": "Services",
+   "verification": "Storage, mail and journal failures are retried or answered with SERVICE_UNAVAILABLE; readiness fails closed.",
+   "evidence": [
+    "I.journal.tamper",
+    "pages/api/health/ready.ts"
+   ],
+   "wp": "WP7",
+   "note": ""
+  },
+  "V16.5.3": {
+   "status": "Pass",
+   "component": "Services",
+   "verification": "Security dependencies fail closed: unreadable feature state pauses the feature, a missing MFA key or password list refuses the operation.",
+   "evidence": [
+    "U.failClosed",
+    "lib/server/features.ts",
+    "lib/server/auth/mfa.ts"
+   ],
+   "wp": "WP3",
+   "note": ""
+  },
+  "V17.1.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No WebRTC."
+  },
+  "V17.2.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No WebRTC."
+  },
+  "V17.2.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No WebRTC."
+  },
+  "V17.2.3": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No WebRTC."
+  },
+  "V17.2.4": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No WebRTC."
+  },
+  "V17.3.1": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No WebRTC."
+  },
+  "V17.3.2": {
+   "status": "Not applicable",
+   "component": "—",
+   "verification": "—",
+   "evidence": [],
+   "wp": "—",
+   "note": "No WebRTC."
+  }
+ }
+}

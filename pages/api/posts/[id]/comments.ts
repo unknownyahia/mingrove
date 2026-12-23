@@ -1,0 +1,17 @@
+import { listComments } from "@/lib/server/comments/service"
+import { route, spec } from "@/lib/server/http/route"
+import * as v from "@/lib/server/validation"
+
+export const config = { api: { bodyParser: false } }
+
+export default route({
+    GET: spec({
+        op: "listComments",
+        params: v.idParams,
+        query: v.pageQuery,
+        handle: async ctx => {
+            const page = await listComments(ctx.member(), ctx.params.id, ctx.query)
+            return { data: { items: page.items }, nextCursor: page.nextCursor }
+        }
+    })
+})

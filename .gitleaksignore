@@ -1,0 +1,7 @@
+# Reviewed gitleaks findings that are not secrets, one fingerprint per finding.
+# Both were prose in the Session row of the upgrade plan's data-model table (the
+# current copy and the revision-1 archive), not credentials. The row was
+# reworded on 23 December 2026, so only the commit that introduced it, in the
+# private development history (D-40), still matches.
+d792d63a0cf6651e3108a3eb14ff91f9c3763c1b:PROFESSIONAL_UPGRADE_PLAN.md:generic-api-key:617
+d792d63a0cf6651e3108a3eb14ff91f9c3763c1b:design/archive/rev1-2026-12-21/PROFESSIONAL_UPGRADE_PLAN.md:generic-api-key:606

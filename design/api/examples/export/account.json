@@ -1,0 +1,13 @@
+{
+  "id": 7,
+  "username": "noura",
+  "displayName": "Noura",
+  "email": "noura@example.invalid",
+  "bio": "Synthetic example bio",
+  "role": "MEMBER",
+  "createdAt": "2026-03-02T09:15:00.000Z",
+  "avatar": {
+    "small": "media/00000000-0000-4000-8000-000000000501-small.webp",
+    "large": "media/00000000-0000-4000-8000-000000000501-large.webp"
+  }
+}

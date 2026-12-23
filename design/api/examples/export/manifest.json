@@ -1,0 +1,75 @@
+{
+  "format": "mingrove-export",
+  "formatVersion": 1,
+  "release": "V1",
+  "generatedAt": "2026-12-21T10:30:00.000Z",
+  "account": {
+    "id": 7,
+    "username": "noura"
+  },
+  "files": [
+    {
+      "path": "account.json",
+      "mediaType": "application/json",
+      "schema": "account",
+      "bytes": 354,
+      "sha256": "8b10f1bac8d340af120ddf8e4e6a22286c2b8c1a31a8e8aba4b4827e58905031"
+    },
+    {
+      "path": "posts.json",
+      "mediaType": "application/json",
+      "schema": "posts",
+      "bytes": 534,
+      "sha256": "0e9cee8b151472d14422571e65f288c5798041fae2e992c6dde3d0da55e6cd6f",
+      "records": 2
+    },
+    {
+      "path": "comments.json",
+      "mediaType": "application/json",
+      "schema": "comments",
+      "bytes": 122,
+      "sha256": "3974027840e923757fb85c8e4d2d97e88191a607a605c1c7728f98f93b9c73b9",
+      "records": 1
+    },
+    {
+      "path": "likes.json",
+      "mediaType": "application/json",
+      "schema": "likes",
+      "bytes": 74,
+      "sha256": "6a45472a93eca44ca3ec81148fc78fb93c83c8f5811dc28e5c195c2125c75db2",
+      "records": 1
+    },
+    {
+      "path": "relationships.json",
+      "mediaType": "application/json",
+      "schema": "relationships",
+      "bytes": 200,
+      "sha256": "3609b83153ae92df2ee3b2637ac82413938d7a35c01f7f4eb0417409fe748448",
+      "records": 1
+    },
+    {
+      "path": "media/00000000-0000-4000-8000-000000000501-small.webp",
+      "mediaType": "image/webp",
+      "bytes": 1234,
+      "sha256": "88d6c02bf0c8cd09bb20e0de5eee295ab8a119f1634ef07eea5cce4a6c4eb349"
+    },
+    {
+      "path": "media/00000000-0000-4000-8000-000000000501-large.webp",
+      "mediaType": "image/webp",
+      "bytes": 1234,
+      "sha256": "9d98efb03b6823438958cdb948222f791a2e9d2f156adf584ce83b9421a24a7e"
+    },
+    {
+      "path": "media/00000000-0000-4000-8000-000000000502-small.webp",
+      "mediaType": "image/webp",
+      "bytes": 1234,
+      "sha256": "a2a18ee32c535775452cb9734a7dcf9cba14e4cea2e1659848bf08e213695483"
+    },
+    {
+      "path": "media/00000000-0000-4000-8000-000000000502-large.webp",
+      "mediaType": "image/webp",
+      "bytes": 1234,
+      "sha256": "942538bc2498e4bc49d5b2cbb4abc8c3e9e89411c3c5bbb42c903a1988be10d5"
+    }
+  ]
+}

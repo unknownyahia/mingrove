@@ -1,0 +1,5 @@
+{"format":"mingrove-privacy-journal/1","prevSha256":"8bfe8bd9b224fe04db4c99d2340c5bfa02094426c2524f0db617afba4c1a2f07","minSeq":"45","maxSeq":"48","entryCount":4}
+{"seq":"45","scope":"account:00000000-0000-4000-8000-000000000004","kind":"ACCOUNT_STATE","payload":{"purged":true,"by":"system"},"at":"2026-12-21T10:00:00.000Z"}
+{"seq":"46","scope":"profile:00000000-0000-4000-8000-000000000005","kind":"PROFILE_CHANGED","payload":{"fields":["bio","displayName"],"by":"member"},"at":"2026-12-21T10:00:00.000Z"}
+{"seq":"47","scope":"credentials:00000000-0000-4000-8000-000000000006","kind":"CREDENTIALS_CHANGED","payload":{"reason":"PASSWORD_CHANGED","by":"member"},"at":"2026-12-21T10:00:00.000Z"}
+{"seq":"48","scope":"comment:00000000-0000-4000-8000-000000000077","kind":"CONTENT_STATE","payload":{"state":"HIDDEN","by":"staff","actionId":"00000000-0000-4000-8000-000000000901"},"at":"2026-12-21T10:00:00.000Z"}

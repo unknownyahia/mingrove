@@ -1,0 +1,14 @@
+{
+  "following": [
+    {
+      "member": {
+        "id": 3,
+        "username": "omar"
+      },
+      "since": "2026-03-03T08:00:00.000Z"
+    }
+  ],
+  "followers": [],
+  "blocks": [],
+  "mutes": []
+}
