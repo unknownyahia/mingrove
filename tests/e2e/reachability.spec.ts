@@ -1,7 +1,7 @@
 import { readdirSync, statSync } from "node:fs"
 import path from "node:path"
 import { expect, test } from "@playwright/test"
-import { signIn } from "./helpers"
+import { signIn, URL_ID } from "./helpers"
 
 // Every page people use can be reached by following links from the home page.
 // A page that opens only when its address is typed is a page nobody finds: the
@@ -44,7 +44,7 @@ test("every page can be reached by following links from the home page", async ({
             const url = new URL(href)
             const next = url.pathname.replace(/(.)\/$/, "$1")
             if (url.origin !== origin || next.startsWith("/api/") || FLOW_PAGES.includes(next) || seen.has(next) || queue.includes(next)) continue
-            const kind = next.replace(/\/\d+(?=\/|$)/g, "/:id")
+            const kind = next.replace(new RegExp(`/${URL_ID}(?=/|$)`, "g"), "/:id")
             if (kind !== next) {
                 const count = opened.get(kind) ?? 0
                 if (count >= 3) continue

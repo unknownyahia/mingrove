@@ -57,6 +57,8 @@ The entries for problems found before 23 December 2026 were written that day fro
 | P-038 | A unit test used the owner's real email address | After merge | Closed |
 | P-039 | The security policy promised a hosted release and named no way to report privately | After merge | Closed |
 | P-040 | Members could not reach their own activity trends | After merge | Closed |
+| P-041 | The audit log named each target's kind twice | After merge | Closed |
+| P-042 | Tests assumed that every id in a URL is a number | After merge | Closed |
 
 ## Entries
 
@@ -506,3 +508,26 @@ The entries for problems found before 23 December 2026 were written that day fro
 - **Fix:** A member's own profile links to "Your activity", next to "Edit profile".
 - **Guard:** Automated: `tests/e2e/reachability.spec.ts` follows links from the home page as an administrator and fails if any page in `pages/` cannot be reached that way, apart from the sign-in steps, error pages and redirects it lists. Against the build without the link it failed and named only `/analytics/me` (checked on 23 December).
 - **Status:** Closed 2026-12-23
+
+### P-041 — The audit log named each target's kind twice
+
+- **Found:** 2026-12-24
+- **Area:** Interface
+- **Caught at:** After merge
+- **Symptom:** Reviewing the frames of the longer README walkthrough, the audit log's Target column read "post post:9a59…" and "invite invite:09ea…": the kind, then a reference that already starts with it.
+- **Root cause:** Audit references are typed by design (`post:…`, `user:…`, `invite:…`, `feature:…`), and the page printed the kind in front of them as well. The tests of the audit page checked its actions and its accessibility, not the text of a target.
+- **Fix:** The page shows the reference alone.
+- **Guard:** Automated: the staff end-to-end test "administrators issue invitations and see the audit trail" fails if a target cell starts with a word that the reference repeats. It failed on the old page with "invite invite:…" (checked on 24 December).
+- **Status:** Closed 2026-12-24
+
+### P-042 — Tests assumed that every id in a URL is a number
+
+- **Found:** 2026-12-24
+- **Area:** Tests
+- **Caught at:** After merge
+- **Repeat:** Repeat of P-007 (fourth time), in part: a test that passed or failed by chance.
+- **Symptom:** A recording of the longer walkthrough waited ten minutes and failed on `waitForURL(/\/admin\/reports\/\d+/)`. Report ids are UUIDs; earlier runs passed only because those ids happened to start with a digit. The reachability test (P-040), already merged, grouped pages by `\d+` ids too, so it did not limit report pages as its comment says.
+- **Root cause:** Posts and profiles have numeric ids, and the tests assumed every page did; nothing in the tests named the id format, so each test wrote its own guess.
+- **Fix:** `URL_ID` in `tests/e2e/helpers.ts` matches both numbers and UUIDs, and every URL wait and the reachability test use it.
+- **Guard:** Automated: `scripts/ci/docs-check.mjs` fails if an end-to-end spec waits for a URL with `\d`; it flags the old pattern and passes the new one (checked on 24 December).
+- **Status:** Closed 2026-12-24

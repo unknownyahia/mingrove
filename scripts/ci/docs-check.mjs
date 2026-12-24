@@ -151,6 +151,13 @@ for (const file of files("docs/operations", /\.md$/)) {
     check("P-039", read(file).split("\n").slice(0, 5).some(line => line.startsWith("> **Reference only.**")), `${file} must open with a "> **Reference only.**" note: there is no hosted deployment (D-33)`)
 }
 
+// ------------------------------------------ ids in URLs in the tests (P-042)
+// Report ids are UUIDs, so a test that waits for an id with \d+ passes only
+// when the id happens to start with a digit. Tests use URL_ID from helpers.ts.
+for (const file of files("tests/e2e", /\.spec\.ts$/)) {
+    check("P-042", !/waitForURL\(\/[^)]*\\d/.test(read(file)), `${file} waits for a URL with \\d; use URL_ID from tests/e2e/helpers.ts`)
+}
+
 // ----------------------------------------- only example addresses (P-038)
 // Fixtures, seeds and examples use reserved domains (RFC 2606 and RFC 6761,
 // and .local from RFC 6762), so no real person's address is published.

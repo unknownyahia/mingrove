@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { collectProblems, expectAccessible, signIn } from "./helpers"
+import { collectProblems, expectAccessible, signIn, URL_ID } from "./helpers"
 
 test.describe("social features", () => {
     // One member per test: a first sign-in enrolls and needs no code.
@@ -63,7 +63,7 @@ test.describe("social features", () => {
         })
         await page.goto("/users?q=fatima")
         await page.getByRole("main").getByRole("link", { name: /Fatima Z\./ }).first().click()
-        await page.waitForURL(/\/profile\/\d+/)
+        await page.waitForURL(new RegExp(`/profile/${URL_ID}`))
         await page.unrouteAll({ behavior: "wait" })
         const main = page.getByRole("main")
         const follow = main.getByRole("button", { name: /^Follow(ing)? Fatima Z\./ })

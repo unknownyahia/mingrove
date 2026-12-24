@@ -97,6 +97,10 @@ export function collectProblems(page: Page) {
     return problems
 }
 
+// An id in a URL: posts and profiles use numbers, reports use UUIDs. Tests
+// match ids with this, never with \d+ alone (P-042).
+export const URL_ID = "(?:\\d+|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})"
+
 export async function expectAccessible(page: Page, label: string) {
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze()
     const serious = results.violations.filter(violation => violation.impact === "serious" || violation.impact === "critical")

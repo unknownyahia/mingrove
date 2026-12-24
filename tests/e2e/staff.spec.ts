@@ -45,6 +45,10 @@ test.describe("staff tools", () => {
         await page.goto("/admin/audit")
         await expect(page.getByRole("cell", { name: "ACCOUNT_LOOKUP" }).first()).toBeVisible()
         await expect(page.getByRole("cell", { name: /INVITE/ }).first()).toBeVisible()
+        // A target is shown once, as its typed reference such as "invite:12" (P-041).
+        for (const target of await page.getByRole("region", { name: "Audit log" }).locator("tbody tr td:nth-child(4)").allInnerTexts()) {
+            expect(target).not.toMatch(/^(\w+)\s+\1:/)
+        }
         for (const path of ["/admin/controls", "/admin/analytics", "/admin/invites", "/admin/audit"]) {
             await page.goto(path)
             await page.waitForLoadState("networkidle")

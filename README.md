@@ -2,7 +2,7 @@
 
 Mingrove is a small social network: members post short updates with images, reply, like, follow, save posts and get notifications, with strong account security (mandatory authenticator app), member safety tools (block, mute, report) and privacy controls (data export, deactivation, deletion). It began as a small Next.js and SQLite prototype and was rebuilt to the specification in [MINGROVE_DETAILED_DESIGN.md](MINGROVE_DETAILED_DESIGN.md), [PROFESSIONAL_UPGRADE_PLAN.md](PROFESSIONAL_UPGRADE_PLAN.md) and [design/DECISIONS.md](design/DECISIONS.md).
 
-![A 30-second walkthrough with made-up demo data: signing in with a password and an authenticator code, the feed, writing a post, a like, a conversation, following someone, one's own activity trends, notifications, search, the staff report queue and the dark theme](docs/screenshots/walkthrough.gif)
+![A captioned walkthrough with made-up demo data: signing in with a password and an authenticator code; the feeds; a post with a photo and its description; a notification arriving live; a conversation; likes and saved posts; following, muting, blocking and reporting; search; one's own activity trends and the community statistics; security and privacy settings; moderating a report with a reason; the audit log, accounts and feature controls; the dark theme; and the same app on a phone](docs/screenshots/walkthrough.gif)
 
 ![Architecture](design/architecture/png/Mingrove_architecture_expanded_slide_600dpi.png)
 

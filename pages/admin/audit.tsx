@@ -43,7 +43,8 @@ export default function AuditPage() {
                                     <td><Time iso={entry.createdAt} /></td>
                                     <td>{entry.actor.label}</td>
                                     <td><code>{entry.action}</code></td>
-                                    <td>{entry.targetKind} {entry.targetRef}</td>
+                                    {/* The reference already names its kind, as in post:…; showing the kind too repeated it (P-041). */}
+                                    <td>{entry.targetRef}</td>
                                     <td className="user-text">{entry.reason ?? "—"}</td>
                                 </tr>
                             ))}
