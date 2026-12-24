@@ -3,7 +3,8 @@ diagram.py - a small layout model for the Mingrove architecture figures
 (adapted from the DT-DPP figure pipeline).
 
 One model, several renderers:
-  * render_svg()  -> publication SVG with live text (Inter), explicit arrowheads
+  * render_svg()  -> publication SVG with live text (the product's own typefaces:
+                     Instrument Sans and Bricolage Grotesque), explicit arrowheads
   * render_dc()   -> positioned-element markup for the Design canvas artboards
   * to_json()     -> structured, tool-neutral description of every element
 
@@ -20,31 +21,47 @@ from pathlib import Path
 
 from fontTools.ttLib import TTFont
 
+from fonts import FAMILIES, ttf_paths
+from tokens import light as _light_tokens
+
 HERE = Path(__file__).resolve().parent
-import os
-# Folder holding Inter's static OTF files (Inter-Regular.otf ...). Override with the INTER_DIR
-# environment variable on Windows/macOS, e.g. set INTER_DIR=C:\\Fonts\\Inter
-FONT_DIR = Path(os.environ.get("INTER_DIR", "/usr/share/fonts/opentype/inter"))
-FONT_FILES = {400: "Inter-Regular.otf", 500: "Inter-Medium.otf",
-              600: "Inter-SemiBold.otf", 700: "Inter-Bold.otf"}
-FONT_STACK = "Inter, 'Inter Variable', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 LUCIDE_DIR = HERE / "icons"           # Lucide icons (ISC licence), vendored
 
-# Inter vertical metrics (em units) used to place SVG baselines exactly where a
-# browser puts them for the same line-height, so SVG and canvas match.
-CAP_HALF = 0.3635
+# The product's own typefaces (styles/globals.css): Instrument Sans for text,
+# Bricolage Grotesque for names and headings.
+FAMILY_NAMES = {name: spec[0] for name, spec in FAMILIES.items()}
+FONT_STACKS = {
+    "body": "'Instrument Sans', 'Instrument Sans Variable', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    "heading": "'Bricolage Grotesque', 'Bricolage Grotesque Variable', 'Instrument Sans', 'Segoe UI', sans-serif",
+}
+FONT_STACK = FONT_STACKS["body"]
+_TOKENS = _light_tokens()
+INK = _TOKENS["text"]                 # the interface's --text
+# Fixed axes other than weight (Bricolage's optical size), so the canvas copy, which
+# loads the variable fonts, sets the same widths the figure was measured with.
+FAMILY_AXES = {name: {k: v for k, v in spec[2].items() if k != "wdth"} for name, spec in FAMILIES.items()}
 
 
 # --------------------------------------------------------------------------- fonts
 class Metrics:
     def __init__(self) -> None:
         self.fonts = {}
-        for w, f in FONT_FILES.items():
-            tt = TTFont(FONT_DIR / f)
-            self.fonts[w] = (tt.getBestCmap(), tt["hmtx"], tt["head"].unitsPerEm)
+        self.half = {}
+        for (family, weight), path in ttf_paths().items():
+            tt = TTFont(path)
+            upm = tt["head"].unitsPerEm
+            self.fonts[(family, weight)] = (tt.getBestCmap(), tt["hmtx"], upm)
+            os2, hhea = tt["OS/2"], tt["hhea"]
+            if os2.fsSelection & (1 << 7):          # USE_TYPO_METRICS, as browsers read it
+                asc, desc = os2.sTypoAscender, -os2.sTypoDescender
+            else:
+                asc, desc = hhea.ascent, -hhea.descent
+            # Half the ascent minus the descent: placed below a line box's centre, this is
+            # where a browser puts the baseline, so the SVG and the canvas copy match.
+            self.half[family] = (asc - desc) / (2 * upm)
 
-    def width(self, text: str, size: float, weight: int = 400, tracking: float = 0.0) -> float:
-        cmap, hmtx, upm = self.fonts[weight]
+    def width(self, text: str, size: float, weight: int = 400, tracking: float = 0.0, family: str = "body") -> float:
+        cmap, hmtx, upm = self.fonts[(family, weight)]
         adv = 0
         for ch in text:
             g = cmap.get(ord(ch)) or cmap.get(ord("?"))
@@ -53,6 +70,7 @@ class Metrics:
 
 
 METRICS = Metrics()
+CAP_HALF = METRICS.half["body"]
 
 
 # --------------------------------------------------------------------------- icons
@@ -84,11 +102,12 @@ def icon_body(name: str) -> str:
 class Style:
     size: float
     weight: int = 400
-    color: str = "#0F172A"
+    color: str = INK
     tracking: float = 0.0          # em, applied after every character (CSS semantics)
     upper: bool = False
     lh: float | None = None        # line height in pt (default 1.22 x size)
     italic: bool = False
+    family: str = "body"           # body (Instrument Sans) | heading (Bricolage Grotesque)
 
     @property
     def line_h(self) -> float:
@@ -106,7 +125,7 @@ class Line:
 
     def width(self) -> float:
         s = self.style
-        return METRICS.width(self.shown, s.size, s.weight, s.tracking)
+        return METRICS.width(self.shown, s.size, s.weight, s.tracking, s.family)
 
 
 @dataclass
@@ -146,6 +165,7 @@ class El:
     padx: float | None = None
     gap: float = 3.0
     bg_halo: bool = False           # labels: white plate behind text
+    shadow: bool = False            # bands and cards: the interface's soft card shadow
     # arrows
     pts: list = field(default_factory=list)
     head_end: bool = True
@@ -168,16 +188,17 @@ class Diagram:
         self.els.append(el)
         return el
 
-    def band(self, id, x, y, w, h, fill=None, stroke=None, sw=0.6, rx=4, dash=None, group="", title=""):
+    def band(self, id, x, y, w, h, fill=None, stroke=None, sw=0.6, rx=4, dash=None, group="", title="",
+             shadow=False):
         return self.add(El(id, "band", x, y, w, h, group=group, title=title, fill=fill,
-                           stroke=stroke, sw=sw, rx=rx, dash=dash))
+                           stroke=stroke, sw=sw, rx=rx, dash=dash, shadow=shadow))
 
     def card(self, id, x, y, w, h, lines, icon=None, layout="top", fill="#FFFFFF", stroke=None,
              sw=0.6, rx=4, halign="center", valign="center", pad=4.0, padx=None, gap=3.0,
-             group="", title="", dash=None):
+             group="", title="", dash=None, shadow=False):
         el = self.add(El(id, "card", x, y, w, h, group=group, title=title, fill=fill, stroke=stroke,
                          sw=sw, rx=rx, icon=icon, lines=lines, layout=layout, halign=halign,
-                         valign=valign, pad=pad, padx=padx, gap=gap, dash=dash))
+                         valign=valign, pad=pad, padx=padx, gap=gap, dash=dash, shadow=shadow))
         self._check_fit(el)
         return el
 
@@ -316,9 +337,11 @@ def _text_svg(lines, top, x, anchor) -> str:
     y = top
     for ln in lines:
         s = ln.style
-        base = y + s.line_h / 2 + CAP_HALF * s.size
+        base = y + s.line_h / 2 + METRICS.half[s.family] * s.size
         attrs = [f'x="{_f(x)}"', f'y="{_f(base)}"', f'font-size="{_f(s.size)}"',
                  f'font-weight="{s.weight}"', f'fill="{s.color}"']
+        if s.family != "body":
+            attrs.append(f'font-family="{_esc(FONT_STACKS[s.family])}"')
         if anchor != "start":
             attrs.append(f'text-anchor="{anchor}"')
         if s.tracking:
@@ -330,7 +353,11 @@ def _text_svg(lines, top, x, anchor) -> str:
     return "".join(out)
 
 
-def render_svg(d: Diagram, font_css: str = "", background: str = "#FFFFFF") -> str:
+PAPER = _TOKENS["bg"]   # the interface's page colour (--bg)
+SHADOW = _TOKENS["text"]  # the interface's shadows are tinted with its ink (--shadow)
+
+
+def render_svg(d: Diagram, font_css: str = "", background: str = PAPER) -> str:
     rank = {"band": 0, "arrow": 1, "card": 2, "dot": 3, "icon": 3, "badge": 4, "label": 5}
     W, H = d.W, d.H
     mm = 25.4 / 72
@@ -368,6 +395,12 @@ def _el_svg(d: Diagram, e: El) -> str:
         inset = e.sw / 2 if e.stroke else 0
         rect = (f'<rect x="{_f(e.x + inset)}" y="{_f(e.y + inset)}" width="{_f(e.w - 2 * inset)}" '
                 f'height="{_f(e.h - 2 * inset)}" rx="{_f(e.rx)}" fill="{fill}"{stroke}{dash}/>')
+        if e.shadow:
+            plates = "".join(
+                f'<rect x="{_f(e.x + grow)}" y="{_f(e.y + dy)}" width="{_f(e.w - 2 * grow)}" height="{_f(e.h)}" '
+                f'rx="{_f(e.rx)}" fill="{SHADOW}" fill-opacity="{op}"/>'
+                for dy, grow, op in ((0.5, 0, 0.05), (2.2, 1.2, 0.045)))
+            rect = plates + rect
         if e.kind == "band":
             return f'<g id="{e.id}">{t}{rect}</g>'
         icon_xy, ttop, tx, anchor = d.card_layout(e)
@@ -382,7 +415,7 @@ def _el_svg(d: Diagram, e: El) -> str:
         halo = ""
         if e.bg_halo:
             halo = (f'<rect x="{_f(e.x - 1.5)}" y="{_f(e.y - 0.5)}" width="{_f(e.w + 3)}" '
-                    f'height="{_f(e.h + 1)}" rx="1.5" fill="#FFFFFF"/>')
+                    f'height="{_f(e.h + 1)}" rx="1.5" fill="{PAPER}"/>')
         return f'<g id="{e.id}">{t}{halo}{_text_svg(e.lines, e.y, x, anchor)}</g>'
     if e.kind == "arrow":
         pts = list(e.pts)
@@ -432,7 +465,7 @@ def _css_text(st: Style, s: float, base: Style | None = None) -> str:
         parts.append(f"font-size: {st.size * s:.1f}px; line-height: {st.line_h * s:.1f}px")
     if keep("weight") and not (base is None and st.weight == 400):
         parts.append(f"font-weight: {st.weight}")
-    if keep("color") and not (base is None and st.color == "#0F172A"):
+    if keep("color") and not (base is None and st.color == INK):
         parts.append(f"color: {st.color}")
     if keep("tracking") and st.tracking:
         parts.append(f"letter-spacing: {st.tracking:.3f}em")
@@ -440,6 +473,11 @@ def _css_text(st: Style, s: float, base: Style | None = None) -> str:
         parts.append("text-transform: uppercase")
     if keep("italic") and st.italic:
         parts.append("font-style: italic")
+    if keep("family") and not (base is None and st.family == "body"):
+        parts.append(f"font-family: {FONT_STACKS[st.family]}")
+        axes = FAMILY_AXES[st.family]
+        if axes:
+            parts.append("font-variation-settings: " + ", ".join(f"'{k}' {v}" for k, v in axes.items()))
     return "; ".join(parts)
 
 
@@ -516,6 +554,8 @@ class DCWriter:
             st.append(f"background: {e.fill}")
         if e.rx:
             st.append(f"border-radius: {round(e.rx * self.s)}px")
+        if e.shadow:
+            st.append("box-shadow: 0 1px 2px rgba(16, 36, 28, 0.06), 0 10px 22px -14px rgba(16, 36, 28, 0.22)")
         return "; ".join(st)
 
     def band(self, e: El) -> str:
@@ -556,7 +596,7 @@ class DCWriter:
             st.append(f"text-align: {e.halign}")
         st.append(_css_text(base, s))
         if e.bg_halo:
-            st.append("background: #FFFFFF")
+            st.append(f"background: {PAPER}")
         return f'<div style="{"; ".join(x for x in st if x)}">{_dc_lines(e.lines, s, base)}</div>'
 
     def badge(self, e: El) -> str:
@@ -663,12 +703,12 @@ def dc_page(d: Diagram, scale: float, page_title: str) -> tuple[str, int, int]:
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
 <style>
 body{{margin:0}}
 </style>
 </helmet>
-<div style="position: relative; width: {w.W}px; height: {w.H}px; background: #FFFFFF; font-family: Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0F172A; overflow: hidden">
+<div style="position: relative; width: {w.W}px; height: {w.H}px; background: {PAPER}; font-family: {FONT_STACKS['body']}; color: {INK}; overflow: hidden">
 {body}
 </div>
 </x-dc>

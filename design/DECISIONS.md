@@ -55,6 +55,7 @@ An implementer should not need to make any of these choices again unless an entr
 | D-39 | Full history covers our work, never more of members' data than they choose | Principles 3 and 6 |
 | D-40 | The public repository starts a fresh history; the history before it stays private | Owner, 23 December |
 | D-41 | The MIT licence | Owner, 23 December |
+| D-42 | The architecture figure uses the interface's colour tokens and typefaces | Owner, 24 December |
 
 ## Transactions and data integrity
 
@@ -672,7 +673,7 @@ Recorded on 22 December 2026 while implementing V1 and V2 on the `implementation
 
 ## Decisions after the build — revision 4
 
-Taken on 22 and 23 December 2026, after V1 and V2 were merged. D-33 and D-34 were recorded elsewhere when they were made (the status page, the README, the workflow) and are entered here on 23 December with their alternatives.
+Taken from 22 to 24 December 2026, after V1 and V2 were merged. D-33 and D-34 were recorded elsewhere when they were made (the status page, the README, the workflow) and are entered here on 23 December with their alternatives.
 
 ### D-33 — No hosted deployment for now
 
@@ -775,6 +776,18 @@ Taken on 22 and 23 December 2026, after V1 and V2 were merged. D-33 and D-34 wer
 **Why not.** No licence (all rights reserved): people could read the code but not reuse any of it. Apache 2.0: its patent grant adds little to a project with no patents and is longer to read. A copyleft licence such as the GPL: it would bind anyone who reuses a part to release their own code.
 
 **Revisit if.** Other people contribute code, or a dependency's licence conflicts with MIT.
+
+### D-42 — The architecture figure uses the interface's colour tokens and typefaces
+
+**Decision.** The architecture figure is drawn in the interface's visual language. Its colours are the light theme's tokens, read from `styles/globals.css` each time the figure is generated (`source/tokens.py`); fills and borders that have no token are mixed from tokens, and `views.py` picks no colour by hand. Its text is set in the interface's typefaces, Instrument Sans for text and Bricolage Grotesque for names and headings, built from the font files the app ships (`source/fonts.py`). Its parts are drawn like the interface's components: white cards with hairline borders and soft shadows on the paper background, round tone badges, pill-shaped chips, letter-spaced capital labels for sections, and PostgreSQL as the dark panel. Owner decision, 24 December 2026: the figure should look like the product's interface.
+
+**Why.** The figure is the first picture in the README, above screenshots of the interface, and in its own slate palette and Inter it looked like a different product. Reading the tokens, rather than copying their values, keeps the figure in step with the interface when the tokens change: tokens in one place (PRINCIPLES.md).
+
+**Why not.** Keeping the figure's own palette: it was chosen for printed reports, which Mingrove no longer needs. Copying the token values into the figure: the two would drift apart without anyone noticing. Matching the colours but keeping Inter: the typefaces are half of the interface's look.
+
+**Revisit if.** The figure has to print in greyscale (the tones would then need distinct lightness or patterns), or slides need a dark version (it would read the dark theme's tokens the same way).
+
+**Where.** `design/architecture/source/tokens.py`, `fonts.py` and `views.py`; the [figure's README](architecture/README.md). `npm run docs:check` fails if `views.py` contains a raw colour.
 
 ## Superseded revision-1 material
 

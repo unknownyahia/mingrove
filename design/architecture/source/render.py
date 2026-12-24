@@ -16,8 +16,8 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-from diagram import render_svg
-from fonts import ttf_paths
+from diagram import PAPER, render_svg
+from fonts import FAMILIES, ttf_paths
 import views
 
 HERE = Path(__file__).resolve().parent
@@ -25,13 +25,13 @@ OUT = HERE.parent
 
 
 def subset_font_css(svg_text: str) -> str:
-    """@font-face rules with WOFF2 subsets of Inter, so the SVG renders true in browsers."""
+    """@font-face rules with WOFF2 subsets of the product's typefaces, so the SVG renders true in browsers."""
     import re
     import html as _html
     chars = set(_html.unescape(re.sub(r"<[^>]+>", " ", svg_text))) | set("0123456789")
     text = "".join(sorted(chars))
     rules = []
-    for weight, path in ttf_paths().items():
+    for (family, weight), path in ttf_paths().items():
         font = TTFont(path)
         opts = subset.Options()
         opts.flavor = "woff2"
@@ -43,16 +43,16 @@ def subset_font_css(svg_text: str) -> str:
         font.flavor = "woff2"
         font.save(buf)
         b64 = base64.b64encode(buf.getvalue()).decode()
-        rules.append("@font-face{font-family:'Inter';font-style:normal;font-weight:%d;"
-                     "src:url(data:font/woff2;base64,%s) format('woff2');}" % (weight, b64))
+        rules.append("@font-face{font-family:'%s';font-style:normal;font-weight:%d;"
+                     "src:url(data:font/woff2;base64,%s) format('woff2');}" % (FAMILIES[family][0], weight, b64))
     return "".join(rules)
 
 
 def page_html(svg: str, w_pt: float, h_pt: float) -> str:
-    return ("<!doctype html><html><head><meta charset='utf-8'><style>"
-            "@page{size:%.3fpt %.3fpt;margin:0}html,body{margin:0;padding:0;background:#fff}"
-            "svg{display:block;width:%.3fpt;height:%.3fpt}</style></head><body>%s</body></html>"
-            % (w_pt, h_pt, w_pt, h_pt, svg))
+    style = ("@page{size:%.3fpt %.3fpt;margin:0}html,body{margin:0;padding:0;background:%s}"
+             "svg{display:block;width:%.3fpt;height:%.3fpt}" % (w_pt, h_pt, PAPER, w_pt, h_pt))
+    return ("<!doctype html><html><head><meta charset='utf-8'><style>%s</style></head><body>%s</body></html>"
+            % (style, svg))
 
 
 def shoot(pairs, dpi=300, pdf=False):

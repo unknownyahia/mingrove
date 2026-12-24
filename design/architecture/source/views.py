@@ -7,22 +7,53 @@ about 97 %. The slide variant drops the header (close to 16:10).
 
 Built on the DT-DPP figure pipeline (diagram.py, fonts.py, render.py).
 """
+import tokens
 from diagram import Diagram, Icon, Line, Style, METRICS
 
 # ----------------------------------------------------------------------------- palette
+# Every colour comes from the interface's tokens (styles/globals.css, light theme), read
+# by tokens.py: ink and secondary text, white cards with hairline borders, the "Tidewater"
+# primary green (I-15), the four avatar tones, the coral accent and the dark panel. Fills
+# and borders without a token are mixed from them. No colour is picked here by hand.
+T = tokens.light()
+
+
+def _tone(prefix, fg, soft, strong=None):
+    """A colour family as the interface's avatars use it: `fg` on its `soft` fill, plus tints.
+
+    7 text and icons, 6 lines and arrows, 3 and 2 borders, 1 the soft fill, 0 a paler fill.
+    """
+    return {f"{prefix}7": fg, f"{prefix}6": strong or tokens.lighten(fg, 0.12),
+            f"{prefix}3": tokens.mix(fg, soft, 0.30), f"{prefix}2": tokens.mix(fg, soft, 0.10),
+            f"{prefix}1": soft, f"{prefix}0": tokens.mix(soft, T["surface"], 0.45)}
+
+
 C = dict(
-    ink="#0F172A", ink2="#334155", ink3="#475569", ink4="#64748B", rule="#CBD5E1", rule2="#E2E8F0",
-    navy="#0B1F3A", navy2="#1E3A5F", navy1="#E6ECF4", navy0="#F4F7FB",
-    # Mingrove evergreen (the product's primary action colour is #1F5A47, "Tidewater", I-15)
-    eg7="#1F5A47", eg6="#2E6E59", eg3="#93C3B1", eg2="#BFDDD1", eg1="#E1EEE6", eg0="#F3F9F6",
-    teal7="#0F766E", teal6="#0D9488", teal3="#86CFC4", teal2="#B4E2DB", teal1="#DDF2EE", teal0="#F3FAF8",
-    emer7="#047857", emer6="#059669", emer3="#8DD3B0", emer2="#B5E3CB", emer1="#DCF2E6", emer0="#F2FAF5",
-    blue7="#24518A", blue6="#3A6AA8", blue3="#9DBBE0", blue2="#C3D5EC", blue1="#E1EAF6", blue0="#F3F7FC",
-    vio7="#5B3FB0", vio6="#6E55C8", vio3="#B9A9EA", vio2="#D6CDF2", vio1="#ECE7FB", vio0="#F7F5FE",
-    amb7="#975A0E", amb6="#C27417", amb3="#E8B56E", amb2="#F2D4A4", amb1="#FBEBD3", amb0="#FFF8EE",
-    plum7="#7D2E66", plum6="#A0418A", plum3="#DDB0CF", plum2="#EED3E5", plum1="#F8E7F1", plum0="#FDF6FA",
-    sl7="#334155", sl6="#475569", sl3="#B8C4D2", sl2="#D5DEE8", sl1="#EDF1F6", sl0="#F8FAFC",
-    cy7="#0E6378", cy6="#14829C", cy3="#9CCFDC", cy2="#C7E5EC", cy1="#E2F2F6", cy0="#F4FAFC",
+    ink=T["text"], ink2=T["nav-text"], ink3=T["text-secondary"], ink4=T["text-faint"],
+    rule=T["line"], rule2=T["divider"], white=T["surface"],
+    on_primary=T["on-primary"], on_accent=T["on-accent"],
+    navy=T["text"], navy2=T["nav-text"], navy1=T["segment-bg"], navy0=T["surface-muted"],
+    # primary green and avatar tone 1: the web container, routes, transactions, V2
+    **_tone("eg", T["primary"], T["primary-soft"], strong=T["banner-line"]),
+    # object storage shares the primary green
+    **_tone("cy", T["primary"], T["primary-soft"], strong=T["primary"]),
+    # live updates: the success green, a step brighter for the arrow
+    **_tone("emer", T["success"], T["primary-soft"], strong=tokens.lighten(T["success"], 0.09)),
+    # avatar tone 2: people, data and repositories
+    **_tone("blue", T["tone-2"], T["tone-2-bg"]),
+    # avatar tone 4: identity, accounts and staff
+    **_tone("vio", T["tone-4"], T["tone-4-bg"], strong=tokens.lighten(T["tone-4"], 0.10)),
+    **_tone("teal", T["tone-4"], T["tone-4-bg"], strong=tokens.lighten(T["tone-4"], 0.10)),
+    # avatar tone 3: background work and email
+    **_tone("amb", T["tone-3"], T["tone-3-bg"]),
+    # the coral accent: privacy and recovery (text a step darker than the accent)
+    **_tone("plum", tokens.lighten(T["accent"], -0.08), T["accent-soft"], strong=T["accent"]),
+    # neutrals: navigation text, control border, segment grey, muted surface
+    sl7=T["nav-text"], sl6=T["control-border"], sl3=tokens.mix(T["control-border"], T["segment-bg"], 0.35),
+    sl2=tokens.mix(T["control-border"], T["segment-bg"], 0.15), sl1=T["segment-bg"], sl0=T["surface-muted"],
+    # the dark panel: the interface's community card and sign-in panel
+    panel=T["panel"], panel_tile=T["panel-tile"], panel_text=T["panel-text"], panel_muted=T["panel-muted"],
+    panel_accent=T["panel-accent"],
 )
 
 # connector styles: colour, dash
@@ -41,8 +72,9 @@ CHIP = 6.2      # chips, record lists, legend
 CAPS = 6.2      # section labels (bold caps, tracked)
 
 
-def name(t, size=NAME, color=C["ink"], weight=600):
-    return Line(t, Style(size, weight, color, lh=round(size * 1.2, 2)))
+def name(t, size=NAME, color=C["ink"], weight=700):
+    """Names and titles: Bricolage Grotesque, as the interface's card titles."""
+    return Line(t, Style(size, weight, color, lh=round(size * 1.2, 2), family="heading"))
 
 
 def desc(t, size=DESC, color=C["ink3"], weight=400):
@@ -50,7 +82,8 @@ def desc(t, size=DESC, color=C["ink3"], weight=400):
 
 
 def caps(t, color, size=CAPS):
-    return Line(t, Style(size, 700, color, tracking=0.085, upper=True, lh=round(size * 1.22, 2)))
+    """Section labels: the interface's eyebrow style (tracked capitals)."""
+    return Line(t, Style(size, 600, color, tracking=0.08, upper=True, lh=round(size * 1.22, 2)))
 
 
 def flowtxt(t, color=C["ink2"], size=DESC, weight=500):
@@ -69,24 +102,25 @@ class Kit:
         self.d = d
 
     def section(self, id, x, y, text, color, group=""):
-        """Small coloured square + tracked caps label; (x, y) = top-left."""
-        ln = caps(text, color)
-        sq = 3.2
-        self.d.band(f"{id}-key", x, y + (ln.style.line_h - sq) / 2, sq, sq, fill=color, rx=0.8, group=group)
+        """A coloured dot and an eyebrow label, as the interface's section labels; (x, y) = top-left."""
+        ln = caps(text, C["ink3"])
+        sq = 3.4
+        self.d.band(f"{id}-key", x, y + (ln.style.line_h - sq) / 2, sq, sq, fill=color, rx=sq / 2, group=group)
         return self.d.label(id, x + sq + 2.6, y, [ln], group=group)
 
-    def chip(self, id, x, y, text, color, fill, stroke, h=9.6, padx=3.6, weight=500, group="", size=CHIP):
+    def chip(self, id, x, y, text, color, fill, stroke, h=9.6, padx=4.6, weight=500, group="", size=CHIP):
+        """A pill, as the interface's tabs and chips."""
         ln = Line(text, Style(size, weight, color, lh=round(size * 1.2, 2)))
         w = ln.width() + 2 * padx
-        self.d.card(id, x, y, w, h, [ln], fill=fill, stroke=stroke, sw=0.5, rx=2.4, pad=0, padx=padx,
+        self.d.card(id, x, y, w, h, [ln], fill=fill, stroke=stroke, sw=0.5, rx=h / 2, pad=0, padx=padx,
                     group=group)
         return w
 
     @staticmethod
-    def chip_w(text, padx=3.6, weight=500, size=CHIP):
+    def chip_w(text, padx=4.6, weight=500, size=CHIP):
         return METRICS.width(text, size, weight) + 2 * padx
 
-    V2_STYLE = Style(5.4, 700, C["emer7"], tracking=0.04, lh=6.4)
+    V2_STYLE = Style(5.4, 700, C["eg7"], tracking=0.04, lh=6.4)
 
     @classmethod
     def v2_w(cls):
@@ -95,11 +129,11 @@ class Kit:
     def v2(self, id, x, y, group=""):
         """Small 'V2' tag: the element arrives in release 2.0."""
         w = self.v2_w()
-        self.d.card(id, x, y, w, 7.6, [Line("V2", self.V2_STYLE)], fill=C["emer1"], stroke=C["emer3"], sw=0.5,
-                    rx=2.0, pad=0, padx=2.6, group=group, title="Added in release 2.0")
+        self.d.card(id, x, y, w, 7.6, [Line("V2", self.V2_STYLE)], fill=C["eg1"], stroke=None, sw=0,
+                    rx=3.8, pad=0, padx=2.6, group=group, title="Added in release 2.0")
         return w
 
-    HOSTED_STYLE = Style(5.4, 700, C["sl7"], tracking=0.06, lh=6.4)
+    HOSTED_STYLE = Style(5.4, 700, C["ink3"], tracking=0.06, lh=6.4)
 
     @classmethod
     def hosted_w(cls):
@@ -108,8 +142,8 @@ class Kit:
     def hosted(self, id, x, y, group=""):
         """Small 'HOSTED' tag: only in the reference deployment, which is not provisioned."""
         w = self.hosted_w()
-        self.d.card(id, x, y, w, 7.6, [Line("HOSTED", self.HOSTED_STYLE)], fill=C["sl1"], stroke=C["sl3"],
-                    sw=0.5, rx=2.0, pad=0, padx=2.6, group=group,
+        self.d.card(id, x, y, w, 7.6, [Line("HOSTED", self.HOSTED_STYLE)], fill=C["sl1"], stroke=None,
+                    sw=0, rx=3.8, pad=0, padx=2.6, group=group,
                     title="Reference deployment only: not provisioned (no hosted deployment)")
         return w
 
@@ -131,18 +165,19 @@ def draw_header(d: Diagram, title: str, subtitle: str, W: float):
     g = "header"
     tsize = 12.0
     bx, by, bs = 10.0, 9.0, 23.0
-    d.glyph("logo-mark", bx, by, Icon("mingrove", 15.5, "#FFFFFF", badge=C["eg7"], badge_size=bs), group=g)
+    d.glyph("logo-mark", bx, by, Icon("mingrove", 15.5, C["on_primary"], badge=C["eg7"], badge_size=bs), group=g)
     tx = bx + bs + 8
-    d.label("title", tx, by - 0.5, [Line(title, Style(tsize, 700, C["navy"], lh=round(tsize * 1.2, 2)))], group=g)
+    d.label("title", tx, by - 0.5, [Line(title, Style(tsize, 800, C["ink"], lh=round(tsize * 1.2, 2), family="heading"))],
+            group=g)
     d.label("subtitle", tx, by + tsize * 1.2 + 1.5, [desc(subtitle, size=7.0, color=C["ink3"])], group=g)
     ln = Line("V1 + V2 · as built · runs locally", Style(6.0, 700, C["eg7"], tracking=0.08, upper=True, lh=7.2))
     tw = ln.width() + 13
-    d.card("tag-scope", W - 10 - tw, by + bs / 2 - 6.25, tw, 12.5, [ln], fill=C["eg0"], stroke=C["eg3"],
-           sw=0.6, rx=6.25, pad=0, padx=6.5, group=g,
+    d.card("tag-scope", W - 10 - tw, by + bs / 2 - 6.25, tw, 12.5, [ln], fill=C["eg1"], stroke=None,
+           sw=0, rx=6.25, pad=0, padx=6.5, group=g,
            title="Both releases as built. Mingrove runs locally with Docker Compose; the VM, Caddy and hosted "
                  "services are the reference design for a future deployment and are not provisioned")
     rule_y = by + bs + 7.5
-    d.band("header-rule", 10, rule_y, W - 20, 0.6, fill=C["rule2"], rx=0, group=g)
+    d.band("header-rule", 10, rule_y, W - 20, 0.6, fill=C["rule"], rx=0, group=g)
     return rule_y + 8.5
 
 
@@ -202,14 +237,14 @@ def build_expanded(header: bool = True) -> Diagram:
            fill=None, stroke=None, pad=0.5, gap=3, group=g,
            title="People: members, plus moderators and administrators with staff capabilities")
     FX0, FX1 = 74.0, WX1
-    d.band("browser-frame-bg", FX0, yBr0, FX1 - FX0, yBr1 - yBr0, fill="#FFFFFF", rx=5, group=g)
-    d.band("browser-bar", FX0, yBr0, FX1 - FX0, 11.2, fill=C["blue0"], rx=5, group=g)
-    d.band("browser-bar-flat", FX0, yBr0 + 6.5, FX1 - FX0, 4.7, fill=C["blue0"], rx=0, group=g)
-    d.band("browser-bar-rule", FX0, yBr0 + 10.9, FX1 - FX0, 0.5, fill=C["blue2"], rx=0, group=g)
-    d.band("browser-frame", FX0, yBr0, FX1 - FX0, yBr1 - yBr0, fill=None, stroke=C["blue3"], sw=0.7, rx=5,
+    d.band("browser-frame-bg", FX0, yBr0, FX1 - FX0, yBr1 - yBr0, fill=C["white"], rx=9, group=g, shadow=True)
+    d.band("browser-bar", FX0, yBr0, FX1 - FX0, 11.2, fill=C["sl0"], rx=9, group=g)
+    d.band("browser-bar-flat", FX0, yBr0 + 6.5, FX1 - FX0, 4.7, fill=C["sl0"], rx=0, group=g)
+    d.band("browser-bar-rule", FX0, yBr0 + 10.9, FX1 - FX0, 0.5, fill=C["rule"], rx=0, group=g)
+    d.band("browser-frame", FX0, yBr0, FX1 - FX0, yBr1 - yBr0, fill=None, stroke=C["rule"], sw=0.7, rx=9,
            group=g, title="Web browser")
     for i in range(3):
-        d.dot(f"browser-dot-{i}", FX0 + 6.5 + i * 4.6, yBr0 + 5.6, 1.35, C["blue3"], group=g)
+        d.dot(f"browser-dot-{i}", FX0 + 7.5 + i * 4.6, yBr0 + 5.6, 1.35, C["sl3"], group=g)
     d.label("browser-label", FX0 + 22, yBr0 + 1.9, [desc("Web browser", size=6.0, color=C["ink4"])], group=g)
     d.label("browser-tech", FX1 - 7, yBr0 + 1.9,
             [desc("React 19 pages · TanStack Query · verified SessionProvider · Tidewater design, light and dark",
@@ -219,10 +254,10 @@ def build_expanded(header: bool = True) -> Diagram:
     hdr = name("Mingrove web client")
     hw = 11 + 3.5 + hdr.width()
     d.card("client", mid - hw / 2 - 2, yBr0 + 13.2, hw + 4, 13, [hdr],
-           icon=ibadge("layout-dashboard", C["blue7"], C["blue1"], size=11, glyph=7.6),
+           icon=ibadge("layout-dashboard", C["blue7"], C["blue1"], size=11, glyph=7.2, round_=True),
            layout="left", fill=None, stroke=None, pad=1, padx=2, gap=3.5, group=g,
            title="Pages Router client: pages, components and server state")
-    chip = (C["blue7"], C["blue0"], C["blue2"])
+    chip = (C["ink2"], C["sl1"], None)
     v1 = ["Feed", "Post & replies", "Profiles", "People", "Statistics", "Account & privacy", "Safety",
           "Staff console"]
     ws = [Kit.chip_w(t) for t in v1]
@@ -238,14 +273,14 @@ def build_expanded(header: bool = True) -> Diagram:
     k.v2("feature-v2-tag", x, yBr0 + 39.6 + 1.0, group=g)
     x += tagw + 4
     for i, (t, w) in enumerate(zip(v2, ws2)):
-        k.chip(f"feature-v2-{i}", x, yBr0 + 39.6, t, C["emer7"], C["emer0"], C["emer2"], group=g)
+        k.chip(f"feature-v2-{i}", x, yBr0 + 39.6, t, C["eg7"], C["eg1"], None, group=g)
         x += w + gap
     d.arrow("a-people", [(62 + 1.5, (yBr0 + yBr1) / 2), (FX0 - 1.2, (yBr0 + yBr1) / 2)], C["ink4"],
             sw=0.75, group=g, title="People use the web client in a browser")
 
     # ------------------------------------------------------------------ VM, caddy and request entry
     g = "vm"
-    d.band("vm", VX0, yV0, VX1 - VX0, yV1 - yV0, fill=C["sl0"], stroke=C["sl6"], sw=0.7, rx=6,
+    d.band("vm", VX0, yV0, VX1 - VX0, yV1 - yV0, fill=None, stroke=C["sl6"], sw=0.7, rx=12,
            dash=(3.0, 2.0), group=g,
            title="Docker Compose stack: on the owner's computer today; one Linux VM in the reference deployment")
     vm_cap = k.section("sec-vm", WX0, yV0 + 5.0, "Docker Compose stack", C["navy2"], group=g)
@@ -258,8 +293,8 @@ def build_expanded(header: bool = True) -> Diagram:
     d.card("caddy", WX0, yCad0, WX1 - WX0, yCad1 - yCad0,
            [name("caddy  ›  TLS and HSTS · the only trusted proxy, sets X-Forwarded-For · "
                  "maintenance page during restores", size=6.7, color=C["navy2"])],
-           icon=ibadge("globe-lock", C["navy2"], C["navy1"], size=10, glyph=7),
-           layout="left", halign="left", fill=C["navy0"], stroke=C["blue2"], sw=0.6, rx=3.2, pad=1.5, padx=4.5,
+           icon=ibadge("globe-lock", C["navy2"], C["navy1"], size=10, glyph=6.6, round_=True),
+           layout="left", halign="left", fill=C["white"], stroke=C["rule"], sw=0.6, rx=7, pad=1.5, padx=4.5,
            gap=5, group=g, title="Caddy reverse proxy container (reference deployment; locally the browser "
                                  "reaches the web container on localhost:3000)")
     k.hosted("caddy-hosted", WX1 - 6 - k.hosted_w(), (yCad0 + yCad1) / 2 - 3.8, group=g)
@@ -277,7 +312,8 @@ def build_expanded(header: bool = True) -> Diagram:
 
     # ------------------------------------------------------------------ web container
     g = "web"
-    d.band("web", WX0, yW0, WX1 - WX0, yW1 - yW0, fill="#FFFFFF", stroke=C["eg6"], sw=1.0, rx=7, group=g,
+    d.band("web", WX0, yW0, WX1 - WX0, yW1 - yW0, fill=C["white"], stroke=C["eg7"], sw=1.0, rx=12, group=g,
+           shadow=True,
            title="web container: Next.js 16 Pages Router, SSR pages and API routes")
     k.section("sec-web", IX0, yW0 + 5.5, "web · Next.js 16 Pages Router", C["eg7"], group=g)
     d.label("web-sub", IX1 + 2, yW0 + 5.9,
@@ -287,14 +323,14 @@ def build_expanded(header: bool = True) -> Diagram:
     d.card("api-routes", IX0, yA0, SPLIT - IX0 - 4, yA1 - yA0,
            [name("API routes  ›  typed wrapper", size=6.8, color=C["eg7"]),
             desc("Zod 4 validation, request IDs, one map for 25 error codes", size=6.2, color=C["eg7"])],
-           icon=ibadge("route", C["eg7"], C["eg1"], size=12, glyph=8.2),
-           layout="left", halign="left", fill=C["eg0"], stroke=C["eg3"], sw=0.6, rx=3.5, pad=2, padx=4.5,
+           icon=ibadge("route", C["eg7"], C["eg1"], size=12, glyph=7.6, round_=True),
+           layout="left", halign="left", fill=C["eg0"], stroke=C["eg2"], sw=0.6, rx=7, pad=2, padx=4.5,
            gap=5, group=g, title="Every route validates input and maps errors through one wrapper")
     d.card("auth-gate", SPLIT + 4, yA0, IX1 - SPLIT - 4, yA1 - yA0,
            [name("Auth gate  ›  policy", size=6.8, color=C["vio7"]),
             desc("session or challenge cookie, CSRF, rate limits, visibility", size=6.2, color=C["vio7"])],
-           icon=ibadge("shield-check", C["vio7"], C["vio1"], size=12, glyph=8.2),
-           layout="left", halign="left", fill=C["vio0"], stroke=C["vio3"], sw=0.6, rx=3.5, pad=2, padx=4.5,
+           icon=ibadge("shield-check", C["vio7"], C["vio1"], size=12, glyph=7.6, round_=True),
+           layout="left", halign="left", fill=C["vio0"], stroke=C["vio2"], sw=0.6, rx=7, pad=2, padx=4.5,
            gap=5, group=g,
            title="Identity only from the verified session or challenge; capabilities and visibility checked "
                  "on every read and write")
@@ -304,10 +340,10 @@ def build_expanded(header: bool = True) -> Diagram:
     def module(id, col, ya, yb, title, lines, icon, tint, stroke, v2=False, tip=""):
         ic, i_fill = tint
         x = cols[col]
-        d.band(id, x, ya, TW, yb - ya, fill="#FFFFFF", stroke=stroke, sw=0.6, rx=4, group=g, title=tip)
+        d.band(id, x, ya, TW, yb - ya, fill=C["sl0"], stroke=C["rule"], sw=0.6, rx=7, group=g, title=tip)
         head_w = TW - 10 - ((k.v2_w() + 3) if v2 else 0)
         d.card(f"{id}-head", x + 5, ya + 5, head_w, 12, [name(title, size=7.1)],
-               icon=ibadge(icon, ic, i_fill, size=12, glyph=8.2), layout="left", halign="left",
+               icon=ibadge(icon, ic, i_fill, size=12, glyph=7.6, round_=True), layout="left", halign="left",
                fill=None, stroke=None, pad=0, gap=4, group=g)
         d.label(f"{id}-desc", x + 5, ya + 21, [desc(t, size=6.2) for t in lines], w=TW - 10, group=g)
         if v2:
@@ -345,25 +381,26 @@ def build_expanded(header: bool = True) -> Diagram:
                  color=C["eg7"]),
             desc("the change, its privacy journal entry and any job rows commit together", size=6.2,
                  color=C["eg7"])],
-           icon=ibadge("lock-keyhole", C["eg7"], C["eg1"], size=12, glyph=8.2),
-           layout="left", halign="left", fill=C["eg0"], stroke=C["eg3"], sw=0.6, rx=3.5, pad=2, padx=4.5,
+           icon=ibadge("lock-keyhole", C["eg7"], C["eg1"], size=12, glyph=7.6, round_=True),
+           layout="left", halign="left", fill=C["eg0"], stroke=C["eg2"], sw=0.6, rx=7, pad=2, padx=4.5,
            gap=5, group=g, title="Only services open transactions; external calls become job rows")
     d.card("repositories", TXX1 + 8, yB0, IX1 - TXX1 - 8, yB1 - yB0,
            [name("Repositories  ›  Prisma 7", size=6.8, color=C["blue7"]),
             desc("pg driver adapter, explicit selections,", size=6.2, color=C["blue7"]),
             desc("raw SQL for locks, counters and statistics", size=6.2, color=C["blue7"])],
-           icon=ibadge("database", C["blue7"], C["blue1"], size=12, glyph=8.2),
-           layout="left", halign="left", fill=C["blue0"], stroke=C["blue2"], sw=0.6, rx=3.5, pad=2, padx=4.5,
+           icon=ibadge("database", C["blue7"], C["blue1"], size=12, glyph=7.6, round_=True),
+           layout="left", halign="left", fill=C["blue0"], stroke=C["blue2"], sw=0.6, rx=7, pad=2, padx=4.5,
            gap=5, group=g, title="Focused data access on the caller's transaction client")
 
     # ------------------------------------------------------------------ postgres
     g = "data"
-    d.band("postgres", WX0, yR0, PX1 - WX0, yR1 - yR0, fill=C["blue0"], stroke=C["blue3"], sw=0.7, rx=4.5,
-           group=g, title="postgres container: PostgreSQL 17, the single source of truth")
+    d.band("postgres", WX0, yR0, PX1 - WX0, yR1 - yR0, fill=C["panel"], stroke=None, rx=12,
+           group=g, title="postgres container: PostgreSQL 17, the single source of truth", shadow=True)
     d.card("postgres-head", WX0 + 6, yR0 + 6, PX1 - WX0 - 12, 17,
-           [name("PostgreSQL 17"), desc("single source of truth · 29 tables, 33 with V2", size=6.2)],
-           icon=ibadge("database", C["blue7"], C["blue1"], size=15, glyph=10), layout="left", halign="left",
-           fill=None, stroke=None, pad=0, gap=5, group=g)
+           [name("PostgreSQL 17", color=C["panel_text"]),
+            desc("single source of truth · 29 tables, 33 with V2", size=6.2, color=C["panel_muted"])],
+           icon=ibadge("database", C["panel_accent"], C["panel_tile"], size=15, glyph=9.4, round_=True),
+           layout="left", halign="left", fill=None, stroke=None, pad=0, gap=5, group=g)
     recs = [["members, sessions", "MFA, tokens, challenges", "posts, comments", "likes, follows",
              "blocks, mutes"],
             ["media assets, variants", "privacy journal, segments", "jobs, quotas, rate limits",
@@ -373,8 +410,8 @@ def build_expanded(header: bool = True) -> Diagram:
         for r, t in enumerate(items):
             xx = WX0 + 7 + c * colw
             yy = yR0 + 28.5 + r * 8.9
-            d.band(f"rec-key-{c}-{r}", xx, yy + 2.3, 3.0, 3.0, fill=C["blue3"], rx=0.6, group=g)
-            d.label(f"rec-{c}-{r}", xx + 5.4, yy, [desc(t, size=6.2, color=C["ink2"])], w=colw - 8, group=g)
+            d.band(f"rec-key-{c}-{r}", xx, yy + 2.3, 3.0, 3.0, fill=C["panel_accent"], rx=1.5, group=g)
+            d.label(f"rec-{c}-{r}", xx + 5.4, yy, [desc(t, size=6.2, color=C["panel_text"])], w=colw - 8, group=g)
     xq = WX0 + 52
     d.arrow("a-sql", [(xq, yW1 + 1.2), (xq, yR0 - 1.2)], SQL[0], sw=0.9, head_start=True, group=g,
             title="Repositories read and write PostgreSQL")
@@ -390,17 +427,17 @@ def build_expanded(header: bool = True) -> Diagram:
                 Style(6.2, 500, C["blue7"], lh=7.4))]
     mig_w = mig[0].width() + 12 + 3.5 + 9
     d.card("migrate", WX1 - mig_w, yW1 + 3.4, mig_w, 11.6, mig,
-           icon=ibadge("database", C["blue7"], C["blue1"], size=9, glyph=6.4), layout="left", halign="left",
-           fill="#FFFFFF", stroke=C["blue2"], sw=0.5, rx=3.0, pad=0, padx=3.5, gap=3.5, group="data",
+           icon=ibadge("database", C["blue7"], C["blue1"], size=9, glyph=6.0, round_=True), layout="left",
+           halign="left", fill=C["white"], stroke=C["rule"], sw=0.5, rx=5.8, pad=0, padx=3.5, gap=3.5, group="data",
            title="migrate: the migration image runs prisma migrate deploy, then web and worker start (I-13)")
 
     # ------------------------------------------------------------------ worker
     g = "worker"
-    d.band("worker", KX0, yR0, WX1 - KX0, yR1 - yR0, fill=C["amb0"], stroke=C["amb3"], sw=0.7, rx=4.5,
-           group=g, title="worker container: same image as web, runs npm run worker")
+    d.band("worker", KX0, yR0, WX1 - KX0, yR1 - yR0, fill=C["white"], stroke=C["rule"], sw=0.6, rx=12,
+           group=g, title="worker container: same image as web, runs npm run worker", shadow=True)
     d.card("worker-head", KX0 + 6, yR0 + 6, WX1 - KX0 - 12, 17,
            [name("Worker"), desc("same image as web · claims due jobs every 2 s, SKIP LOCKED", size=6.2)],
-           icon=ibadge("cog", C["amb7"], C["amb1"], size=15, glyph=10), layout="left", halign="left",
+           icon=ibadge("cog", C["amb7"], C["amb1"], size=15, glyph=9.4, round_=True), layout="left", halign="left",
            fill=None, stroke=None, pad=0, gap=5, group=g)
     lists = [("Queued jobs", ["send email", "build export ZIP", "purge account", "clean up media"]),
              ("Periodic tasks", ["journal shipping · 15 s", "statistics refresh · 60 s",
@@ -426,11 +463,12 @@ def build_expanded(header: bool = True) -> Diagram:
             [desc("locally: SeaweedFS (S3) · Mailpit (SMTP)", size=6.0, color=C["ink4"])], halign="right",
             group=g)
 
-    def service(id, y_top, h, title, sub, lines, icon, tint, fill="#FFFFFF", stroke=C["sl3"], tip=""):
+    def service(id, y_top, h, title, sub, lines, icon, tint, fill=C["white"], stroke=C["rule"], tip=""):
         ic, i_fill = tint
-        d.band(id, CX0, y_top, CX1 - CX0, h, fill=fill, stroke=stroke, sw=0.7, rx=4.5, group=g, title=tip)
+        d.band(id, CX0, y_top, CX1 - CX0, h, fill=fill, stroke=stroke, sw=0.6, rx=12, group=g, title=tip,
+               shadow=True)
         d.card(f"{id}-head", CX0 + 6, y_top + 6, CX1 - CX0 - 12, 17, [name(title), desc(sub, size=6.2)],
-               icon=ibadge(icon, ic, i_fill, size=15, glyph=10), layout="left", halign="left", fill=None,
+               icon=ibadge(icon, ic, i_fill, size=15, glyph=9.4, round_=True), layout="left", halign="left", fill=None,
                stroke=None, pad=0, gap=5, group=g)
         if lines:
             d.label(f"{id}-desc", CX0 + 26, y_top + 27, [desc(t, size=6.2) for t in lines],
@@ -448,7 +486,7 @@ def build_expanded(header: bool = True) -> Diagram:
     OY0 = MY0 + 56 + 10
     service("observability", OY0, 46, "Logs, metrics, alerts", "JSON on stdout · monitoring when hosted",
             ["logs with request IDs, secrets redacted;", "hosted alerts: journal lag, overdue purge, budget"],
-            "activity", (C["sl7"], C["sl1"]), tip="Structured logs from every container; metrics and alerts "
+            "activity", (C["ink2"], C["sl1"]), tip="Structured logs from every container; metrics and alerts "
                                                     "belong to the reference deployment")
     yo = OY0 + 23
     d.arrow("a-logs", [(VX1 + 0.6, yo), (CX0 - 1.2, yo)], LOGS[0], sw=0.85, dash=LOGS[1], group=g,
@@ -466,7 +504,7 @@ def build_expanded(header: bool = True) -> Diagram:
     JY0 = SY0 + 40 + 5
     service("journal-bucket", JY0, 40, "Privacy journal", "S3 bucket · object lock when hosted (I-14)",
             ["hash-chained NDJSON segments; key: put, get, list"], "file-lock", (C["plum7"], C["plum1"]),
-            fill=C["plum0"], stroke=C["plum3"],
+            fill=C["plum0"], stroke=C["plum2"],
             tip="Write-once when hosted: compliance-mode object lock, 40 days (JOURNAL_OBJECT_LOCK, I-14); "
                 "the local SeaweedFS bucket has none. The worker's key may only put, get and list")
     yjs = JY0 + 14.5
@@ -502,16 +540,17 @@ def build_expanded(header: bool = True) -> Diagram:
     d.label("lg-t9", TX, yy, [desc("Reference deployment only, not provisioned", size=6.2, color=C["ink2"])],
             group=g)
     LY1 = yy + 7.9 + 5.0
-    d.band("legend", CX0, LY0, CX1 - CX0, LY1 - LY0, fill=None, stroke=C["rule"], sw=0.5, rx=4, group=g)
+    d.band("legend", CX0, LY0, CX1 - CX0, LY1 - LY0, fill=C["white"], stroke=C["rule"], sw=0.6, rx=12, group=g,
+           shadow=True)
 
     # ------------------------------------------------------------------ recovery row
     g = "recovery"
     BKX1 = 150.0
-    d.band("backups", VX0, yZ0, BKX1 - VX0, yZ1 - yZ0, fill=C["plum0"], stroke=C["plum3"], sw=0.7, rx=4.5,
-           group=g, title="WAL-G base backups and WAL in an S3-compatible bucket")
+    d.band("backups", VX0, yZ0, BKX1 - VX0, yZ1 - yZ0, fill=C["plum0"], stroke=C["plum2"], sw=0.6, rx=12,
+           group=g, title="WAL-G base backups and WAL in an S3-compatible bucket", shadow=True)
     d.card("backups-head", VX0 + 6, yZ0 + 6, BKX1 - VX0 - 12, 17,
            [name("WAL-G backups"), desc("S3-compatible bucket", size=6.2)],
-           icon=ibadge("database-backup", C["plum7"], C["plum1"], size=15, glyph=10), layout="left",
+           icon=ibadge("database-backup", C["plum7"], C["plum1"], size=15, glyph=9.4, round_=True), layout="left",
            halign="left", fill=None, stroke=None, pad=0, gap=5, group=g)
     k.hosted("backups-hosted", BKX1 - 6 - k.hosted_w(), yZ0 + 7.0, group=g)
     d.label("backups-desc", VX0 + 7, yZ0 + 30,
@@ -523,7 +562,7 @@ def build_expanded(header: bool = True) -> Diagram:
     k.flow_label("l-wal", 7, RECOVERY[0], xw + 5, yR1 + 2.4, [flowtxt("WAL archiving")], group=g, halo=True)
 
     RX0 = BKX1 + 12
-    d.band("restore", RX0, yZ0, CX1 - RX0, yZ1 - yZ0, fill=C["plum0"], stroke=C["plum3"], sw=0.6, rx=4.5,
+    d.band("restore", RX0, yZ0, CX1 - RX0, yZ1 - yZ0, fill=C["plum0"], stroke=C["plum2"], sw=0.6, rx=12, shadow=True,
            group=g, title="Restore runbook: a backup never brings back data a member deleted or a protection "
                           "a member or moderator set")
     rt = d.label("restore-title", RX0 + 7, yZ0 + 5.5,
@@ -547,9 +586,9 @@ def build_expanded(header: bool = True) -> Diagram:
     sy0, sy1 = yZ0 + 17, yZ1 - 6
     for i, (t, lines) in enumerate(steps):
         x = sx0 + i * (sw_ + SG)
-        d.band(f"step-{i}", x, sy0, sw_, sy1 - sy0, fill="#FFFFFF", stroke=C["plum2"], sw=0.5, rx=3.5, group=g)
+        d.band(f"step-{i}", x, sy0, sw_, sy1 - sy0, fill=C["white"], stroke=C["rule"], sw=0.5, rx=8, group=g)
         d.card(f"step-{i}-n", x + 4.6, sy0 + 4.4, 8.0, 8.0,
-               [Line(str(i + 1), Style(5.6, 700, "#FFFFFF", lh=6.6))], fill=C["plum6"], rx=2.0, pad=0,
+               [Line(str(i + 1), Style(5.6, 700, C["on_accent"], lh=6.6))], fill=C["plum6"], rx=4.0, pad=0,
                group=g, title=f"Restore step {i + 1}")
         d.label(f"step-{i}-t", x + 15.5, sy0 + 4.3, [name(t, size=6.8, color=C["plum7"])], w=sw_ - 19, group=g)
         d.label(f"step-{i}-d", x + 6, sy0 + 15.4, [desc(s, size=6.0, color=C["ink3"]) for s in lines],

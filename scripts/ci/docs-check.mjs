@@ -220,6 +220,9 @@ for (const file of [...files("styles", /\.css$/), ...files("components", /\.tsx?
     const text = read(file).toUpperCase()
     for (const colour of RETIRED) check("P-028", !text.includes(colour), `${file} still uses the retired colour ${colour}`)
 }
+// The architecture figure takes every colour from the interface's tokens (D-42).
+const figureColours = [...new Set(figure.match(/#[0-9A-Fa-f]{6}\b/g) ?? [])]
+check("D-42", figureColours.length === 0, `views.py picks raw colours (${figureColours.join(", ")}); take them from the interface's tokens (design/architecture/source/tokens.py)`)
 
 // ------------------------------------------- links between documents (P-035)
 // Every relative link must resolve.

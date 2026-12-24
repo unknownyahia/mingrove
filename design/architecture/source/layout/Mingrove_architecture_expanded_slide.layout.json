@@ -10,13 +10,13 @@
    "id": "sec-users-key",
    "kind": "band",
    "x": 10,
-   "y": 12.18,
-   "w": 3.2,
-   "h": 3.2,
+   "y": 12.08,
+   "w": 3.4,
+   "h": 3.4,
    "group": "presentation",
-   "fill": "#24518A",
+   "fill": "#1E4D5C",
    "sw": 0.6,
-   "rx": 0.8,
+   "rx": 1.7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -28,21 +28,22 @@
   {
    "id": "sec-users",
    "kind": "label",
-   "x": 15.799999999999999,
+   "x": 16.0,
    "y": 10.0,
-   "w": 86.69283203125,
+   "w": 85.64059999999999,
    "h": 7.56,
    "group": "presentation",
    "lines": [
     {
      "text": "Users & presentation",
      "size": 6.2,
-     "weight": 700,
-     "color": "#24518A",
-     "tracking": 0.085,
+     "weight": 600,
+     "color": "#4A5D54",
+     "tracking": 0.08,
      "upper": true,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -66,8 +67,8 @@
    "icon": {
     "name": "users-round",
     "size": 10,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
+    "color": "#1E4D5C",
+    "badge": "#D9E7EC",
     "badge_size": 17,
     "badge_stroke": null,
     "badge_round": true
@@ -76,32 +77,35 @@
     {
      "text": "Members,",
      "size": 7.0,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.4,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     },
     {
      "text": "moderators,",
      "size": 7.0,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.4,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     },
     {
      "text": "admins",
      "size": 7.0,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.4,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "top",
@@ -122,12 +126,13 @@
    "group": "presentation",
    "fill": "#FFFFFF",
    "sw": 0.6,
-   "rx": 5,
+   "rx": 9,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
    "gap": 3.0,
+   "shadow": true,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -139,9 +144,9 @@
    "w": 474.0,
    "h": 11.2,
    "group": "presentation",
-   "fill": "#F3F7FC",
+   "fill": "#FAFAF6",
    "sw": 0.6,
-   "rx": 5,
+   "rx": 9,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -158,7 +163,7 @@
    "w": 474.0,
    "h": 4.7,
    "group": "presentation",
-   "fill": "#F3F7FC",
+   "fill": "#FAFAF6",
    "sw": 0.6,
    "layout": "top",
    "halign": "center",
@@ -176,7 +181,7 @@
    "w": 474.0,
    "h": 0.5,
    "group": "presentation",
-   "fill": "#C3D5EC",
+   "fill": "#E3E4DB",
    "sw": 0.6,
    "layout": "top",
    "halign": "center",
@@ -195,9 +200,9 @@
    "h": 50.0,
    "group": "presentation",
    "title": "Web browser",
-   "stroke": "#9DBBE0",
+   "stroke": "#E3E4DB",
    "sw": 0.7,
-   "rx": 5,
+   "rx": 9,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -209,12 +214,12 @@
   {
    "id": "browser-dot-0",
    "kind": "dot",
-   "x": 79.15,
+   "x": 80.15,
    "y": 25.25,
    "w": 2.7,
    "h": 2.7,
    "group": "presentation",
-   "fill": "#9DBBE0",
+   "fill": "#C4CAC1",
    "rx": 1.35,
    "layout": "top",
    "halign": "center",
@@ -227,12 +232,12 @@
   {
    "id": "browser-dot-1",
    "kind": "dot",
-   "x": 83.75,
+   "x": 84.75,
    "y": 25.25,
    "w": 2.7,
    "h": 2.7,
    "group": "presentation",
-   "fill": "#9DBBE0",
+   "fill": "#C4CAC1",
    "rx": 1.35,
    "layout": "top",
    "halign": "center",
@@ -245,12 +250,12 @@
   {
    "id": "browser-dot-2",
    "kind": "dot",
-   "x": 88.35000000000001,
+   "x": 89.35000000000001,
    "y": 25.25,
    "w": 2.7,
    "h": 2.7,
    "group": "presentation",
-   "fill": "#9DBBE0",
+   "fill": "#C4CAC1",
    "rx": 1.35,
    "layout": "top",
    "halign": "center",
@@ -265,7 +270,7 @@
    "kind": "label",
    "x": 96.0,
    "y": 22.9,
-   "w": 38.1357421875,
+   "w": 37.218,
    "h": 7.32,
    "group": "presentation",
    "lines": [
@@ -273,11 +278,12 @@
      "text": "Web browser",
      "size": 6.0,
      "weight": 400,
-     "color": "#64748B",
+     "color": "#5F7268",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -290,9 +296,9 @@
   {
    "id": "browser-tech",
    "kind": "label",
-   "x": 276.396484375,
+   "x": 291.67,
    "y": 22.9,
-   "w": 264.603515625,
+   "w": 249.32999999999998,
    "h": 7.32,
    "group": "presentation",
    "lines": [
@@ -300,11 +306,12 @@
      "text": "React 19 pages \u00b7 TanStack Query \u00b7 verified SessionProvider \u00b7 Tidewater design, light and dark",
      "size": 6.0,
      "weight": 400,
-     "color": "#64748B",
+     "color": "#5F7268",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -317,9 +324,9 @@
   {
    "id": "client",
    "kind": "card",
-   "x": 265.3931640625,
+   "x": 265.0756,
    "y": 34.2,
-   "w": 91.213671875,
+   "w": 91.84880000000001,
    "h": 13,
    "group": "presentation",
    "title": "Pages Router client: pages, components and server state",
@@ -327,23 +334,24 @@
    "rx": 4,
    "icon": {
     "name": "layout-dashboard",
-    "size": 7.6,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
+    "size": 7.2,
+    "color": "#1E4D5C",
+    "badge": "#D9E7EC",
     "badge_size": 11,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Mingrove web client",
      "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "left",
@@ -358,31 +366,31 @@
   {
    "id": "feature-0",
    "kind": "card",
-   "x": 151.866455078125,
+   "x": 146.5175,
    "y": 49.0,
-   "w": 21.97041015625,
+   "w": 23.739,
    "h": 9.6,
    "group": "presentation",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
+   "fill": "#E9EAE1",
    "sw": 0.5,
-   "rx": 2.4,
+   "rx": 4.8,
    "lines": [
     {
      "text": "Feed",
      "size": 6.2,
      "weight": 500,
-     "color": "#24518A",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.44,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "padx": 3.6,
+   "padx": 4.6,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -390,31 +398,31 @@
   {
    "id": "feature-1",
    "kind": "card",
-   "x": 177.036865234375,
+   "x": 173.4565,
    "y": 49.0,
-   "w": 47.705859375,
+   "w": 48.849000000000004,
    "h": 9.6,
    "group": "presentation",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
+   "fill": "#E9EAE1",
    "sw": 0.5,
-   "rx": 2.4,
+   "rx": 4.8,
    "lines": [
     {
      "text": "Post & replies",
      "size": 6.2,
      "weight": 500,
-     "color": "#24518A",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.44,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "padx": 3.6,
+   "padx": 4.6,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -422,31 +430,31 @@
   {
    "id": "feature-2",
    "kind": "card",
-   "x": 227.942724609375,
+   "x": 225.5055,
    "y": 49.0,
-   "w": 29.7779296875,
+   "w": 31.1914,
    "h": 9.6,
    "group": "presentation",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
+   "fill": "#E9EAE1",
    "sw": 0.5,
-   "rx": 2.4,
+   "rx": 4.8,
    "lines": [
     {
      "text": "Profiles",
      "size": 6.2,
      "weight": 500,
-     "color": "#24518A",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.44,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "padx": 3.6,
+   "padx": 4.6,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -454,31 +462,31 @@
   {
    "id": "feature-3",
    "kind": "card",
-   "x": 260.920654296875,
+   "x": 259.8969,
    "y": 49.0,
-   "w": 27.60126953125,
+   "w": 29.3438,
    "h": 9.6,
    "group": "presentation",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
+   "fill": "#E9EAE1",
    "sw": 0.5,
-   "rx": 2.4,
+   "rx": 4.8,
    "lines": [
     {
      "text": "People",
      "size": 6.2,
      "weight": 500,
-     "color": "#24518A",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.44,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "padx": 3.6,
+   "padx": 4.6,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -486,31 +494,31 @@
   {
    "id": "feature-4",
    "kind": "card",
-   "x": 291.721923828125,
+   "x": 292.4407,
    "y": 49.0,
-   "w": 34.43701171875,
+   "w": 36.1948,
    "h": 9.6,
    "group": "presentation",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
+   "fill": "#E9EAE1",
    "sw": 0.5,
-   "rx": 2.4,
+   "rx": 4.8,
    "lines": [
     {
      "text": "Statistics",
      "size": 6.2,
      "weight": 500,
-     "color": "#24518A",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.44,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "padx": 3.6,
+   "padx": 4.6,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -518,31 +526,31 @@
   {
    "id": "feature-5",
    "kind": "card",
-   "x": 329.358935546875,
+   "x": 331.8355,
    "y": 49.0,
-   "w": 61.443945312500006,
+   "w": 62.22239999999999,
    "h": 9.6,
    "group": "presentation",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
+   "fill": "#E9EAE1",
    "sw": 0.5,
-   "rx": 2.4,
+   "rx": 4.8,
    "lines": [
     {
      "text": "Account & privacy",
      "size": 6.2,
      "weight": 500,
-     "color": "#24518A",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.44,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "padx": 3.6,
+   "padx": 4.6,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -550,31 +558,31 @@
   {
    "id": "feature-6",
    "kind": "card",
-   "x": 394.002880859375,
+   "x": 397.2579,
    "y": 49.0,
-   "w": 26.39638671875,
+   "w": 27.924,
    "h": 9.6,
    "group": "presentation",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
+   "fill": "#E9EAE1",
    "sw": 0.5,
-   "rx": 2.4,
+   "rx": 4.8,
    "lines": [
     {
      "text": "Safety",
      "size": 6.2,
      "weight": 500,
-     "color": "#24518A",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.44,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "padx": 3.6,
+   "padx": 4.6,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -582,31 +590,31 @@
   {
    "id": "feature-7",
    "kind": "card",
-   "x": 423.599267578125,
+   "x": 428.38190000000003,
    "y": 49.0,
-   "w": 46.534277343750006,
+   "w": 47.1006,
    "h": 9.6,
    "group": "presentation",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
+   "fill": "#E9EAE1",
    "sw": 0.5,
-   "rx": 2.4,
+   "rx": 4.8,
    "lines": [
     {
      "text": "Staff console",
      "size": 6.2,
      "weight": 500,
-     "color": "#24518A",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.44,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "padx": 3.6,
+   "padx": 4.6,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -614,26 +622,25 @@
   {
    "id": "feature-v2-tag",
    "kind": "card",
-   "x": 223.71666601562498,
+   "x": 221.0634,
    "y": 61.6,
-   "w": 13.06491015625,
+   "w": 12.6466,
    "h": 7.6,
    "group": "presentation",
    "title": "Added in release 2.0",
-   "fill": "#DCF2E6",
-   "stroke": "#8DD3B0",
-   "sw": 0.5,
-   "rx": 2.0,
+   "fill": "#E1EEE6",
+   "rx": 3.8,
    "lines": [
     {
      "text": "V2",
      "size": 5.4,
      "weight": 700,
-     "color": "#047857",
+     "color": "#1F5A47",
      "tracking": 0.04,
      "upper": false,
      "lh": 6.4,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
@@ -647,31 +654,31 @@
   {
    "id": "feature-v2-0",
    "kind": "card",
-   "x": 240.78157617187497,
+   "x": 237.71,
    "y": 60.6,
-   "w": 44.80566406250001,
+   "w": 46.3194,
    "h": 9.6,
    "group": "presentation",
-   "fill": "#F2FAF5",
-   "stroke": "#B5E3CB",
+   "fill": "#E1EEE6",
    "sw": 0.5,
-   "rx": 2.4,
+   "rx": 4.8,
    "lines": [
     {
      "text": "Notifications",
      "size": 6.2,
      "weight": 500,
-     "color": "#047857",
+     "color": "#1F5A47",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.44,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "padx": 3.6,
+   "padx": 4.6,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -679,31 +686,31 @@
   {
    "id": "feature-v2-1",
    "kind": "card",
-   "x": 288.78724023437496,
+   "x": 287.2294,
    "y": 60.6,
-   "w": 28.07353515625,
+   "w": 29.461599999999997,
    "h": 9.6,
    "group": "presentation",
-   "fill": "#F2FAF5",
-   "stroke": "#B5E3CB",
+   "fill": "#E1EEE6",
    "sw": 0.5,
-   "rx": 2.4,
+   "rx": 4.8,
    "lines": [
     {
      "text": "Search",
      "size": 6.2,
      "weight": 500,
-     "color": "#047857",
+     "color": "#1F5A47",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.44,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "padx": 3.6,
+   "padx": 4.6,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -711,31 +718,31 @@
   {
    "id": "feature-v2-2",
    "kind": "card",
-   "x": 320.06077539062494,
+   "x": 319.891,
    "y": 60.6,
-   "w": 40.4583984375,
+   "w": 41.79339999999999,
    "h": 9.6,
    "group": "presentation",
-   "fill": "#F2FAF5",
-   "stroke": "#B5E3CB",
+   "fill": "#E1EEE6",
    "sw": 0.5,
-   "rx": 2.4,
+   "rx": 4.8,
    "lines": [
     {
      "text": "Bookmarks",
      "size": 6.2,
      "weight": 500,
-     "color": "#047857",
+     "color": "#1F5A47",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.44,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "padx": 3.6,
+   "padx": 4.6,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -743,31 +750,31 @@
   {
    "id": "feature-v2-3",
    "kind": "card",
-   "x": 363.71917382812495,
+   "x": 364.8844,
    "y": 60.6,
-   "w": 34.564160156250004,
+   "w": 36.0522,
    "h": 9.6,
    "group": "presentation",
-   "fill": "#F2FAF5",
-   "stroke": "#B5E3CB",
+   "fill": "#E1EEE6",
    "sw": 0.5,
-   "rx": 2.4,
+   "rx": 4.8,
    "lines": [
     {
      "text": "Analytics",
      "size": 6.2,
      "weight": 500,
-     "color": "#047857",
+     "color": "#1F5A47",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.44,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "padx": 3.6,
+   "padx": 4.6,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -779,7 +786,7 @@
    "y": 0,
    "group": "presentation",
    "title": "People use the web client in a browser",
-   "stroke": "#64748B",
+   "stroke": "#5F7268",
    "sw": 0.75,
    "layout": "top",
    "halign": "center",
@@ -808,10 +815,9 @@
    "h": 339.5,
    "group": "vm",
    "title": "Docker Compose stack: on the owner's computer today; one Linux VM in the reference deployment",
-   "fill": "#F8FAFC",
-   "stroke": "#475569",
+   "stroke": "#7E8F85",
    "sw": 0.7,
-   "rx": 6,
+   "rx": 12,
    "dash": [
     3.0,
     2.0
@@ -828,13 +834,13 @@
    "id": "sec-vm-key",
    "kind": "band",
    "x": 18.0,
-   "y": 92.18,
-   "w": 3.2,
-   "h": 3.2,
+   "y": 92.08,
+   "w": 3.4,
+   "h": 3.4,
    "group": "vm",
-   "fill": "#1E3A5F",
+   "fill": "#2C4338",
    "sw": 0.6,
-   "rx": 0.8,
+   "rx": 1.7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -846,21 +852,22 @@
   {
    "id": "sec-vm",
    "kind": "label",
-   "x": 23.8,
+   "x": 24.0,
    "y": 90.0,
-   "w": 93.24703125,
+   "w": 92.67760000000001,
    "h": 7.56,
    "group": "vm",
    "lines": [
     {
      "text": "Docker Compose stack",
      "size": 6.2,
-     "weight": 700,
-     "color": "#1E3A5F",
-     "tracking": 0.085,
+     "weight": 600,
+     "color": "#4A5D54",
+     "tracking": 0.08,
      "upper": true,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -873,9 +880,9 @@
   {
    "id": "vm-sub",
    "kind": "label",
-   "x": 123.04703125,
+   "x": 122.67760000000001,
    "y": 90.4,
-   "w": 99.5087890625,
+   "w": 97.0238,
    "h": 7.56,
    "group": "vm",
    "lines": [
@@ -883,11 +890,12 @@
      "text": "on your computer, localhost:3000",
      "size": 6.2,
      "weight": 400,
-     "color": "#64748B",
+     "color": "#5F7268",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -900,9 +908,9 @@
   {
    "id": "vm-ref",
    "kind": "label",
-   "x": 402.10625,
+   "x": 411.8046,
    "y": 90.4,
-   "w": 145.89375,
+   "w": 136.1954,
    "h": 7.56,
    "group": "vm",
    "lines": [
@@ -910,11 +918,12 @@
      "text": "reference host: Linux VM, 2 vCPU \u00b7 4 GiB \u00b7 40 GiB",
      "size": 6.2,
      "weight": 400,
-     "color": "#64748B",
+     "color": "#5F7268",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -933,29 +942,30 @@
    "h": 14.0,
    "group": "vm",
    "title": "Caddy reverse proxy container (reference deployment; locally the browser reaches the web container on localhost:3000)",
-   "fill": "#F4F7FB",
-   "stroke": "#C3D5EC",
+   "fill": "#FFFFFF",
+   "stroke": "#E3E4DB",
    "sw": 0.6,
-   "rx": 3.2,
+   "rx": 7,
    "icon": {
     "name": "globe-lock",
-    "size": 7,
-    "color": "#1E3A5F",
-    "badge": "#E6ECF4",
+    "size": 6.6,
+    "color": "#2C4338",
+    "badge": "#E9EAE1",
     "badge_size": 10,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "caddy  \u203a  TLS and HSTS \u00b7 the only trusted proxy, sets X-Forwarded-For \u00b7 maintenance page during restores",
      "size": 6.7,
-     "weight": 600,
-     "color": "#1E3A5F",
+     "weight": 700,
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.04,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "left",
@@ -970,26 +980,25 @@
   {
    "id": "caddy-hosted",
    "kind": "card",
-   "x": 512.34105859375,
+   "x": 512.0464,
    "y": 103.2,
-   "w": 29.65894140625,
+   "w": 29.9536,
    "h": 7.6,
    "group": "vm",
    "title": "Reference deployment only: not provisioned (no hosted deployment)",
-   "fill": "#EDF1F6",
-   "stroke": "#B8C4D2",
-   "sw": 0.5,
-   "rx": 2.0,
+   "fill": "#E9EAE1",
+   "rx": 3.8,
    "lines": [
     {
      "text": "HOSTED",
      "size": 5.4,
      "weight": 700,
-     "color": "#334155",
+     "color": "#4A5D54",
      "tracking": 0.06,
      "upper": false,
      "lh": 6.4,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
@@ -1007,7 +1016,7 @@
    "y": 0,
    "group": "vm",
    "title": "HTTPS requests through Caddy to the web container",
-   "stroke": "#1E3A5F",
+   "stroke": "#2C4338",
    "sw": 0.9,
    "layout": "top",
    "halign": "center",
@@ -1030,13 +1039,13 @@
   {
    "id": "l-https-n",
    "kind": "badge",
-   "x": 60.5673828125,
+   "x": 70.29979999999998,
    "y": 73.24499999999999,
    "w": 8.4,
    "h": 8.4,
    "group": "vm",
    "title": "Flow 1",
-   "fill": "#1E3A5F",
+   "fill": "#2C4338",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -1050,9 +1059,9 @@
   {
    "id": "l-https",
    "kind": "label",
-   "x": 71.36738281250001,
+   "x": 81.09979999999999,
    "y": 73.6,
-   "w": 206.6326171875,
+   "w": 196.9002,
    "h": 7.69,
    "group": "vm",
    "lines": [
@@ -1060,11 +1069,12 @@
      "text": "HTTPS (HTTP on localhost) \u00b7 session cookie \u00b7 CSRF header on writes",
      "size": 6.3,
      "weight": 500,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.69,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -1081,7 +1091,7 @@
    "y": 0,
    "group": "vm",
    "title": "V2: server-sent events tell the browser that its inbox changed",
-   "stroke": "#059669",
+   "stroke": "#288F68",
    "sw": 0.9,
    "dash": [
     2.4,
@@ -1114,7 +1124,7 @@
    "h": 8.4,
    "group": "vm",
    "title": "Flow 8",
-   "fill": "#059669",
+   "fill": "#288F68",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -1130,7 +1140,7 @@
    "kind": "label",
    "x": 403.2,
    "y": 73.6,
-   "w": 109.12412109374999,
+   "w": 103.3389,
    "h": 7.69,
    "group": "vm",
    "lines": [
@@ -1138,11 +1148,12 @@
      "text": "V2 live updates \u00b7 server-sent events",
      "size": 6.3,
      "weight": 500,
-     "color": "#047857",
+     "color": "#1E6B4E",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.69,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -1162,14 +1173,15 @@
    "group": "web",
    "title": "web container: Next.js 16 Pages Router, SSR pages and API routes",
    "fill": "#FFFFFF",
-   "stroke": "#2E6E59",
+   "stroke": "#1F5A47",
    "sw": 1.0,
-   "rx": 7,
+   "rx": 12,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
    "gap": 3.0,
+   "shadow": true,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -1177,13 +1189,13 @@
    "id": "sec-web-key",
    "kind": "band",
    "x": 26.0,
-   "y": 129.68,
-   "w": 3.2,
-   "h": 3.2,
+   "y": 129.58,
+   "w": 3.4,
+   "h": 3.4,
    "group": "web",
    "fill": "#1F5A47",
    "sw": 0.6,
-   "rx": 0.8,
+   "rx": 1.7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1195,21 +1207,22 @@
   {
    "id": "sec-web",
    "kind": "label",
-   "x": 31.8,
+   "x": 32.0,
    "y": 127.5,
-   "w": 119.145109375,
+   "w": 114.13579999999999,
    "h": 7.56,
    "group": "web",
    "lines": [
     {
      "text": "web \u00b7 Next.js 16 Pages Router",
      "size": 6.2,
-     "weight": 700,
-     "color": "#1F5A47",
-     "tracking": 0.085,
+     "weight": 600,
+     "color": "#4A5D54",
+     "tracking": 0.08,
      "upper": true,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -1222,9 +1235,9 @@
   {
    "id": "web-sub",
    "kind": "label",
-   "x": 251.3447265625,
+   "x": 270.30359999999996,
    "y": 127.9,
-   "w": 290.6552734375,
+   "w": 271.69640000000004,
    "h": 7.56,
    "group": "web",
    "lines": [
@@ -1232,11 +1245,12 @@
      "text": "SSR pages + API routes \u00b7 proxy.ts nonce CSP and headers \u00b7 Node 24 \u00b7 readiness checks migrations",
      "size": 6.2,
      "weight": 400,
-     "color": "#64748B",
+     "color": "#5F7268",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -1255,29 +1269,30 @@
    "h": 22.0,
    "group": "web",
    "title": "Every route validates input and maps errors through one wrapper",
-   "fill": "#F3F9F6",
-   "stroke": "#93C3B1",
+   "fill": "#F2F7F4",
+   "stroke": "#CEDFD6",
    "sw": 0.6,
-   "rx": 3.5,
+   "rx": 7,
    "icon": {
     "name": "route",
-    "size": 8.2,
+    "size": 7.6,
     "color": "#1F5A47",
     "badge": "#E1EEE6",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "API routes  \u203a  typed wrapper",
      "size": 6.8,
-     "weight": 600,
+     "weight": 700,
      "color": "#1F5A47",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.16,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     },
     {
      "text": "Zod 4 validation, request IDs, one map for 25 error codes",
@@ -1287,7 +1302,8 @@
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "left",
@@ -1308,39 +1324,41 @@
    "h": 22.0,
    "group": "web",
    "title": "Identity only from the verified session or challenge; capabilities and visibility checked on every read and write",
-   "fill": "#F7F5FE",
-   "stroke": "#B9A9EA",
+   "fill": "#F4F2F6",
+   "stroke": "#D6D2DE",
    "sw": 0.6,
-   "rx": 3.5,
+   "rx": 7,
    "icon": {
     "name": "shield-check",
-    "size": 8.2,
-    "color": "#5B3FB0",
-    "badge": "#ECE7FB",
+    "size": 7.6,
+    "color": "#4A3D63",
+    "badge": "#E6E2EC",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Auth gate  \u203a  policy",
      "size": 6.8,
-     "weight": 600,
-     "color": "#5B3FB0",
+     "weight": 700,
+     "color": "#4A3D63",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.16,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     },
     {
      "text": "session or challenge cookie, CSRF, rate limits, visibility",
      "size": 6.2,
      "weight": 400,
-     "color": "#5B3FB0",
+     "color": "#4A3D63",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "left",
@@ -1356,13 +1374,13 @@
    "id": "sec-social-key",
    "kind": "band",
    "x": 26.0,
-   "y": 169.68,
-   "w": 3.2,
-   "h": 3.2,
+   "y": 169.58,
+   "w": 3.4,
+   "h": 3.4,
    "group": "web",
    "fill": "#1F5A47",
    "sw": 0.6,
-   "rx": 0.8,
+   "rx": 1.7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1374,21 +1392,22 @@
   {
    "id": "sec-social",
    "kind": "label",
-   "x": 31.8,
+   "x": 32.0,
    "y": 167.5,
-   "w": 47.76506640625,
+   "w": 47.504400000000004,
    "h": 7.56,
    "group": "web",
    "lines": [
     {
      "text": "Social core",
      "size": 6.2,
-     "weight": 700,
-     "color": "#1F5A47",
-     "tracking": 0.085,
+     "weight": 600,
+     "color": "#4A5D54",
+     "tracking": 0.08,
      "upper": true,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -1402,13 +1421,13 @@
    "id": "sec-accounts-key",
    "kind": "band",
    "x": 26.0,
-   "y": 227.18,
-   "w": 3.2,
-   "h": 3.2,
+   "y": 227.08,
+   "w": 3.4,
+   "h": 3.4,
    "group": "web",
-   "fill": "#0F766E",
+   "fill": "#4A3D63",
    "sw": 0.6,
-   "rx": 0.8,
+   "rx": 1.7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1420,21 +1439,22 @@
   {
    "id": "sec-accounts",
    "kind": "label",
-   "x": 31.8,
+   "x": 32.0,
    "y": 225.0,
-   "w": 115.04233203125,
+   "w": 113.32360000000001,
    "h": 7.56,
    "group": "web",
    "lines": [
     {
      "text": "Accounts, staff & platform",
      "size": 6.2,
-     "weight": 700,
-     "color": "#0F766E",
-     "tracking": 0.085,
+     "weight": 600,
+     "color": "#4A5D54",
+     "tracking": 0.08,
      "upper": true,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -1453,10 +1473,10 @@
    "h": 44.0,
    "group": "web",
    "title": "MemberService",
-   "fill": "#FFFFFF",
-   "stroke": "#BFDDD1",
+   "fill": "#FAFAF6",
+   "stroke": "#E3E4DB",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1477,23 +1497,24 @@
    "rx": 4,
    "icon": {
     "name": "user-round",
-    "size": 8.2,
+    "size": 7.6,
     "color": "#1F5A47",
     "badge": "#E1EEE6",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Members",
      "size": 7.1,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.52,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "left",
@@ -1516,21 +1537,23 @@
      "text": "profiles, people lists,",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "suggestions, followers",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -1549,10 +1572,10 @@
    "h": 44.0,
    "group": "web",
    "title": "PostService and CommentService",
-   "fill": "#FFFFFF",
-   "stroke": "#BFDDD1",
+   "fill": "#FAFAF6",
+   "stroke": "#E3E4DB",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1573,23 +1596,24 @@
    "rx": 4,
    "icon": {
     "name": "messages-square",
-    "size": 8.2,
+    "size": 7.6,
     "color": "#1F5A47",
     "badge": "#E1EEE6",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Posts & replies",
      "size": 7.1,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.52,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "left",
@@ -1612,21 +1636,23 @@
      "text": "signed-cursor feed, posts,",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "comments; V2 edits",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -1645,10 +1671,10 @@
    "h": 44.0,
    "group": "web",
    "title": "SocialService: relationships and member safety",
-   "fill": "#FFFFFF",
-   "stroke": "#BFDDD1",
+   "fill": "#FAFAF6",
+   "stroke": "#E3E4DB",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1669,23 +1695,24 @@
    "rx": 4,
    "icon": {
     "name": "heart",
-    "size": 8.2,
+    "size": 7.6,
     "color": "#1F5A47",
     "badge": "#E1EEE6",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Social & safety",
      "size": 7.1,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.52,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "left",
@@ -1708,21 +1735,23 @@
      "text": "likes, follows, blocks,",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "mutes; V2 bookmarks",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -1741,10 +1770,10 @@
    "h": 44.0,
    "group": "web",
    "title": "NotificationService (V2)",
-   "fill": "#FFFFFF",
-   "stroke": "#BFDDD1",
+   "fill": "#FAFAF6",
+   "stroke": "#E3E4DB",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1758,30 +1787,31 @@
    "kind": "card",
    "x": 344.20000000000005,
    "y": 181.5,
-   "w": 70.33508984375001,
+   "w": 70.7534,
    "h": 12,
    "group": "web",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "bell",
-    "size": 8.2,
+    "size": 7.6,
     "color": "#1F5A47",
     "badge": "#E1EEE6",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Notifications",
      "size": 7.1,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.52,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "left",
@@ -1804,21 +1834,23 @@
      "text": "durable inbox, preferences;",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "SSE from one LISTEN",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -1831,26 +1863,25 @@
   {
    "id": "m-notify-v2",
    "kind": "card",
-   "x": 417.53508984375003,
+   "x": 417.95340000000004,
    "y": 183.7,
-   "w": 13.06491015625,
+   "w": 12.6466,
    "h": 7.6,
    "group": "web",
    "title": "Added in release 2.0",
-   "fill": "#DCF2E6",
-   "stroke": "#8DD3B0",
-   "sw": 0.5,
-   "rx": 2.0,
+   "fill": "#E1EEE6",
+   "rx": 3.8,
    "lines": [
     {
      "text": "V2",
      "size": 5.4,
      "weight": 700,
-     "color": "#047857",
+     "color": "#1F5A47",
      "tracking": 0.04,
      "upper": false,
      "lh": 6.4,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
@@ -1870,10 +1901,10 @@
    "h": 44.0,
    "group": "web",
    "title": "MediaService: upload pipeline and authorized delivery",
-   "fill": "#FFFFFF",
-   "stroke": "#BFDDD1",
+   "fill": "#FAFAF6",
+   "stroke": "#E3E4DB",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1894,23 +1925,24 @@
    "rx": 4,
    "icon": {
     "name": "image",
-    "size": 8.2,
+    "size": 7.6,
     "color": "#1F5A47",
     "badge": "#E1EEE6",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Media",
      "size": 7.1,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.52,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "left",
@@ -1933,21 +1965,23 @@
      "text": "Sharp re-encode to WebP;",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "authorized, cached reads",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -1966,10 +2000,10 @@
    "h": 44.0,
    "group": "web",
    "title": "AuthService",
-   "fill": "#FFFFFF",
-   "stroke": "#B4E2DB",
+   "fill": "#FAFAF6",
+   "stroke": "#E3E4DB",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1990,23 +2024,24 @@
    "rx": 4,
    "icon": {
     "name": "key-round",
-    "size": 8.2,
-    "color": "#0F766E",
-    "badge": "#DDF2EE",
+    "size": 7.6,
+    "color": "#4A3D63",
+    "badge": "#E6E2EC",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Auth & sessions",
      "size": 7.1,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.52,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "left",
@@ -2029,21 +2064,23 @@
      "text": "Argon2id, TOTP MFA,",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "sessions, factor recovery",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -2062,10 +2099,10 @@
    "h": 44.0,
    "group": "web",
    "title": "AccountService",
-   "fill": "#FFFFFF",
-   "stroke": "#B4E2DB",
+   "fill": "#FAFAF6",
+   "stroke": "#E3E4DB",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2086,23 +2123,24 @@
    "rx": 4,
    "icon": {
     "name": "user-round-cog",
-    "size": 8.2,
-    "color": "#0F766E",
-    "badge": "#DDF2EE",
+    "size": 7.6,
+    "color": "#4A3D63",
+    "badge": "#E6E2EC",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Accounts",
      "size": 7.1,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.52,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "left",
@@ -2125,21 +2163,23 @@
      "text": "deactivate, delete, purge;",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "ZIP export of own data",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -2158,10 +2198,10 @@
    "h": 44.0,
    "group": "web",
    "title": "ModerationService: reports; hide and restore content; suspend and reinstate accounts; roles; audit log; the member is emailed each action and its reason (D-36)",
-   "fill": "#FFFFFF",
-   "stroke": "#B4E2DB",
+   "fill": "#FAFAF6",
+   "stroke": "#E3E4DB",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2182,23 +2222,24 @@
    "rx": 4,
    "icon": {
     "name": "flag",
-    "size": 8.2,
-    "color": "#0F766E",
-    "badge": "#DDF2EE",
+    "size": 7.6,
+    "color": "#4A3D63",
+    "badge": "#E6E2EC",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Moderation",
      "size": 7.1,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.52,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "left",
@@ -2221,21 +2262,23 @@
      "text": "reports, hide, suspend;",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "roles, audit, member notices",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -2254,10 +2297,10 @@
    "h": 44.0,
    "group": "web",
    "title": "StatsService",
-   "fill": "#FFFFFF",
-   "stroke": "#B4E2DB",
+   "fill": "#FAFAF6",
+   "stroke": "#E3E4DB",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2278,23 +2321,24 @@
    "rx": 4,
    "icon": {
     "name": "chart-column",
-    "size": 8.2,
-    "color": "#0F766E",
-    "badge": "#DDF2EE",
+    "size": 7.6,
+    "color": "#4A3D63",
+    "badge": "#E6E2EC",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Statistics",
      "size": 7.1,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.52,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "left",
@@ -2317,21 +2361,23 @@
      "text": "eight metrics from a 60 s",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "snapshot; V2 trends",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -2350,10 +2396,10 @@
    "h": 44.0,
    "group": "web",
    "title": "QuotaService and feature controls",
-   "fill": "#FFFFFF",
-   "stroke": "#B4E2DB",
+   "fill": "#FAFAF6",
+   "stroke": "#E3E4DB",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2374,23 +2420,24 @@
    "rx": 4,
    "icon": {
     "name": "gauge",
-    "size": 8.2,
-    "color": "#0F766E",
-    "badge": "#DDF2EE",
+    "size": 7.6,
+    "color": "#4A3D63",
+    "badge": "#E6E2EC",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Quotas & flags",
      "size": 7.1,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.52,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "left",
@@ -2413,21 +2460,23 @@
      "text": "rate limits, storage and",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "email quotas, pause flags",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -2446,29 +2495,30 @@
    "h": 28.0,
    "group": "web",
    "title": "Only services open transactions; external calls become job rows",
-   "fill": "#F3F9F6",
-   "stroke": "#93C3B1",
+   "fill": "#F2F7F4",
+   "stroke": "#CEDFD6",
    "sw": 0.6,
-   "rx": 3.5,
+   "rx": 7,
    "icon": {
     "name": "lock-keyhole",
-    "size": 8.2,
+    "size": 7.6,
     "color": "#1F5A47",
     "badge": "#E1EEE6",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Transaction helper  \u203a  one commit per change",
      "size": 6.8,
-     "weight": 600,
+     "weight": 700,
      "color": "#1F5A47",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.16,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     },
     {
      "text": "READ COMMITTED \u00b7 locks: members \u203a member pair \u203a resources \u00b7 3 attempts",
@@ -2478,7 +2528,8 @@
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "the change, its privacy journal entry and any job rows commit together",
@@ -2488,7 +2539,8 @@
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "left",
@@ -2509,49 +2561,52 @@
    "h": 28.0,
    "group": "web",
    "title": "Focused data access on the caller's transaction client",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
+   "fill": "#EEF4F6",
+   "stroke": "#C6D8DE",
    "sw": 0.6,
-   "rx": 3.5,
+   "rx": 7,
    "icon": {
     "name": "database",
-    "size": 8.2,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
+    "size": 7.6,
+    "color": "#1E4D5C",
+    "badge": "#D9E7EC",
     "badge_size": 12,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Repositories  \u203a  Prisma 7",
      "size": 6.8,
-     "weight": 600,
-     "color": "#24518A",
+     "weight": 700,
+     "color": "#1E4D5C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.16,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     },
     {
      "text": "pg driver adapter, explicit selections,",
      "size": 6.2,
      "weight": 400,
-     "color": "#24518A",
+     "color": "#1E4D5C",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "raw SQL for locks, counters and statistics",
      "size": 6.2,
      "weight": 400,
-     "color": "#24518A",
+     "color": "#1E4D5C",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "left",
@@ -2572,15 +2627,15 @@
    "h": 78.0,
    "group": "data",
    "title": "postgres container: PostgreSQL 17, the single source of truth",
-   "fill": "#F3F7FC",
-   "stroke": "#9DBBE0",
-   "sw": 0.7,
-   "rx": 4.5,
+   "fill": "#10241C",
+   "sw": 0.6,
+   "rx": 12,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
    "gap": 3.0,
+   "shadow": true,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -2596,33 +2651,35 @@
    "rx": 4,
    "icon": {
     "name": "database",
-    "size": 10,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
+    "size": 9.4,
+    "color": "#8ED4B5",
+    "badge": "#1B3A2F",
     "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "PostgreSQL 17",
      "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#E6EFEA",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     },
     {
      "text": "single source of truth \u00b7 29 tables, 33 with V2",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#A9BCB2",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "left",
@@ -2640,9 +2697,9 @@
    "w": 3.0,
    "h": 3.0,
    "group": "data",
-   "fill": "#9DBBE0",
+   "fill": "#8ED4B5",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.5,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2664,11 +2721,12 @@
      "text": "members, sessions",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#E6EFEA",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -2686,9 +2744,9 @@
    "w": 3.0,
    "h": 3.0,
    "group": "data",
-   "fill": "#9DBBE0",
+   "fill": "#8ED4B5",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.5,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2710,11 +2768,12 @@
      "text": "MFA, tokens, challenges",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#E6EFEA",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -2732,9 +2791,9 @@
    "w": 3.0,
    "h": 3.0,
    "group": "data",
-   "fill": "#9DBBE0",
+   "fill": "#8ED4B5",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.5,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2756,11 +2815,12 @@
      "text": "posts, comments",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#E6EFEA",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -2778,9 +2838,9 @@
    "w": 3.0,
    "h": 3.0,
    "group": "data",
-   "fill": "#9DBBE0",
+   "fill": "#8ED4B5",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.5,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2802,11 +2862,12 @@
      "text": "likes, follows",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#E6EFEA",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -2824,9 +2885,9 @@
    "w": 3.0,
    "h": 3.0,
    "group": "data",
-   "fill": "#9DBBE0",
+   "fill": "#8ED4B5",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.5,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2848,11 +2909,12 @@
      "text": "blocks, mutes",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#E6EFEA",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -2870,9 +2932,9 @@
    "w": 3.0,
    "h": 3.0,
    "group": "data",
-   "fill": "#9DBBE0",
+   "fill": "#8ED4B5",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.5,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2894,11 +2956,12 @@
      "text": "media assets, variants",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#E6EFEA",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -2916,9 +2979,9 @@
    "w": 3.0,
    "h": 3.0,
    "group": "data",
-   "fill": "#9DBBE0",
+   "fill": "#8ED4B5",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.5,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2940,11 +3003,12 @@
      "text": "privacy journal, segments",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#E6EFEA",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -2962,9 +3026,9 @@
    "w": 3.0,
    "h": 3.0,
    "group": "data",
-   "fill": "#9DBBE0",
+   "fill": "#8ED4B5",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.5,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2986,11 +3050,12 @@
      "text": "jobs, quotas, rate limits",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#E6EFEA",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3008,9 +3073,9 @@
    "w": 3.0,
    "h": 3.0,
    "group": "data",
-   "fill": "#9DBBE0",
+   "fill": "#8ED4B5",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.5,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -3032,11 +3097,12 @@
      "text": "reports, audit log",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#E6EFEA",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3054,9 +3120,9 @@
    "w": 3.0,
    "h": 3.0,
    "group": "data",
-   "fill": "#9DBBE0",
+   "fill": "#8ED4B5",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.5,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -3078,11 +3144,12 @@
      "text": "statistics snapshot",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#E6EFEA",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3099,7 +3166,7 @@
    "y": 0,
    "group": "data",
    "title": "Repositories read and write PostgreSQL",
-   "stroke": "#3A6AA8",
+   "stroke": "#2D748A",
    "sw": 0.9,
    "layout": "top",
    "halign": "center",
@@ -3129,7 +3196,7 @@
    "h": 8.4,
    "group": "data",
    "title": "Flow 2",
-   "fill": "#3A6AA8",
+   "fill": "#2D748A",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -3145,7 +3212,7 @@
    "kind": "label",
    "x": 85.80000000000001,
    "y": 325.6,
-   "w": 100.38779296874999,
+   "w": 96.1569,
    "h": 7.69,
    "group": "data",
    "lines": [
@@ -3153,11 +3220,12 @@
      "text": "SQL \u00b7 one transaction per change",
      "size": 6.3,
      "weight": 500,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.69,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3174,7 +3242,7 @@
    "y": 0,
    "group": "data",
    "title": "V2: a committed notification raises NOTIFY; each web instance holds one LISTEN connection",
-   "stroke": "#059669",
+   "stroke": "#288F68",
    "sw": 0.9,
    "dash": [
     2.4,
@@ -3203,7 +3271,7 @@
    "kind": "label",
    "x": 240.5,
    "y": 325.6,
-   "w": 63.1353515625,
+   "w": 60.6123,
    "h": 7.69,
    "group": "data",
    "lines": [
@@ -3211,11 +3279,12 @@
      "text": "V2  NOTIFY \u203a LISTEN",
      "size": 6.3,
      "weight": 500,
-     "color": "#047857",
+     "color": "#1E6B4E",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.69,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3228,35 +3297,36 @@
   {
    "id": "migrate",
    "kind": "card",
-   "x": 325.8083984375,
+   "x": 332.6888,
    "y": 324.4,
-   "w": 222.1916015625,
+   "w": 215.3112,
    "h": 11.6,
    "group": "data",
    "title": "migrate: the migration image runs prisma migrate deploy, then web and worker start (I-13)",
    "fill": "#FFFFFF",
-   "stroke": "#C3D5EC",
+   "stroke": "#E3E4DB",
    "sw": 0.5,
-   "rx": 3.0,
+   "rx": 5.8,
    "icon": {
     "name": "database",
-    "size": 6.4,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
+    "size": 6.0,
+    "color": "#1E4D5C",
+    "badge": "#D9E7EC",
     "badge_size": 9,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "migrate  \u203a  one-shot: applies migrations, then web and worker start",
      "size": 6.2,
      "weight": 500,
-     "color": "#24518A",
+     "color": "#1E4D5C",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.4,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "left",
@@ -3276,15 +3346,16 @@
    "h": 78.0,
    "group": "worker",
    "title": "worker container: same image as web, runs npm run worker",
-   "fill": "#FFF8EE",
-   "stroke": "#E8B56E",
-   "sw": 0.7,
-   "rx": 4.5,
+   "fill": "#FFFFFF",
+   "stroke": "#E3E4DB",
+   "sw": 0.6,
+   "rx": 12,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
    "gap": 3.0,
+   "shadow": true,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -3300,33 +3371,35 @@
    "rx": 4,
    "icon": {
     "name": "cog",
-    "size": 10,
-    "color": "#975A0E",
-    "badge": "#FBEBD3",
+    "size": 9.4,
+    "color": "#6E4414",
+    "badge": "#F1E4CC",
     "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Worker",
      "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     },
     {
      "text": "same image as web \u00b7 claims due jobs every 2 s, SKIP LOCKED",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "left",
@@ -3341,19 +3414,20 @@
    "kind": "label",
    "x": 299.0,
    "y": 366.5,
-   "w": 45.71934375000001,
+   "w": 44.4885,
    "h": 6.95,
    "group": "worker",
    "lines": [
     {
      "text": "Queued jobs",
      "size": 5.7,
-     "weight": 700,
-     "color": "#975A0E",
-     "tracking": 0.085,
+     "weight": 600,
+     "color": "#6E4414",
+     "tracking": 0.08,
      "upper": true,
      "lh": 6.95,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3371,7 +3445,7 @@
    "w": 2.0,
    "h": 2.0,
    "group": "worker",
-   "fill": "#C27417",
+   "fill": "#A2641D",
    "rx": 1.0,
    "layout": "top",
    "halign": "center",
@@ -3394,11 +3468,12 @@
      "text": "send email",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3416,7 +3491,7 @@
    "w": 2.0,
    "h": 2.0,
    "group": "worker",
-   "fill": "#C27417",
+   "fill": "#A2641D",
    "rx": 1.0,
    "layout": "top",
    "halign": "center",
@@ -3439,11 +3514,12 @@
      "text": "build export ZIP",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3461,7 +3537,7 @@
    "w": 2.0,
    "h": 2.0,
    "group": "worker",
-   "fill": "#C27417",
+   "fill": "#A2641D",
    "rx": 1.0,
    "layout": "top",
    "halign": "center",
@@ -3484,11 +3560,12 @@
      "text": "purge account",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3506,7 +3583,7 @@
    "w": 2.0,
    "h": 2.0,
    "group": "worker",
-   "fill": "#C27417",
+   "fill": "#A2641D",
    "rx": 1.0,
    "layout": "top",
    "halign": "center",
@@ -3529,11 +3606,12 @@
      "text": "clean up media",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3548,19 +3626,20 @@
    "kind": "label",
    "x": 421.0,
    "y": 366.5,
-   "w": 54.58173046875,
+   "w": 53.927699999999994,
    "h": 6.95,
    "group": "worker",
    "lines": [
     {
      "text": "Periodic tasks",
      "size": 5.7,
-     "weight": 700,
-     "color": "#975A0E",
-     "tracking": 0.085,
+     "weight": 600,
+     "color": "#6E4414",
+     "tracking": 0.08,
      "upper": true,
      "lh": 6.95,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3578,7 +3657,7 @@
    "w": 2.0,
    "h": 2.0,
    "group": "worker",
-   "fill": "#C27417",
+   "fill": "#A2641D",
    "rx": 1.0,
    "layout": "top",
    "halign": "center",
@@ -3601,11 +3680,12 @@
      "text": "journal shipping \u00b7 15 s",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3623,7 +3703,7 @@
    "w": 2.0,
    "h": 2.0,
    "group": "worker",
-   "fill": "#C27417",
+   "fill": "#A2641D",
    "rx": 1.0,
    "layout": "top",
    "halign": "center",
@@ -3646,11 +3726,12 @@
      "text": "statistics refresh \u00b7 60 s",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3668,7 +3749,7 @@
    "w": 2.0,
    "h": 2.0,
    "group": "worker",
-   "fill": "#C27417",
+   "fill": "#A2641D",
    "rx": 1.0,
    "layout": "top",
    "halign": "center",
@@ -3691,11 +3772,12 @@
      "text": "due lifecycle work \u00b7 60 s",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3713,7 +3795,7 @@
    "w": 2.0,
    "h": 2.0,
    "group": "worker",
-   "fill": "#C27417",
+   "fill": "#A2641D",
    "rx": 1.0,
    "layout": "top",
    "halign": "center",
@@ -3736,11 +3818,12 @@
      "text": "retention sweep \u00b7 hourly",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3757,7 +3840,7 @@
    "y": 0,
    "group": "worker",
    "title": "The worker claims job rows and records results in PostgreSQL",
-   "stroke": "#C27417",
+   "stroke": "#A2641D",
    "sw": 0.9,
    "dash": [
     2.4,
@@ -3791,7 +3874,7 @@
    "h": 8.4,
    "group": "worker",
    "title": "Flow 4",
-   "fill": "#C27417",
+   "fill": "#A2641D",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -3806,13 +3889,13 @@
    "id": "sec-services-key",
    "kind": "band",
    "x": 580.0,
-   "y": 161.18,
-   "w": 3.2,
-   "h": 3.2,
+   "y": 161.08,
+   "w": 3.4,
+   "h": 3.4,
    "group": "services",
-   "fill": "#334155",
+   "fill": "#2C4338",
    "sw": 0.6,
-   "rx": 0.8,
+   "rx": 1.7,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -3824,21 +3907,22 @@
   {
    "id": "sec-services",
    "kind": "label",
-   "x": 585.8000000000001,
+   "x": 586.0,
    "y": 159.0,
-   "w": 74.28605078125001,
+   "w": 73.32740000000001,
    "h": 7.56,
    "group": "services",
    "lines": [
     {
      "text": "External services",
      "size": 6.2,
-     "weight": 700,
-     "color": "#334155",
-     "tracking": 0.085,
+     "weight": 600,
+     "color": "#4A5D54",
+     "tracking": 0.08,
      "upper": true,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3851,9 +3935,9 @@
   {
    "id": "services-sub",
    "kind": "label",
-   "x": 674.2216796875,
+   "x": 679.402,
    "y": 159.4,
-   "w": 115.7783203125,
+   "w": 110.598,
    "h": 7.32,
    "group": "services",
    "lines": [
@@ -3861,11 +3945,12 @@
      "text": "locally: SeaweedFS (S3) \u00b7 Mailpit (SMTP)",
      "size": 6.0,
      "weight": 400,
-     "color": "#64748B",
+     "color": "#5F7268",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3885,14 +3970,15 @@
    "group": "services",
    "title": "Private object storage for media variants and exports",
    "fill": "#FFFFFF",
-   "stroke": "#B8C4D2",
-   "sw": 0.7,
-   "rx": 4.5,
+   "stroke": "#E3E4DB",
+   "sw": 0.6,
+   "rx": 12,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
    "gap": 3.0,
+   "shadow": true,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -3908,33 +3994,35 @@
    "rx": 4,
    "icon": {
     "name": "hard-drive",
-    "size": 10,
-    "color": "#0E6378",
-    "badge": "#E2F2F6",
+    "size": 9.4,
+    "color": "#1F5A47",
+    "badge": "#E1EEE6",
     "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Media and exports",
      "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     },
     {
      "text": "S3-compatible bucket \u00b7 private, versioned",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "left",
@@ -3957,31 +4045,34 @@
      "text": "WebP variants in, authorized reads out",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "(private, max-age=300, ETag); the worker",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "writes export ZIPs and deletes released objects",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -3998,7 +4089,7 @@
    "y": 0,
    "group": "services",
    "title": "Media: validated variants are written; reads are authorized per request",
-   "stroke": "#14829C",
+   "stroke": "#1F5A47",
    "sw": 0.9,
    "layout": "top",
    "halign": "center",
@@ -4028,7 +4119,7 @@
    "h": 8.4,
    "group": "services",
    "title": "Flow 3",
-   "fill": "#14829C",
+   "fill": "#1F5A47",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -4049,14 +4140,15 @@
    "group": "services",
    "title": "Structured logs from every container; metrics and alerts belong to the reference deployment",
    "fill": "#FFFFFF",
-   "stroke": "#B8C4D2",
-   "sw": 0.7,
-   "rx": 4.5,
+   "stroke": "#E3E4DB",
+   "sw": 0.6,
+   "rx": 12,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
    "gap": 3.0,
+   "shadow": true,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -4072,33 +4164,35 @@
    "rx": 4,
    "icon": {
     "name": "activity",
-    "size": 10,
-    "color": "#334155",
-    "badge": "#EDF1F6",
+    "size": 9.4,
+    "color": "#2C4338",
+    "badge": "#E9EAE1",
     "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Logs, metrics, alerts",
      "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     },
     {
      "text": "JSON on stdout \u00b7 monitoring when hosted",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "left",
@@ -4121,21 +4215,23 @@
      "text": "logs with request IDs, secrets redacted;",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "hosted alerts: journal lag, overdue purge, budget",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -4152,7 +4248,7 @@
    "y": 0,
    "group": "services",
    "title": "Logs and metrics from every container",
-   "stroke": "#64748B",
+   "stroke": "#5F7268",
    "sw": 0.85,
    "dash": [
     0.7,
@@ -4186,14 +4282,15 @@
    "group": "services",
    "title": "Email: verification, password reset, factor recovery, moderation notices (D-36), restore notices",
    "fill": "#FFFFFF",
-   "stroke": "#B8C4D2",
-   "sw": 0.7,
-   "rx": 4.5,
+   "stroke": "#E3E4DB",
+   "sw": 0.6,
+   "rx": 12,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
    "gap": 3.0,
+   "shadow": true,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -4209,33 +4306,35 @@
    "rx": 4,
    "icon": {
     "name": "mail",
-    "size": 10,
-    "color": "#975A0E",
-    "badge": "#FBEBD3",
+    "size": 9.4,
+    "color": "#6E4414",
+    "badge": "#F1E4CC",
     "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Transactional SMTP",
      "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     },
     {
      "text": "Mailpit locally \u00b7 verified domain when hosted",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "left",
@@ -4258,11 +4357,12 @@
      "text": "verification, reset, recovery, moderation, restore",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -4279,7 +4379,7 @@
    "y": 0,
    "group": "services",
    "title": "The worker sends verification, reset, recovery, moderation and restore emails",
-   "stroke": "#C27417",
+   "stroke": "#A2641D",
    "sw": 0.9,
    "dash": [
     2.4,
@@ -4312,7 +4412,7 @@
    "h": 8.4,
    "group": "services",
    "title": "Flow 5",
-   "fill": "#C27417",
+   "fill": "#A2641D",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -4332,15 +4432,16 @@
    "h": 40,
    "group": "services",
    "title": "Write-once when hosted: compliance-mode object lock, 40 days (JOURNAL_OBJECT_LOCK, I-14); the local SeaweedFS bucket has none. The worker's key may only put, get and list",
-   "fill": "#FDF6FA",
-   "stroke": "#DDB0CF",
-   "sw": 0.7,
-   "rx": 4.5,
+   "fill": "#FCF4F1",
+   "stroke": "#EED6CD",
+   "sw": 0.6,
+   "rx": 12,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
    "gap": 3.0,
+   "shadow": true,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -4356,33 +4457,35 @@
    "rx": 4,
    "icon": {
     "name": "file-lock",
-    "size": 10,
-    "color": "#7D2E66",
-    "badge": "#F8E7F1",
+    "size": 9.4,
+    "color": "#943B22",
+    "badge": "#F8E7E0",
     "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "Privacy journal",
      "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     },
     {
      "text": "S3 bucket \u00b7 object lock when hosted (I-14)",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "left",
@@ -4405,11 +4508,12 @@
      "text": "hash-chained NDJSON segments; key: put, get, list",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -4426,7 +4530,7 @@
    "y": 0,
    "group": "services",
    "title": "Every 15 s the worker ships hash-chained NDJSON journal segments",
-   "stroke": "#A0418A",
+   "stroke": "#B5482A",
    "sw": 0.9,
    "dash": [
     2.4,
@@ -4459,7 +4563,7 @@
    "h": 8.4,
    "group": "services",
    "title": "Flow 6",
-   "fill": "#A0418A",
+   "fill": "#B5482A",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -4476,7 +4580,7 @@
    "x": 0,
    "y": 0,
    "group": "legend",
-   "stroke": "#1E3A5F",
+   "stroke": "#2C4338",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -4489,7 +4593,7 @@
      30.4
     ],
     [
-     616.65894140625,
+     616.9536,
      30.4
     ]
    ],
@@ -4499,9 +4603,9 @@
   {
    "id": "lg-t0",
    "kind": "label",
-   "x": 621.65894140625,
+   "x": 621.9536,
    "y": 26.5,
-   "w": 44.62001953125,
+   "w": 43.6728,
    "h": 7.56,
    "group": "legend",
    "lines": [
@@ -4509,11 +4613,12 @@
      "text": "HTTPS request",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -4529,7 +4634,7 @@
    "x": 0,
    "y": 0,
    "group": "legend",
-   "stroke": "#3A6AA8",
+   "stroke": "#2D748A",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -4542,7 +4647,7 @@
      38.3
     ],
     [
-     616.65894140625,
+     616.9536,
      38.3
     ]
    ],
@@ -4553,9 +4658,9 @@
   {
    "id": "lg-t1",
    "kind": "label",
-   "x": 621.65894140625,
+   "x": 621.9536,
    "y": 34.4,
-   "w": 47.46875,
+   "w": 46.047399999999996,
    "h": 7.56,
    "group": "legend",
    "lines": [
@@ -4563,11 +4668,12 @@
      "text": "SQL read / write",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -4583,7 +4689,7 @@
    "x": 0,
    "y": 0,
    "group": "legend",
-   "stroke": "#14829C",
+   "stroke": "#1F5A47",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -4596,7 +4702,7 @@
      46.199999999999996
     ],
     [
-     616.65894140625,
+     616.9536,
      46.199999999999996
     ]
    ],
@@ -4607,9 +4713,9 @@
   {
    "id": "lg-t2",
    "kind": "label",
-   "x": 621.65894140625,
+   "x": 621.9536,
    "y": 42.3,
-   "w": 68.938671875,
+   "w": 67.27,
    "h": 7.56,
    "group": "legend",
    "lines": [
@@ -4617,11 +4723,12 @@
      "text": "Object storage (S3 API)",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -4637,7 +4744,7 @@
    "x": 0,
    "y": 0,
    "group": "legend",
-   "stroke": "#C27417",
+   "stroke": "#A2641D",
    "sw": 0.85,
    "dash": [
     2.4,
@@ -4654,7 +4761,7 @@
      54.1
     ],
     [
-     616.65894140625,
+     616.9536,
      54.1
     ]
    ],
@@ -4664,9 +4771,9 @@
   {
    "id": "lg-t3",
    "kind": "label",
-   "x": 621.65894140625,
+   "x": 621.9536,
    "y": 50.2,
-   "w": 57.34091796875,
+   "w": 55.862,
    "h": 7.56,
    "group": "legend",
    "lines": [
@@ -4674,11 +4781,12 @@
      "text": "Worker job or email",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -4694,7 +4802,7 @@
    "x": 0,
    "y": 0,
    "group": "legend",
-   "stroke": "#A0418A",
+   "stroke": "#B5482A",
    "sw": 0.85,
    "dash": [
     2.4,
@@ -4711,7 +4819,7 @@
      62.0
     ],
     [
-     616.65894140625,
+     616.9536,
      62.0
     ]
    ],
@@ -4721,9 +4829,9 @@
   {
    "id": "lg-t4",
    "kind": "label",
-   "x": 621.65894140625,
+   "x": 621.9536,
    "y": 58.1,
-   "w": 83.130859375,
+   "w": 80.8852,
    "h": 7.56,
    "group": "legend",
    "lines": [
@@ -4731,11 +4839,12 @@
      "text": "Recovery data: WAL, journal",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -4751,7 +4860,7 @@
    "x": 0,
    "y": 0,
    "group": "legend",
-   "stroke": "#059669",
+   "stroke": "#288F68",
    "sw": 0.85,
    "dash": [
     2.4,
@@ -4768,7 +4877,7 @@
      69.9
     ],
     [
-     616.65894140625,
+     616.9536,
      69.9
     ]
    ],
@@ -4778,9 +4887,9 @@
   {
    "id": "lg-t5",
    "kind": "label",
-   "x": 621.65894140625,
+   "x": 621.9536,
    "y": 66.0,
-   "w": 60.99794921875,
+   "w": 58.31720000000001,
    "h": 7.56,
    "group": "legend",
    "lines": [
@@ -4788,11 +4897,12 @@
      "text": "V2 live update signal",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -4808,7 +4918,7 @@
    "x": 0,
    "y": 0,
    "group": "legend",
-   "stroke": "#64748B",
+   "stroke": "#5F7268",
    "sw": 0.85,
    "dash": [
     0.7,
@@ -4825,7 +4935,7 @@
      77.80000000000001
     ],
     [
-     616.65894140625,
+     616.9536,
      77.80000000000001
     ]
    ],
@@ -4835,9 +4945,9 @@
   {
    "id": "lg-t6",
    "kind": "label",
-   "x": 621.65894140625,
+   "x": 621.9536,
    "y": 73.9,
-   "w": 50.45068359375,
+   "w": 48.8126,
    "h": 7.56,
    "group": "legend",
    "lines": [
@@ -4845,11 +4955,12 @@
      "text": "Logs and metrics",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -4862,13 +4973,13 @@
   {
    "id": "lg-badge",
    "kind": "badge",
-   "x": 598.129470703125,
+   "x": 598.2768,
    "y": 82.00000000000001,
    "w": 7.4,
    "h": 7.4,
    "group": "legend",
    "title": "Flow 1",
-   "fill": "#475569",
+   "fill": "#4A5D54",
    "rx": 3.7,
    "layout": "top",
    "halign": "center",
@@ -4882,9 +4993,9 @@
   {
    "id": "lg-t7",
    "kind": "label",
-   "x": 621.65894140625,
+   "x": 621.9536,
    "y": 81.80000000000001,
-   "w": 60.77392578125,
+   "w": 58.292399999999994,
    "h": 7.56,
    "group": "legend",
    "lines": [
@@ -4892,11 +5003,12 @@
      "text": "Numbered key flows",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -4909,26 +5021,25 @@
   {
    "id": "lg-v2",
    "kind": "card",
-   "x": 595.297015625,
+   "x": 595.6535,
    "y": 89.90000000000002,
-   "w": 13.06491015625,
+   "w": 12.6466,
    "h": 7.6,
    "group": "legend",
    "title": "Added in release 2.0",
-   "fill": "#DCF2E6",
-   "stroke": "#8DD3B0",
-   "sw": 0.5,
-   "rx": 2.0,
+   "fill": "#E1EEE6",
+   "rx": 3.8,
    "lines": [
     {
      "text": "V2",
      "size": 5.4,
      "weight": 700,
-     "color": "#047857",
+     "color": "#1F5A47",
      "tracking": 0.04,
      "upper": false,
      "lh": 6.4,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
@@ -4942,9 +5053,9 @@
   {
    "id": "lg-t8",
    "kind": "label",
-   "x": 621.65894140625,
+   "x": 621.9536,
    "y": 89.70000000000002,
-   "w": 60.5892578125,
+   "w": 57.8336,
    "h": 7.56,
    "group": "legend",
    "lines": [
@@ -4952,11 +5063,12 @@
      "text": "Added in release 2.0",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -4971,24 +5083,23 @@
    "kind": "card",
    "x": 587.0,
    "y": 97.80000000000003,
-   "w": 29.65894140625,
+   "w": 29.9536,
    "h": 7.6,
    "group": "legend",
    "title": "Reference deployment only: not provisioned (no hosted deployment)",
-   "fill": "#EDF1F6",
-   "stroke": "#B8C4D2",
-   "sw": 0.5,
-   "rx": 2.0,
+   "fill": "#E9EAE1",
+   "rx": 3.8,
    "lines": [
     {
      "text": "HOSTED",
      "size": 5.4,
      "weight": 700,
-     "color": "#334155",
+     "color": "#4A5D54",
      "tracking": 0.06,
      "upper": false,
      "lh": 6.4,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
@@ -5002,9 +5113,9 @@
   {
    "id": "lg-t9",
    "kind": "label",
-   "x": 621.65894140625,
+   "x": 621.9536,
    "y": 97.60000000000002,
-   "w": 129.86699218750002,
+   "w": 125.9406,
    "h": 7.56,
    "group": "legend",
    "lines": [
@@ -5012,11 +5123,12 @@
      "text": "Reference deployment only, not provisioned",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -5034,14 +5146,16 @@
    "w": 210.0,
    "h": 89.50000000000003,
    "group": "legend",
-   "stroke": "#CBD5E1",
-   "sw": 0.5,
-   "rx": 4,
+   "fill": "#FFFFFF",
+   "stroke": "#E3E4DB",
+   "sw": 0.6,
+   "rx": 12,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
    "gap": 3.0,
+   "shadow": true,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -5054,15 +5168,16 @@
    "h": 60.0,
    "group": "recovery",
    "title": "WAL-G base backups and WAL in an S3-compatible bucket",
-   "fill": "#FDF6FA",
-   "stroke": "#DDB0CF",
-   "sw": 0.7,
-   "rx": 4.5,
+   "fill": "#FCF4F1",
+   "stroke": "#EED6CD",
+   "sw": 0.6,
+   "rx": 12,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
    "gap": 3.0,
+   "shadow": true,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -5078,33 +5193,35 @@
    "rx": 4,
    "icon": {
     "name": "database-backup",
-    "size": 10,
-    "color": "#7D2E66",
-    "badge": "#F8E7F1",
+    "size": 9.4,
+    "color": "#943B22",
+    "badge": "#F8E7E0",
     "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
      "text": "WAL-G backups",
      "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
+     "weight": 700,
+     "color": "#10241C",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     },
     {
      "text": "S3-compatible bucket",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "left",
@@ -5117,26 +5234,25 @@
   {
    "id": "backups-hosted",
    "kind": "card",
-   "x": 114.34105859375,
+   "x": 114.0464,
    "y": 442.5,
-   "w": 29.65894140625,
+   "w": 29.9536,
    "h": 7.6,
    "group": "recovery",
    "title": "Reference deployment only: not provisioned (no hosted deployment)",
-   "fill": "#EDF1F6",
-   "stroke": "#B8C4D2",
-   "sw": 0.5,
-   "rx": 2.0,
+   "fill": "#E9EAE1",
+   "rx": 3.8,
    "lines": [
     {
      "text": "HOSTED",
      "size": 5.4,
      "weight": 700,
-     "color": "#334155",
+     "color": "#4A5D54",
      "tracking": 0.06,
      "upper": false,
      "lh": 6.4,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
@@ -5160,21 +5276,23 @@
      "text": "WAL archived every 60 s,",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "daily base backup, 35 days",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.56,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -5191,7 +5309,7 @@
    "y": 0,
    "group": "recovery",
    "title": "PostgreSQL archives WAL with WAL-G",
-   "stroke": "#A0418A",
+   "stroke": "#B5482A",
    "sw": 0.9,
    "dash": [
     2.4,
@@ -5224,7 +5342,7 @@
    "h": 8.4,
    "group": "recovery",
    "title": "Flow 7",
-   "fill": "#A0418A",
+   "fill": "#B5482A",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -5240,7 +5358,7 @@
    "kind": "label",
    "x": 73.80000000000001,
    "y": 419.4,
-   "w": 43.955419921875,
+   "w": 43.6716,
    "h": 7.69,
    "group": "recovery",
    "lines": [
@@ -5248,11 +5366,12 @@
      "text": "WAL archiving",
      "size": 6.3,
      "weight": 500,
-     "color": "#334155",
+     "color": "#2C4338",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.69,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -5272,15 +5391,16 @@
    "h": 60.0,
    "group": "recovery",
    "title": "Restore runbook: a backup never brings back data a member deleted or a protection a member or moderator set",
-   "fill": "#FDF6FA",
-   "stroke": "#DDB0CF",
+   "fill": "#FCF4F1",
+   "stroke": "#EED6CD",
    "sw": 0.6,
-   "rx": 4.5,
+   "rx": 12,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
    "gap": 3.0,
+   "shadow": true,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -5289,19 +5409,20 @@
    "kind": "label",
    "x": 169.0,
    "y": 441.0,
-   "w": 252.12382421875,
+   "w": 247.4224,
    "h": 7.2,
    "group": "recovery",
    "lines": [
     {
      "text": "Privacy-aware restore: a backup never undoes a privacy action",
      "size": 5.9,
-     "weight": 700,
-     "color": "#7D2E66",
-     "tracking": 0.085,
+     "weight": 600,
+     "color": "#943B22",
+     "tracking": 0.08,
      "upper": true,
      "lh": 7.2,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -5314,26 +5435,25 @@
   {
    "id": "restore-hosted",
    "kind": "card",
-   "x": 426.12382421875,
+   "x": 421.42240000000004,
    "y": 440.4,
-   "w": 29.65894140625,
+   "w": 29.9536,
    "h": 7.6,
    "group": "recovery",
    "title": "Reference deployment only: not provisioned (no hosted deployment)",
-   "fill": "#EDF1F6",
-   "stroke": "#B8C4D2",
-   "sw": 0.5,
-   "rx": 2.0,
+   "fill": "#E9EAE1",
+   "rx": 3.8,
    "lines": [
     {
      "text": "HOSTED",
      "size": 5.4,
      "weight": 700,
-     "color": "#334155",
+     "color": "#4A5D54",
      "tracking": 0.06,
      "upper": false,
      "lh": 6.4,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
@@ -5347,9 +5467,9 @@
   {
    "id": "restore-sub",
    "kind": "label",
-   "x": 547.46484375,
+   "x": 557.454,
    "y": 441.2,
-   "w": 235.53515625,
+   "w": 225.546,
    "h": 7.32,
    "group": "recovery",
    "lines": [
@@ -5357,11 +5477,12 @@
      "text": "each journal entry commits with its change; the newest entry per scope is replayed",
      "size": 6.0,
      "weight": 400,
-     "color": "#7D2E66",
+     "color": "#943B22",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -5378,7 +5499,7 @@
    "y": 0,
    "group": "recovery",
    "title": "The restore starts from the WAL-G backups",
-   "stroke": "#A0418A",
+   "stroke": "#B5482A",
    "sw": 0.9,
    "dash": [
     2.4,
@@ -5411,9 +5532,9 @@
    "h": 37.0,
    "group": "recovery",
    "fill": "#FFFFFF",
-   "stroke": "#EED3E5",
+   "stroke": "#E3E4DB",
    "sw": 0.5,
-   "rx": 3.5,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -5431,9 +5552,9 @@
    "h": 8.0,
    "group": "recovery",
    "title": "Restore step 1",
-   "fill": "#A0418A",
+   "fill": "#B5482A",
    "sw": 0.6,
-   "rx": 2.0,
+   "rx": 4.0,
    "lines": [
     {
      "text": "1",
@@ -5443,7 +5564,8 @@
      "tracking": 0.0,
      "upper": false,
      "lh": 6.6,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
@@ -5465,12 +5587,13 @@
     {
      "text": "Maintenance page",
      "size": 6.8,
-     "weight": 600,
-     "color": "#7D2E66",
+     "weight": 700,
+     "color": "#943B22",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.16,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "none",
@@ -5493,21 +5616,23 @@
      "text": "stop web and worker;",
      "size": 6.0,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "Caddy serves the notice",
      "size": 6.0,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -5526,9 +5651,9 @@
    "h": 37.0,
    "group": "recovery",
    "fill": "#FFFFFF",
-   "stroke": "#EED3E5",
+   "stroke": "#E3E4DB",
    "sw": 0.5,
-   "rx": 3.5,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -5546,9 +5671,9 @@
    "h": 8.0,
    "group": "recovery",
    "title": "Restore step 2",
-   "fill": "#A0418A",
+   "fill": "#B5482A",
    "sw": 0.6,
-   "rx": 2.0,
+   "rx": 4.0,
    "lines": [
     {
      "text": "2",
@@ -5558,7 +5683,8 @@
      "tracking": 0.0,
      "upper": false,
      "lh": 6.6,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
@@ -5580,12 +5706,13 @@
     {
      "text": "WAL-G restore",
      "size": 6.8,
-     "weight": 600,
-     "color": "#7D2E66",
+     "weight": 700,
+     "color": "#943B22",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.16,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "none",
@@ -5608,21 +5735,23 @@
      "text": "database back to the",
      "size": 6.0,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "chosen point in time",
      "size": 6.0,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -5639,7 +5768,7 @@
    "y": 0,
    "group": "recovery",
    "title": "Restore step 1 (Maintenance page) leads to step 2 (WAL-G restore)",
-   "stroke": "#A0418A",
+   "stroke": "#B5482A",
    "sw": 0.8,
    "layout": "top",
    "halign": "center",
@@ -5668,9 +5797,9 @@
    "h": 37.0,
    "group": "recovery",
    "fill": "#FFFFFF",
-   "stroke": "#EED3E5",
+   "stroke": "#E3E4DB",
    "sw": 0.5,
-   "rx": 3.5,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -5688,9 +5817,9 @@
    "h": 8.0,
    "group": "recovery",
    "title": "Restore step 3",
-   "fill": "#A0418A",
+   "fill": "#B5482A",
    "sw": 0.6,
-   "rx": 2.0,
+   "rx": 4.0,
    "lines": [
     {
      "text": "3",
@@ -5700,7 +5829,8 @@
      "tracking": 0.0,
      "upper": false,
      "lh": 6.6,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
@@ -5722,12 +5852,13 @@
     {
      "text": "Verify journal",
      "size": 6.8,
-     "weight": 600,
-     "color": "#7D2E66",
+     "weight": 700,
+     "color": "#943B22",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.16,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "none",
@@ -5750,21 +5881,23 @@
      "text": "segment hashes and the",
      "size": 6.0,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "chain in the bucket",
      "size": 6.0,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -5781,7 +5914,7 @@
    "y": 0,
    "group": "recovery",
    "title": "Restore step 2 (WAL-G restore) leads to step 3 (Verify journal)",
-   "stroke": "#A0418A",
+   "stroke": "#B5482A",
    "sw": 0.8,
    "layout": "top",
    "halign": "center",
@@ -5810,9 +5943,9 @@
    "h": 37.0,
    "group": "recovery",
    "fill": "#FFFFFF",
-   "stroke": "#EED3E5",
+   "stroke": "#E3E4DB",
    "sw": 0.5,
-   "rx": 3.5,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -5830,9 +5963,9 @@
    "h": 8.0,
    "group": "recovery",
    "title": "Restore step 4",
-   "fill": "#A0418A",
+   "fill": "#B5482A",
    "sw": 0.6,
-   "rx": 2.0,
+   "rx": 4.0,
    "lines": [
     {
      "text": "4",
@@ -5842,7 +5975,8 @@
      "tracking": 0.0,
      "upper": false,
      "lh": 6.6,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
@@ -5864,12 +5998,13 @@
     {
      "text": "Replay journal",
      "size": 6.8,
-     "weight": 600,
-     "color": "#7D2E66",
+     "weight": 700,
+     "color": "#943B22",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.16,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "none",
@@ -5892,21 +6027,23 @@
      "text": "newest entry per scope;",
      "size": 6.0,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "every session revoked",
      "size": 6.0,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -5923,7 +6060,7 @@
    "y": 0,
    "group": "recovery",
    "title": "Restore step 3 (Verify journal) leads to step 4 (Replay journal)",
-   "stroke": "#A0418A",
+   "stroke": "#B5482A",
    "sw": 0.8,
    "layout": "top",
    "halign": "center",
@@ -5952,9 +6089,9 @@
    "h": 37.0,
    "group": "recovery",
    "fill": "#FFFFFF",
-   "stroke": "#EED3E5",
+   "stroke": "#E3E4DB",
    "sw": 0.5,
-   "rx": 3.5,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -5972,9 +6109,9 @@
    "h": 8.0,
    "group": "recovery",
    "title": "Restore step 5",
-   "fill": "#A0418A",
+   "fill": "#B5482A",
    "sw": 0.6,
-   "rx": 2.0,
+   "rx": 4.0,
    "lines": [
     {
      "text": "5",
@@ -5984,7 +6121,8 @@
      "tracking": 0.0,
      "upper": false,
      "lh": 6.6,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
@@ -6006,12 +6144,13 @@
     {
      "text": "Reconcile media",
      "size": 6.8,
-     "weight": 600,
-     "color": "#7D2E66",
+     "weight": 700,
+     "color": "#943B22",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.16,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "none",
@@ -6034,21 +6173,23 @@
      "text": "missing objects detached,",
      "size": 6.0,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "unknown ones deleted",
      "size": 6.0,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -6065,7 +6206,7 @@
    "y": 0,
    "group": "recovery",
    "title": "Restore step 4 (Replay journal) leads to step 5 (Reconcile media)",
-   "stroke": "#A0418A",
+   "stroke": "#B5482A",
    "sw": 0.8,
    "layout": "top",
    "halign": "center",
@@ -6094,9 +6235,9 @@
    "h": 37.0,
    "group": "recovery",
    "fill": "#FFFFFF",
-   "stroke": "#EED3E5",
+   "stroke": "#E3E4DB",
    "sw": 0.5,
-   "rx": 3.5,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -6114,9 +6255,9 @@
    "h": 8.0,
    "group": "recovery",
    "title": "Restore step 6",
-   "fill": "#A0418A",
+   "fill": "#B5482A",
    "sw": 0.6,
-   "rx": 2.0,
+   "rx": 4.0,
    "lines": [
     {
      "text": "6",
@@ -6126,7 +6267,8 @@
      "tracking": 0.0,
      "upper": false,
      "lh": 6.6,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "top",
@@ -6148,12 +6290,13 @@
     {
      "text": "Sign off, reopen",
      "size": 6.8,
-     "weight": 600,
-     "color": "#7D2E66",
+     "weight": 700,
+     "color": "#943B22",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.16,
-     "italic": false
+     "italic": false,
+     "family": "heading"
     }
    ],
    "layout": "none",
@@ -6176,21 +6319,23 @@
      "text": "smoke tests, owner signs;",
      "size": 6.0,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     },
     {
      "text": "members sign in again",
      "size": 6.0,
      "weight": 400,
-     "color": "#475569",
+     "color": "#4A5D54",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",
@@ -6207,7 +6352,7 @@
    "y": 0,
    "group": "recovery",
    "title": "Restore step 5 (Reconcile media) leads to step 6 (Sign off, reopen)",
-   "stroke": "#A0418A",
+   "stroke": "#B5482A",
    "sw": 0.8,
    "layout": "top",
    "halign": "center",
@@ -6232,7 +6377,7 @@
    "kind": "label",
    "x": 10,
    "y": 502.0,
-   "w": 751.283203125,
+   "w": 721.716,
    "h": 7.32,
    "group": "footnote",
    "lines": [
@@ -6240,11 +6385,12 @@
      "text": "V2 marks additions in release 2.0; HOSTED marks the reference deployment, which is not provisioned (owner decision, 22 December 2026). Intervals, limits and sizes are as implemented; decisions D-01 to D-32 and findings I-01 to I-15 are in design/DECISIONS.md.",
      "size": 6.0,
      "weight": 400,
-     "color": "#64748B",
+     "color": "#5F7268",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "body"
     }
    ],
    "layout": "none",

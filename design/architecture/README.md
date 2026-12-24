@@ -2,6 +2,8 @@
 
 The expanded architecture view of Mingrove (V1 and V2) as built: request path, module responsibilities, data ownership, background work and the privacy-aware restore. Mingrove has no hosted deployment (owner decision, 22 December 2026): it runs locally under Docker Compose, and the parts tagged HOSTED belong to the reference deployment, which is not provisioned. The figures are built with the DT-DPP figure pipeline (`diagram.py`, `fonts.py`, `render.py`).
 
+The figure looks like the interface (D-42): its colours are the interface's light-theme tokens, read from `styles/globals.css` whenever it is generated, its text is set in the interface's typefaces (Instrument Sans, and Bricolage Grotesque for names and headings), and its cards, badges, chips and the dark PostgreSQL panel are drawn like the interface's components.
+
 ## Which file to use
 
 | Use | File |
@@ -13,7 +15,7 @@ The expanded architecture view of Mingrove (V1 and V2) as built: request path, m
 
 Sizes at 100 %: 282 x 196 mm with the header, 282 x 183 mm for the slide version. On an A4 landscape page with 10 mm margins the figure fits at 97 %, and most of its text then prints between 5.8 and 7.2 pt.
 
-- `svg/*.svg`: editable, live text in Inter (subset fonts embedded for browsers). For Inkscape or Illustrator, install Inter first. Figma already has Inter.
+- `svg/*.svg`: editable, live text in Instrument Sans and Bricolage Grotesque (subset fonts embedded for browsers). For Inkscape or Illustrator, install both from Google Fonts first. Figma already has them.
 - `svg/*_outlined.svg`: text converted to outlines, so it looks identical in Word, PowerPoint or any viewer, but the text is no longer editable.
 - `pdf/*.pdf`: vector, embedded TrueType fonts, page cropped exactly to the figure.
 - `png/*_600dpi.png`: 600 dpi at the figure's print size.
@@ -48,7 +50,7 @@ The restore strip summarizes the reference runbook ([docs/operations/restore.md]
 | Statistics | §6.9, D-12 |
 | V2 notifications | §6.8, D-23 |
 | Table counts (29, 33 with V2) | `design/schema/v1.prisma`, `design/schema/v2.prisma`; `prisma/schema.prisma` has the 33 |
-| Colours | the product's "Tidewater" primary green (I-15) |
+| Colours and type | the interface's tokens in `styles/globals.css` ("Tidewater", D-27, I-15) and its typefaces (D-42) |
 
 When a decision changes, update `source/views.py` and regenerate.
 
@@ -58,8 +60,8 @@ When a decision changes, update `source/views.py` and regenerate.
 - Layout or content changes: edit `source/views.py` (all labels and coordinates are there), then run `python render.py all` from `source/`. `python render.py preview` writes quick PNGs to `source/_preview`.
 - `source/layout/*.layout.json` lists every element (position, size, colours, text) in points, for reuse in other tools.
 
-Requirements: Python 3.10+, `pip install fonttools brotli playwright pikepdf pillow`, then `python -m playwright install chromium` (or set `CHROME_PATH` to an installed Chrome), plus poppler (`pdftocairo`) for the outlined SVGs. Fonts: download Inter 4.x (github.com/rsms/inter) and set `INTER_DIR` to its `extras/otf` folder.
+Requirements: Python 3.10+, `pip install fonttools brotli playwright pikepdf pillow`, then `python -m playwright install chromium` (or set `CHROME_PATH` to an installed Chrome), plus poppler (`pdftocairo`) for the outlined SVGs. Fonts: run `npm ci` at the repository root; `fonts.py` builds static copies of the app's own variable fonts from `node_modules/@fontsource-variable` into `source/fonts/` (or set `FONTSOURCE_DIR`). Colours: `tokens.py` reads them from `styles/globals.css`, so a change to the interface's tokens reaches the figure the next time it is generated.
 
-Changes to the pipeline: `render.py` accepts `CHROME_PATH` and builds the two Mingrove figures; `diagram.py` draws the Mingrove mark in place of the drone glyph.
+Changes to the pipeline: `render.py` accepts `CHROME_PATH` and builds the two Mingrove figures; `diagram.py` draws the Mingrove mark in place of the drone glyph, sets a font family per text style, draws card shadows and uses the interface's paper colour as the background; `fonts.py` and `tokens.py` take the typefaces and colours from the app.
 
-Credits: Inter typeface (SIL Open Font License 1.1). Icons from Lucide (ISC licence, see `source/icons/LICENSE-lucide.txt`). The Mingrove tree mark is original.
+Credits: Instrument Sans and Bricolage Grotesque typefaces (SIL Open Font License 1.1). Icons from Lucide (ISC licence, see `source/icons/LICENSE-lucide.txt`). The Mingrove tree mark is original.
