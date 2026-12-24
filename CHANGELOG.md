@@ -18,7 +18,7 @@ The [principles](PRINCIPLES.md) applied to every part of the project (D-35).
 - A CI job that runs the README's Docker stack on arm64, as an Apple-silicon Mac does (D-38, P-026).
 - A pull-request template that walks the problem loop, and a problem report form for GitHub issues.
 - A dated [principles review](docs/review/principles-review-2026-12-23.md) that sizes every part of the project against its need.
-- Decisions D-33 to D-42 (revision 4 of the decision record).
+- Decisions D-33 to D-43 (revision 4 of the decision record).
 - The MIT licence (D-41).
 - A captioned walkthrough in the README, recorded from the synthetic data by `npm run walkthrough`: every main feature, staff tools, both themes and a phone, with an original demo photo (`tests/e2e/fixtures/low-tide.jpg`).
 - An end-to-end test that every page can be reached by following links (P-040).
@@ -39,6 +39,7 @@ The [principles](PRINCIPLES.md) applied to every part of the project (D-35).
 - The architecture figure looks like the interface: its colours come from the interface's tokens, its text is set in Instrument Sans and Bricolage Grotesque, and its cards, badges and chips are drawn like the interface's components (D-42).
 - The public repository starts a fresh history on 23 December 2026; the development history before it stays private (D-40).
 - The security policy points to GitHub's private vulnerability reporting and says that only `main` receives fixes (P-039).
+- The public repository moved to a new `mingrove` on 24 December 2026: the same commits, files, messages and dates, each authored by the owner. The README's credits say how Claude Code was used, and the previous public repository stays private as `mingrove-old` (D-43).
 
 ### Removed
 

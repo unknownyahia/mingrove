@@ -56,6 +56,7 @@ An implementer should not need to make any of these choices again unless an entr
 | D-40 | The public repository starts a fresh history; the history before it stays private | Owner, 23 December |
 | D-41 | The MIT licence | Owner, 23 December |
 | D-42 | The architecture figure uses the interface's colour tokens and typefaces | Owner, 24 December |
+| D-43 | The public repository moves to a new `mingrove`, with the owner as the author of every commit | Owner, 24 December |
 
 ## Transactions and data integrity
 
@@ -788,6 +789,18 @@ Taken from 22 to 24 December 2026, after V1 and V2 were merged. D-33 and D-34 we
 **Revisit if.** The figure has to print in greyscale (the tones would then need distinct lightness or patterns), or slides need a dark version (it would read the dark theme's tokens the same way).
 
 **Where.** `design/architecture/source/tokens.py`, `fonts.py` and `views.py`; the [figure's README](architecture/README.md). `npm run docs:check` fails if `views.py` contains a raw colour.
+
+### D-43 — The public repository moves to a new `mingrove`, with the owner as the author of every commit
+
+**Decision.** On 24 December 2026 the public repository moved to a new repository named `mingrove`. It holds the same commits, with the same files, messages and dates, and each one is authored and committed by the owner, Yahia Zagad; before, Claude was the author and the owner a co-author. The repository's commit identity is now the owner's name with GitHub's no-reply address, so no personal address is published (P-038). The README's credits say how the project was made: the idea and the direction are the owner's, and Claude Code, the owner's development tool, wrote most of the code and the tests. The previous public repository stays private and unchanged as `mingrove-old`, and D-34 holds in each repository. Owner decision, 24 December 2026.
+
+**Why.** Mingrove is the owner's personal project (D-40), and the owner wants its history under their own name, with one plain statement in the README of how it was built.
+
+**Why not.** Keeping Claude as the author of each commit with the owner as co-author: the owner chose one author per commit and the statement in the README instead. Changing the authors in the existing repository: D-34 forbids rewriting `main`, and a new repository leaves the old record whole, as D-40 did.
+
+**Revisit if.** Someone else contributes: each commit then names its real author.
+
+**Where.** README (licence and credits), [CHANGELOG.md](../CHANGELOG.md), [PRINCIPLES.md](../PRINCIPLES.md) (git and releases).
 
 ## Superseded revision-1 material
 

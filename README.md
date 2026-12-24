@@ -126,4 +126,4 @@ To create the first administrator on an empty database: register, verify the ema
 
 ## Licence and credits
 
-A personal project by Yahia Zagad, released under the [MIT licence](LICENSE). Fonts: Bricolage Grotesque and Instrument Sans (SIL Open Font License, via Fontsource). Icons: Lucide (ISC). The breached-password list is derived from SecLists (MIT). The OWASP ASVS catalog in `docs/security/asvs-5.0.0/` is CC BY-SA 4.0.
+A personal project by Yahia Zagad, released under the [MIT licence](LICENSE). The idea and the direction are mine. Claude Code was my development tool, and it wrote most of the code and the tests. Fonts: Bricolage Grotesque and Instrument Sans (SIL Open Font License, via Fontsource). Icons: Lucide (ISC). The breached-password list is derived from SecLists (MIT). The OWASP ASVS catalog in `docs/security/asvs-5.0.0/` is CC BY-SA 4.0.
